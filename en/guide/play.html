@@ -56,7 +56,7 @@ footer a{display:inline-block;padding:6px 0}</style>
 <nav class="top" aria-label="Site menu"><a href="../">← Play the game</a><a href="./">Guide contents</a><a href="../../guide/play.html" lang="ko" hreflang="ko">한국어</a></nav>
 
 <h1>Getting started</h1>
-<p class="meta">Peakopia guide · as of v3.6.0</p>
+<p class="meta">Peakopia guide · as of v3.6.4</p>
 <p>This page is for new players. It goes step by step from how a round works to reading the crash signal and what to try in your first 10 rounds. Exact numbers are in <a href="rules.html">Rules in detail</a>.</p>
 
 <h2>How a round works</h2>
@@ -76,15 +76,15 @@ footer a{display:inline-block;padding:6px 0}</style>
 <p>Take profits in a row earn a bonus. From a 3-win streak, a streak bonus is added to your profit, and at 5 in a row you hit Fever, which doubles the bonus rate. The base bonus rate is at most 25%; the 🔥 Win Streak Instinct skill and the 🐂 Bull partner raise it further. Selling below your buy price or getting caught ends the streak.</p>
 <p>Each stock type has its own loss when caught and its own rise size. Types that rise more also tend to lose more when caught.</p>
 <div class="tw"><table>
-<tr><th>Type</th><th>Crash</th><th>Rise size</th><th>Opens at rank</th></tr>
-<tr><td>🏛️ Blue Chip</td><td>−45%</td><td>×0.6</td><td>From the start</td></tr>
-<tr><td>🔥 Hype Stocks</td><td>−70%</td><td>×1</td><td>From the start</td></tr>
-<tr><td>🐸 Meme Stocks</td><td>−92%</td><td>×1.8</td><td>From the start</td></tr>
-<tr><td>🧬 Biotech</td><td>−80%</td><td>×1.4</td><td>Rookie</td></tr>
-<tr><td>🟡 Penny Stocks</td><td>−75%</td><td>×1.2</td><td>Day Trader</td></tr>
-<tr><td>🎉 IPOs</td><td>−85%</td><td>×2</td><td>Pro Trader</td></tr>
-<tr><td>🌐 Global Giants</td><td>−60%</td><td>×1.1</td><td>Chart Master</td></tr>
-<tr><td>🎭 Pump Stocks</td><td>−92%</td><td>×1.6</td><td>Fund Manager</td></tr>
+<tr><th>Type</th><th class="n">Crash</th><th>Rise size</th><th>Opens at rank</th></tr>
+<tr><td>🏛️ Blue Chip</td><td class="n">−45%</td><td>×0.6</td><td>From the start</td></tr>
+<tr><td>🔥 Hype Stocks</td><td class="n">−70%</td><td>×1</td><td>From the start</td></tr>
+<tr><td>🐸 Meme Stocks</td><td class="n">−92%</td><td>×1.8</td><td>From the start</td></tr>
+<tr><td>🧬 Biotech</td><td class="n">−80%</td><td>×1.4</td><td>Rookie</td></tr>
+<tr><td>🟡 Penny Stocks</td><td class="n">−75%</td><td>×1.2</td><td>Day Trader</td></tr>
+<tr><td>🎉 IPOs</td><td class="n">−85%</td><td>×2</td><td>Pro Trader</td></tr>
+<tr><td>🌐 Global Giants</td><td class="n">−60%</td><td>×1.1</td><td>Chart Master</td></tr>
+<tr><td>🎭 Pump Stocks</td><td class="n">−92%</td><td>×1.6</td><td>Fund Manager</td></tr>
 </table></div>
 <p>The yellow dashed line on the chart sits 30% above the base price. Meme Stocks and Global Giants have no daily cap, so for them it is only a +30% guide line.</p>
 
@@ -104,12 +104,13 @@ footer a{display:inline-block;padding:6px 0}</style>
 <p>Sometimes 📉 bad news comes out and the price drops at once. That is a shakeout: a fake drop meant to scare small traders into selling. The price can rise again afterwards.</p>
 <div class="tw"><table>
 <tr><th></th><th>Real crash signal</th><th>Shakeout (fake)</th></tr>
-<tr><td>Price</td><td>Still rising</td><td>Drops at once with the news</td></tr>
-<tr><td>News</td><td>One plain bad-news line</td><td>Bad news</td></tr>
-<tr><td>Volume</td><td>One bar suddenly shoots up</td><td>No bar shoots up</td></tr>
-<tr><td>What to do</td><td>Sell now</td><td>You can hold</td></tr>
+<tr><td class="n">Price</td><td>Still rising</td><td>Drops at once with the news</td></tr>
+<tr><td class="n">News</td><td>One plain bad-news line</td><td>Bad news</td></tr>
+<tr><td class="n">Volume</td><td>One bar suddenly shoots up</td><td>A few bars can rise too</td></tr>
+<tr><td class="n">What to do</td><td>Sell now</td><td>You can hold</td></tr>
 </table></div>
 <ul>
+<li>Bar height alone can be misleading. Judge by whether the price is still rising.</li>
 <li>Fake bad news never comes right before the real signal. The two do not overlap.</li>
 <li>At 10x leverage or more, though, wiggles or a shakeout alone can reach your liquidation line. With leverage the chart shows a liquidation line, so watch it too.</li>
 <li>If the result card says ‘That bad news was just a shakeout.’, the price went much higher after you sold.</li>
@@ -131,7 +132,7 @@ footer a{display:inline-block;padding:6px 0}</style>
 <h2>Your first 10 rounds</h2>
 <p>You start with $1,000. At Lv.1 your per-round Trade limit is also $1,000, and it grows by 22% with every level.</p>
 <div class="tw"><table>
-<tr><th>Rounds</th><th>Try this</th><th>Good to know</th></tr>
+<tr><th class="n">Rounds</th><th>Try this</th><th>Good to know</th></tr>
 <tr><td class="n">1–2</td><td>Buy at 25% of limit and sell near the yellow +30% line</td><td>Early protection: in your first 5 rounds, no crash comes before +20%</td></tr>
 <tr><td class="n">3–5</td><td>Don’t sell early; wait and sell the moment a volume bar shoots up</td><td>The market mood is always Normal Market for the first 5 rounds</td></tr>
 <tr><td class="n">6–9</td><td>When bad news shows, look at the price and volume before deciding to hold</td><td>The protection fades. From here the market mood changes every 5 rounds</td></tr>
@@ -155,9 +156,9 @@ footer a{display:inline-block;padding:6px 0}</style>
 </ul>
 
 <footer>
-<ul><li><a href="./">Guide home</a></li><li><a href="play.html">Getting started</a></li><li><a href="rules.html">Rules in detail</a></li><li><a href="grow.html">Growth</a></li><li><a href="words.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li><li><a href="../privacy.html">Privacy Policy</a></li><li><a href="../about.html">About</a></li></ul>
+<ul><li><a href="./">Guide home</a></li><li><a href="play.html">Getting started</a></li><li><a href="rules.html">Rules in detail</a></li><li><a href="grow.html">Growth</a></li><li><a href="strategy.html">Strategy guide</a></li><li><a href="words.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li><li><a href="updates.html">Update notes</a></li><li><a href="../privacy.html">Privacy Policy</a></li><li><a href="../about.html">About</a></li></ul>
 <p class="meta">All money in the game is virtual. Nothing here is investment advice.</p>
-<p class="meta">Peakopia · Operated by melange lab · as of v3.6.0</p>
+<p class="meta">Peakopia · Operated by melange lab · as of v3.6.4</p>
 </footer>
 </main>
 </body>

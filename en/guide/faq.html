@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>FAQ — Peakopia Guide</title>
-<meta name="description" content="Peakopia FAQ: where progress is saved, backup codes, moving devices, friend codes, offline play, real money, ads, languages, the Android app and how to contact us.">
+<meta name="description" content="Peakopia FAQ: backup codes, moving devices and the app, offline play, languages, the crash signal, going broke, loans and credit, ads and privacy.">
 <link rel="canonical" href="https://melange-lab.github.io/en/guide/faq.html">
 <link rel="alternate" hreflang="ko" href="https://melange-lab.github.io/guide/faq.html">
 <link rel="alternate" hreflang="en" href="https://melange-lab.github.io/en/guide/faq.html">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Peakopia">
 <meta property="og:title" content="FAQ — Peakopia Guide">
-<meta property="og:description" content="Peakopia FAQ: where progress is saved, backup codes, moving devices, friend codes, offline play, real money, ads, languages, the Android app and how to contact us.">
+<meta property="og:description" content="Peakopia FAQ: backup codes, moving devices and the app, offline play, languages, the crash signal, going broke, loans and credit, ads and privacy.">
 <meta property="og:url" content="https://melange-lab.github.io/en/guide/faq.html">
 <meta property="og:image" content="https://melange-lab.github.io/og.png">
 <meta name="google-adsense-account" content="ca-pub-2213068202184499">
@@ -56,47 +56,198 @@ footer a{display:inline-block;padding:6px 0}</style>
 <nav class="top" aria-label="Site menu"><a href="../">← Play the game</a><a href="./">Guide contents</a><a href="../../guide/faq.html" lang="ko" hreflang="ko">한국어</a></nav>
 
 <h1>FAQ</h1>
-<p class="meta">Peakopia guide · as of v3.6.0</p>
-<p>Answers to the questions we get most. For anything not covered here, write to <a href="mailto:melange.labb@gmail.com">melange.labb@gmail.com</a>.</p>
-<h2>Where is my progress saved?</h2>
+<p class="meta">Peakopia guide · as of v3.6.4</p>
+<p>Answers to the questions we get most, grouped by topic. Numbers and rules match game v3.6.4. For anything not covered here, write to <a href="mailto:melange.labb@gmail.com">melange.labb@gmail.com</a>.</p>
+<p>What changed in each version is in the <a href="updates.html">Update notes</a>, and play tips worked out with numbers are in <a href="strategy.html">Strategy guide</a>.</p>
+
+<h2>Contents</h2>
+<ol class="toc">
+<li><a href="#save">Saving and backup codes</a></li>
+<li><a href="#move">Moving between devices, browsers and the app</a></li>
+<li><a href="#app">App, web and offline play</a></li>
+<li><a href="#lang">Language</a></li>
+<li><a href="#chart">The chart and the crash signal</a></li>
+<li><a href="#broke">When you run out of money</a></li>
+<li><a href="#loan">Loans and credit grade</a></li>
+<li><a href="#money">Real money, ads and privacy</a></li>
+<li><a href="#friends">Friend codes and nicknames</a></li>
+<li><a href="#help">Contact and bug reports</a></li>
+</ol>
+
+<h2 id="save">Saving and backup codes</h2>
+<h3>Where is my progress saved?</h3>
 <p>Only in this device’s browser storage. There is no sign-up, and melange lab has no server that receives game progress. That is why your progress does not show up on other devices.</p>
-<h2>Can my progress be deleted?</h2>
+<h3>Can my progress be deleted?</h3>
 <p>Yes. Clearing site data in your browser deletes it too. In browsers that block saving, such as private mode, it is gone when you close the window, and the game shows a warning in that case. On iPhone, Safari may delete it after a long time without use unless you add the game to your home screen. Save a backup code in your notes now and then.</p>
-<h2>How do backup codes work?</h2>
+<h3>How do backup codes work?</h3>
 <p>Tap ‘💾 Copy Backup Code’ in Settings to copy a code that starts with SHG1:. Paste it somewhere safe, such as a notes app. To load it, paste everything from SHG1: to the end into ‘📥 Load Backup’. Your current progress is overwritten. Anyone with the code can load that progress, so keep it safe.</p>
-<h2>How do I move to a new phone?</h2>
+<h3>I pasted my backup code, but it won’t load.</h3>
+<p>Check which message you got.</p>
+<ul>
+<li><b>‘The backup code was cut off’</b>: the end of the code is missing. Copy it again on the original device, from SHG1: to the very last character.</li>
+<li><b>‘Invalid backup code’</b>: the text has no SHG1:, or the cash record inside the code is broken. Make sure you did not paste a different code, such as a friend code (SHGA- or SHG-).</li>
+<li><b>‘Not enough storage space to load the backup’</b>: your device is low on storage. Your current progress stays as it was.</li>
+<li><b>‘Loading… · N part(s) reset to default’</b>: a few parts of the code were broken, so only those parts start fresh. Everything else loads as it was.</li>
+</ul>
+<p>The game ignores any text before SHG1:, line breaks, spaces and invisible characters. Text after the code can still stop it from loading, so pasting only the code is safest. If ‘💾 Copy Backup Code’ cannot copy, a window with the code appears. Long-press the code in that window to copy it yourself.</p>
+<h3>I want to start over from scratch.</h3>
+<p>Settings › Data › ‘Reset All Progress’ deletes everything, including ranks, skills and achievements. It cannot be undone, so copy a backup code first. So that nothing is deleted by accident, the first tap changes the button to ‘Really reset? Tap again within 3 sec’, and only a second tap deletes. Once your net worth passes $1B (then $10B, $100B…), you can also retire instead: it keeps your level and gear and only restarts your money.</p>
+
+<h2 id="move">Moving between devices, browsers and the app</h2>
+<h3>How do I move to a new phone?</h3>
 <ol><li>On your current device, tap Settings › ‘💾 Copy Backup Code’.</li><li>Paste the code somewhere you can also open on the new device, such as a chat with yourself or a notes app.</li><li>On the new device, open the game and paste the code into Settings › ‘📥 Load Backup’.</li><li>When the game reloads, you can carry on.</li></ol>
-<h2>Can I compare progress with friends?</h2>
-<p>Yes, by swapping codes. In ‘💰 Friends’ Net Worth’ on the Account tab, send your code that starts with SHGA-, and paste your friends’ codes to see a net-worth ranking. Daily Challenge scores compete in the Friend League through SHG- codes. Nothing goes through a server; codes go only through the app you choose.</p>
-<h2>Can I play without internet?</h2>
-<p>After you open the game once, your browser keeps the game files, so it runs without internet. Add it to your home screen to open it like an app. Features that need the internet, such as ads, only work when you are online.</p>
-<h2>Does it cost real money? Can I cash out?</h2>
-<p>No. All money in the game is virtual. There are no purchases, you cannot cash out, and you cannot trade items with other people. All companies, stocks and news in the game are made up.</p>
-<h2>Will it help me invest for real?</h2>
-<p>This game is not investment advice. As you level up, Investing notes unlock with short explanations of basics like compound growth, diversification and volatility, but the game’s rules and results have nothing to do with real markets. Do not judge real investments by your game results.</p>
-<h2>What happens if I run out of money?</h2>
-<p>If you have no debt, you can start fresh. On the broke screen you can also get a $3,000 comeback bonus once a day and trade again right away. If you have so much debt that the bonus would be seized at once, it is not offered. If you still have debt, you declare bankruptcy and your gear, consumables and investments are seized. Level, skills, achievements, collection and partners stay.</p>
-<h2>Are there ads?</h2>
-<p>Not right now. To keep the game free, we plan to turn on Google AdSense ads once AdSense approves the site. When they are on, rewarded ads play only when you tap their button. A full-screen ad between rounds appears at most once every 30 rounds, and only after a round ends. You can play to the end without watching any ads. If ads are off or blocked, you get the comeback bonus without an ad.</p><p>Once ads are on, in the EEA, the UK and some other regions, Google shows a consent window, and you can change your choice in ‘🛡️ Privacy &amp; cookie settings’ in Settings. See the <a href="../privacy.html">Privacy Policy</a> for details.</p>
-<h2>Which languages can I play in?</h2>
-<p>Korean and English. This English version is called Peakopia. The Korean version, 떡상 계좌 키우기, opens at the <a href="../../">site root</a>. The English version shows money in dollars, with rising candles in green and falling candles in red. In the Korean version, rising is red and falling is blue.</p>
-<h2>Is there an Android app?</h2>
-<p>It is in preparation. Once it is out, the Android app from Google Play will open this web game full-screen in your device’s browser (usually Chrome). The game and the way progress is saved are the same as on the web.</p>
-<h2>How do I use it like an app on iPhone?</h2>
+<h3>Can I move my progress from the web to the app, or to another browser?</h3>
+<p>Yes, with a backup code. Each browser keeps its own progress. Even on the same phone, Chrome, Samsung Internet and the Google Play app cannot see each other’s progress, so the first time you open the game somewhere new, it starts from the beginning.</p>
+<ol>
+<li>Open the game where you have been playing and open Settings. On a phone, that is the ⚙️ button on the Account tab.</li>
+<li>Tap ‘💾 Copy Backup Code’. On the same phone, you can use the copied code as it is. For another device, paste it into a notes app or a chat with yourself.</li>
+<li>Open the game in the new place (the app or another browser), paste the code into Settings › ‘📥 Load Backup’ and tap OK.</li>
+<li>After ‘Loading…’, the game reloads and you can carry on.</li>
+</ol>
+<p>Your progress in the old place is not deleted. If you keep playing in both places, they drift apart, so pick one place to continue. Loading overwrites any progress already in the new place, so if you have played there before, copy that backup code first too.</p>
+
+<h2 id="app">App, web and offline play</h2>
+<h3>Is there an Android app?</h3>
+<p>It is in preparation. The Android app from Google Play opens this web game inside the app. The game is the same as on the web. As on the web, your progress is saved only on your device, but it is kept separately from your phone’s browser.</p>
+<h3>What is different between the app and the web version?</h3>
+<p>The game, the rules and the numbers are the same. The app opens this site’s game inside the app, so when you are online and the web version is updated, the app opens the same new version. The differences are:</p>
+<ul>
+<li><b>Starting language</b>: if your phone is set to Korean, the app opens the Korean version. For any other language, it opens the English version (Peakopia).</li>
+<li><b>Getting ready for offline</b>: after the first launch, the app downloads all of the game’s images and fonts (about 8.7 MB). After that, every image and font shows without internet. If the download is cut off, it picks up the rest on the next launch. The web version saves only what the first screen and the first round need up front.</li>
+<li><b>Back button</b>: it closes an open window, or takes you back to the Trade tab from another tab. When there is nowhere left to go back to, the app closes.</li>
+<li><b>Keeping progress</b>: the app asks for ‘persistent storage’ so your progress is not cleared automatically when space runs low.</li>
+<li><b>First launch</b>: the first launch needs internet. Without it, you see ‘You’re offline’ with a ‘Try again’ button.</li>
+</ul>
+<p>If you open the game from a home-screen icon, it also downloads all images and fonts and asks for persistent storage, just like the app.</p>
+<h3>How do I use it like an app on iPhone?</h3>
 <p>Open the game in Safari, tap the Share button and choose ‘Add to Home Screen’. Opened from the home-screen icon, it runs full-screen, and you worry less about progress being cleared after a long break.</p>
-<h2>I want to start over from scratch.</h2>
-<p>Settings › Data › ‘Reset All Progress’ deletes everything, including ranks, skills and achievements. It cannot be undone, so copy a backup code first. Once your net worth passes $1B (then $10B, $100B…), you can also retire instead: it keeps your level and gear and only restarts your money.</p>
-<h2>How is my nickname chosen?</h2>
-<p>At first you get a random nickname. Your nickname goes into friend codes and shared results, so do not use your real name or contact details.</p>
-<h2>Is there an age limit?</h2>
+<h3>Can I play without internet?</h3>
+<p>After you open the game once, your browser keeps the game files, so it runs without internet. Add it to your home screen to open it like an app. Features that need the internet, such as ads, only work when you are online.</p>
+<h3>Some pictures are missing offline, or a guide page won’t open.</h3>
+<p>In a web browser, the first visit saves the game files together with the images and fonts used on the first screen and in the first round. Other images are saved the first time they appear in the game. So an image you have never seen before may not show while you are offline.</p>
+<p>Guide pages and other info pages, such as the Privacy Policy, open offline only if you opened them once while online. A page you open for the first time shows ‘You’re offline’. When the game moves to a new version, open the saved pages once more while online.</p>
+<p>To save every image in advance, open the game once from the app or from a home-screen icon.</p>
+
+<h2 id="lang">Language</h2>
+<h3>Which languages can I play in?</h3>
+<p>Korean and English. This English version is called Peakopia. The Korean version, 떡상 계좌 키우기, opens at the <a href="../../">site root</a>. The English version shows money in dollars, with rising candles in green and falling candles in red. In the Korean version, rising is red and falling is blue.</p>
+<h3>How do I switch languages? Is my progress separate?</h3>
+<p>There is no language setting inside the game. The address decides it: the Korean version is at melange-lab.github.io/ and the English version at melange-lab.github.io/en/. You can also tap the language link at the top right of a guide page to open the Korean guide, then the first link at its top left to open the Korean game.</p>
+<p>In the same browser, both versions share one save. The money and levels you built in one show up in the other. The English version shows the same amounts divided by 1,000, in dollars. For example, 1,000,000 won is $1,000.</p>
+<p>The app opens the Korean version if your phone is set to Korean, and the English version otherwise.</p>
+
+<h2 id="chart">The chart and the crash signal</h2>
+<h3>It looked like a crash came with no signal.</h3>
+<p>In a normal round, one volume bar always shoots up just before a crash. If you did not see it, it was most likely one of these:</p>
+<ul>
+<li><b>Tutorial and boss fights</b>: these two have no volume signal.</li>
+<li><b>Leverage liquidation</b>: with leverage, a 💀 liquidation line appears on the chart. If a wiggle or a shakeout drop touches it, the round ends with no signal. That is a liquidation, not a crash. At 10x or more, even a small drop can reach it.</li>
+<li><b>A short signal</b>: the signal comes about 0.5 seconds before the crash and varies a little each round. Nothing can push it past 1.2 seconds. With a very large net worth it gets shorter: about 0.4 seconds at $100Qa and about 0.3 seconds from $1Sx. The signal bar is the same color as the other bars, just about 2–3 times taller.</li>
+</ul>
+<p>Signal timing and the liquidation line are explained in detail in <a href="rules.html">Rules in detail</a> and <a href="strategy.html">Strategy guide</a>.</p>
+<h3>Do I have to sell as soon as 📉 bad news appears?</h3>
+<p>Not always. There are two kinds of bad news.</p>
+<ul>
+<li><b>Shakeout</b>: the price drops right away with the news. It is a fake drop meant to scare you into selling. At 1x, you can hold.</li>
+<li><b>News with the signal</b>: in normal rounds, a plain bad-news line also appears when the volume signal starts. This news does not push the price down, and one volume bar shoots up. This is the real crash signal.</li>
+</ul>
+<p>In short: if the price falls together with the news, it is a shakeout. If the price does not fall but volume shoots up, it is the real signal. The news line that comes with the signal does not appear in the tutorial, boss fights or the Daily Challenge. With leverage, a shakeout drop can still reach your liquidation line, so keep an eye on the 💀 line too.</p>
+<h3>What happens if the app closes or I close the window mid-round?</h3>
+<p>In a normal round, if you switch to another app or tab, or close the window, while you are holding, the game sells at that moment’s price. If the app or browser was shut down suddenly with no chance to sell, the round is settled at the last recorded price the next time you open the game, and you see ‘Your last round was closed early, so it was settled at the last price’. In a leveraged round, if that price was below the liquidation line, it is settled as a loss of 85% of the trade amount. Either way, any loss up to that point stays.</p>
+
+<h2 id="broke">When you run out of money</h2>
+<h3>What happens if I run out of money?</h3>
+<p>If you have no debt, you can start fresh. On the broke screen you can also get a $3,000 comeback bonus once a day and trade again right away. If you have so much debt that the bonus would be seized at once, it is not offered. If you still have debt, you declare bankruptcy and your gear, consumables and investments are seized. Level, skills, achievements, collection and partners stay.</p>
+<h3>What do I lose and keep when I declare bankruptcy?</h3>
+<p>If you go broke while still in debt, you declare bankruptcy instead of starting fresh. All of your debt is wiped, and then:</p>
+<ul>
+<li><b>Seized</b>: all gear, the consumables you own or have in use, the money in investment products, and any cash left</li>
+<li><b>Kept</b>: level, skills, achievements, collection, partners and decor (wallpaper, floors and items)</li>
+<li><b>Changed</b>: your credit grade becomes D, and leverage goes back to 1x.</li>
+</ul>
+<p>Nothing is taken right away. You first see the exact list and confirm once more, and a receipt follows. Your mini-room home follows your net worth, so it comes back as your money grows again. The new starting money goes in as a Restart Fund.</p>
+<h3>What is the Restart Fund?</h3>
+<p>It is the starting money you get from ‘Start fresh’ or ‘Declare bankruptcy’: $1,000, plus 20% for each level of the 💰 Rainy Day Fund skill. It is recorded as interest-free debt.</p>
+<ul>
+<li>It has no interest, and it has nothing to do with the debt limit, seizure or your credit grade.</li>
+<li>When you take profit, 30% of the profit first pays down regular debt, and what is left of that 30% pays down the Restart Fund automatically.</li>
+<li>You can also repay half or all of it yourself at Shop › Bank.</li>
+<li>Your net worth counts it like debt.</li>
+</ul>
+
+<h2 id="loan">Loans and credit grade</h2>
+<h3>When can I take a loan, and how much is the interest?</h3>
+<p>From Lv.10, at Shop › Bank. The interest is very high, so debt grows fast.</p>
+<ul>
+<li>Interest is added to your debt each time a round starts (except Daily Challenge and 🎯 Practice rounds): 40% at credit grade AAA, up to 60% at D. For example, with $1,000 of debt at BB (49%), $490 is added when the next round starts, making it $1,490.</li>
+<li>Each loan drops your credit by 4 grades. At D, you cannot borrow more.</li>
+<li>While you have debt, 30% of every take-profit gain goes to paying it back automatically.</li>
+<li>With the 🐻 Bear as your partner, interest is 10%, 20% or 30% lower at the Baby, Adult and Legend stages.</li>
+<li>If you already have debt, you cannot borrow more during a round. When you borrow more after the round, a confirmation window first shows your new debt, credit grade and interest per round.</li>
+</ul>
+<p>Loans make both gains and losses bigger. Think about how you will pay it back before you borrow. Interest by grade and loan amounts are in a table in <a href="rules.html">Rules in detail</a>. This is a game rule, not advice about real loans or money.</p>
+<h3>How does my credit grade go up and down?</h3>
+<p>AAA is the best and D the worst. You start at BB.</p>
+<ul>
+<li><b>Down</b>: each loan drops it by 4 grades. Declaring bankruptcy while in debt sets it to D.</li>
+<li><b>Up</b>: paying off all your debt raises it by 1 grade. Playing rounds with no debt also raises it: 1 grade every 15 rounds from D up to BBB, and every 30 rounds at A and AA.</li>
+</ul>
+<p>If a D grade blocks your loans, the Bank shows how many more rounds it takes to go up.</p>
+<h3>What happens if my debt goes over the limit?</h3>
+<p>Debt has a limit, which you can see at Shop › Bank. If the interest added at the start of a round pushes your debt over it:</p>
+<ol>
+<li>If your cash can cover the part over the limit, it is paid back automatically.</li>
+<li>If your cash is not enough but cash plus investments is, the round does not start and you see a notice instead. No interest is added yet. Withdraw from your investments and repay at the Bank.</li>
+<li>If both fall short, the ‘🚨 Credit Default’ screen appears. Once your cash is at least $100 more than the amount over the limit, it is paid back automatically and you can keep playing. If you accept, you check the list of what will be seized, then accept the seizure and restart.</li>
+</ol>
+<p>If you have not used today’s comeback bonus, and taking it would still leave at least $100 after paying back the part over the limit, you can take it before any seizure.</p>
+
+<h2 id="money">Real money, ads and privacy</h2>
+<h3>Does it cost real money? Can I cash out?</h3>
+<p>No. All money in the game is virtual. There are no purchases, you cannot cash out, and you cannot trade items with other people. All companies, stocks and news in the game are made up.</p>
+<h3>Will it help me invest for real?</h3>
+<p>This game is not investment advice. As you level up, Investing notes unlock with short explanations of basics like compound growth, diversification and volatility, but the game’s rules and results have nothing to do with real markets. Do not judge real investments by your game results.</p>
+<h3>Are there ads?</h3>
+<p>Not right now. To keep the game free, we plan to turn on Google AdSense ads once AdSense approves the site. When they are on, rewarded ads play only when you tap their button. A full-screen ad between rounds appears at most once every 30 rounds, and only after a round ends. You can play to the end without watching any ads. If ads are off or blocked, you get the comeback bonus without an ad.</p><p>Once ads are on, in the EEA, the UK and some other regions, Google shows a consent window, and you can change your choice in ‘🛡️ Privacy &amp; cookie settings’ in Settings. See the <a href="../privacy.html">Privacy Policy</a> for details.</p>
+<h3>What does the game store on my device?</h3>
+<p>There is no sign-up. Only the following is saved in this device’s browser storage (localStorage), and none of it is sent to a melange lab server.</p>
+<ul>
+<li>Game progress: cash, debt, credit grade, level, skills, gear, investments, achievements, collection, missions, partners and decor</li>
+<li>Settings: choices such as sound effects, music, vibration and slow chart</li>
+<li>Your nickname, Friend League scores and your friends’ net-worth list</li>
+<li>The last 10 game error logs (they stay on the device)</li>
+</ul>
+<p>Your backup code holds all of this except the error logs. It includes your nickname, so do not hand the code to just anyone. Game files such as images and fonts are stored separately (cached) so the game runs offline. The game does not use your location, camera, microphone or contacts. See the <a href="../privacy.html">Privacy Policy</a> for details.</p>
+<h3>Is there an age limit?</h3>
 <p>This game deals with virtual investing and is not made mainly for children under 14. If a child plays, a parent or guardian should check it together with them.</p>
-<h2>I found a bug, or I have a question.</h2>
-<p>Write to <a href="mailto:melange.labb@gmail.com">melange.labb@gmail.com</a>. Including the version line at the bottom of Settings (for example, v3.6.0 · …) makes it easier to find the cause. You do not need to send any personal information.</p>
+
+<h2 id="friends">Friend codes and nicknames</h2>
+<h3>Can I compare progress with friends?</h3>
+<p>Yes, by swapping codes. In ‘💰 Friends’ Net Worth’ on the Account tab, send your code that starts with SHGA-, and paste your friends’ codes to see a net-worth ranking. Daily Challenge scores compete in the Friend League through SHG- codes. Nothing goes through a server; codes go only through the app you choose.</p>
+<h3>What is inside a friend net-worth code?</h3>
+<p>A code that starts with SHGA- holds only the date it was made, your net worth, your level and your nickname. The net worth keeps only its first three digits and drops the rest, so it never looks bigger than it is. For example, $1,234,567 goes in as $1,230,000.</p>
+<ul>
+<li>Only the latest code per friend is kept, for up to 30 friends.</li>
+<li>Codes older than one year are not accepted.</li>
+<li>Codes do not go through a server. They travel only through the app you choose, such as a messenger. Your saved friend list lives only on this device and in your backup code.</li>
+</ul>
+<h3>How is my nickname chosen?</h3>
+<p>At first you get a random nickname. You can change it with ‘✏️ Name’ in the friends section of the Account tab or in the Friend League on the Missions tab. It must be 2–10 characters with no spaces. Your nickname goes into friend codes and shared results, so do not use your real name or contact details.</p>
+
+<h2 id="help">Contact and bug reports</h2>
+<h3>I found a bug, or I have a question.</h3>
+<p>Write to <a href="mailto:melange.labb@gmail.com">melange.labb@gmail.com</a>. Including the following makes it easier to find the cause:</p>
+<ul>
+<li>The version line at the bottom of Settings (for example, v3.6.4 · b261125c · en-web)</li>
+<li>Your device and browser, or the app (for example, iPhone Safari, Android Chrome or the Google Play app)</li>
+<li>What you were doing and what happened, with a screenshot if you can</li>
+</ul>
+<p>You do not need to send any personal information or your backup code.</p>
 
 <footer>
-<ul><li><a href="./">Guide home</a></li><li><a href="play.html">Getting started</a></li><li><a href="rules.html">Rules in detail</a></li><li><a href="grow.html">Growth</a></li><li><a href="words.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li><li><a href="../privacy.html">Privacy Policy</a></li><li><a href="../about.html">About</a></li></ul>
+<ul><li><a href="./">Guide home</a></li><li><a href="play.html">Getting started</a></li><li><a href="rules.html">Rules in detail</a></li><li><a href="grow.html">Growth</a></li><li><a href="strategy.html">Strategy guide</a></li><li><a href="words.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li><li><a href="updates.html">Update notes</a></li><li><a href="../privacy.html">Privacy Policy</a></li><li><a href="../about.html">About</a></li></ul>
 <p class="meta">All money in the game is virtual. Nothing here is investment advice.</p>
-<p class="meta">Peakopia · Operated by melange lab · as of v3.6.0</p>
+<p class="meta">Peakopia · Operated by melange lab · as of v3.6.4</p>
 </footer>
 </main>
 </body>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Strategy Guide — Peakopia Guide</title>
+<meta name="description" content="Peakopia strategy guide: how the crash point is set, reading the volume signal, and what leverage, Max Buy and loans really cost, with worked examples.">
+<link rel="canonical" href="https://melange-lab.github.io/en/guide/strategy.html">
+<link rel="alternate" hreflang="ko" href="https://melange-lab.github.io/guide/strategy.html">
+<link rel="alternate" hreflang="en" href="https://melange-lab.github.io/en/guide/strategy.html">
+<link rel="alternate" hreflang="x-default" href="https://melange-lab.github.io/guide/strategy.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Peakopia">
+<meta property="og:title" content="Strategy Guide — Peakopia Guide">
+<meta property="og:description" content="Peakopia strategy guide: how the crash point is set, reading the volume signal, and what leverage, Max Buy and loans really cost, with worked examples.">
+<meta property="og:url" content="https://melange-lab.github.io/en/guide/strategy.html">
+<meta property="og:image" content="https://melange-lab.github.io/og.png">
+<meta name="google-adsense-account" content="ca-pub-2213068202184499">
+<link rel="icon" href="../../icon-192.png">
+<style>:root{color-scheme:light dark;--bg:#ffffff;--fg:#1b1d21;--mu:#5d6472;--line:#e2e5ea;--card:#f4f6f9;--link:#0a62c2}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+main{max-width:680px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+nav.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:15px}
+nav.top a{display:inline-block;padding:8px 0}
+h1{font-size:24px;line-height:1.35;margin:16px 0 4px}
+h2{font-size:18px;line-height:1.4;margin:32px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:20px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+a{color:var(--link)}
+.meta{color:var(--mu);font-size:14px;margin:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:20px 0}
+.box ul{padding-left:18px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--card);font-weight:600}
+table.wide{min-width:560px}
+td.n,th.n{white-space:nowrap}
+dl{margin:8px 0}
+dt{font-weight:700;margin-top:18px}
+dd{margin:4px 0 0}
+.toc li{margin:10px 0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+footer ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:2px 16px}
+footer li{margin:0}
+footer a{display:inline-block;padding:6px 0}</style>
+<style media="(prefers-color-scheme: dark)">:root{--bg:#0e1014;--fg:#e8ebf0;--mu:#9ba3b1;--line:#2a2e37;--card:#171b22;--link:#74b6ff}</style>
+</head>
+<body>
+<main>
+<nav class="top" aria-label="Site menu"><a href="../">← Play the game</a><a href="./">Guide contents</a><a href="../../guide/strategy.html" lang="ko" hreflang="ko">한국어</a></nav>
+
+<h1>Strategy guide</h1>
+<p class="meta">Peakopia guide · as of v3.6.4 · written <time datetime="2026-12-10">2026-12-10</time></p>
+<p>This page explains, with numbers, how the game’s rules work under the hood: the shape of the price curve, how the crash point is set, signal timing, and what leverage and loans really do to your account, with worked examples. Every game number here comes from the formulas in v3.6.4. If you are new, read <a href="play.html">Getting started</a> and <a href="rules.html">Rules in detail</a> first.</p>
+<div class="box">
+<p><b>Before you start.</b> All money in the game is virtual. There are no payments and nothing can be turned into cash. The charts and rules were made for the game and have nothing to do with real markets. This guide only works inside the game, and it is not investment advice.</p>
+</div>
+
+<h2>Contents</h2>
+<ol class="toc">
+<li><a href="#price">How the price rises</a></li>
+<li><a href="#crash">How the crash point is set</a></li>
+<li><a href="#signal">The volume signal in detail</a></li>
+<li><a href="#examples">When to sell: worked examples</a></li>
+<li><a href="#reentry">Re-entry</a></li>
+<li><a href="#leverage">Leverage: bigger gains, bigger losses</a></li>
+<li><a href="#maxbuy">Max Buy and the climb back</a></li>
+<li><a href="#loan">How loans and credit grades really move</a></li>
+<li><a href="#restart">When you go broke</a></li>
+<li><a href="#partners">Choosing a partner</a></li>
+<li><a href="#levels">Levels, ranks and milestones</a></li>
+<li><a href="#missions">Missions, achievements and the Daily Challenge</a></li>
+<li><a href="#checklist">Checklist: beginner to intermediate</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+</ol>
+
+<h2 id="price">How the price rises</h2>
+<p>In each round the price follows a set curve. It starts slow and keeps speeding up as time passes. Small wiggles and the ups and downs from news sit on top of it. How fast it rises depends on the stock type and the market mood, not on your leverage multiple.</p>
+<p>The table shows how long the price takes to reach +30% and +100% after you buy, at 1x, in a Normal Market, at the default chart speed. Wiggles and news are left out.</p>
+<div class="tw"><table>
+<tr><th>Type</th><th>To +30%</th><th>To +100%</th></tr>
+<tr><td>🏛️ Blue Chip</td><td>about 5.2s</td><td>about 12.5s</td></tr>
+<tr><td>🔥 Hype Stocks</td><td>about 3.7s</td><td>about 9.1s</td></tr>
+<tr><td>🐸 Meme Stocks</td><td>about 2.5s</td><td>about 6.3s</td></tr>
+<tr><td>🧬 Biotech</td><td>about 4.6s</td><td>about 11.1s</td></tr>
+<tr><td>🟡 Penny Stocks</td><td>about 3.2s</td><td>about 7.8s</td></tr>
+<tr><td>🎉 IPOs</td><td>about 2.3s</td><td>about 5.7s</td></tr>
+<tr><td>🌐 Global Giants</td><td>about 4.1s</td><td>about 10s</td></tr>
+<tr><td>🎭 Pump Stocks</td><td>about 3.4s</td><td>about 8.4s</td></tr>
+</table></div>
+<ul>
+<li>For Hype Stocks that is about +7% after 1 second, +23% after 3, +43% after 5 and +82% after 8. The same second is worth more the longer you hold.</li>
+<li>In a 🐂 Bull Run the price rises 25% faster; in a 💤 Sideways Market, 20% slower.</li>
+<li>Each volume bar under the chart covers about 0.6 seconds while you hold.</li>
+<li>After you sell, the chart keeps running quickly until the crash. Peak accuracy on the result card uses the highest price including that part.</li>
+</ul>
+
+<h2 id="crash">How the crash point is set</h2>
+<p>The crash point is set at random once, the moment you buy, and it does not change during the round. Points just above your buy price are common and high points are rare, so you cannot guess it in advance. Reacting to the signal is the real skill in this game.</p>
+<p>Each stock type has its own base rise (see the table in <a href="play.html">Getting started</a>), and the part of the rise above your buy price is multiplied by the values below.</p>
+<div class="tw"><table>
+<tr><th>Factor</th><th>Multiplies the rise by</th></tr>
+<tr><td>Leverage</td><td>Divided by the square root of the multiple (2x ×0.71, 5x ×0.45, 10x ×0.32, 20x ×0.22)</td></tr>
+<tr><td>Market mood</td><td>🐻 Bear Market ×0.85, 🦢 Black Swan Alert ×0.75, 💤 Sideways Market ×1.1, others ×1</td></tr>
+<tr><td>Dip buy</td><td>×1.08 if the chart is 4% or more under the base price before you buy</td></tr>
+<tr><td>Buying high (shown in game as “FOMO buy”)</td><td>×0.93 if the chart is 5% or more above the base price before you buy</td></tr>
+<tr><td>High-Level Difficulty</td><td>From Lv.20, 0.8% less per level, down to −35% at Lv.64</td></tr>
+<tr><td>Wealth Risk</td><td>Starts at $1M in cash: about −10% at $1B, at most −30%</td></tr>
+<tr><td>💎 Moonshot Instinct skill</td><td>+1.5% per level</td></tr>
+</table></div>
+<p><b>Example.</b> A round that would crash at +40% by default, played in a Black Swan Alert at 2x, crashes at about +21%: 40% × 0.75 ÷ 1.41.</p>
+<h3>What keeps crashes from coming too early</h3>
+<ul>
+<li>In a normal round the price always rises for at least 1 to 1.4 seconds after you buy before the signal shows. No round crashes right after you buy.</li>
+<li>In your first 5 real rounds, no crash comes before a point set at random from +20% to +50%. From round 6 to round 10, the chance that this protection applies drops: 83%, 67%, 50%, 33%, 17%.</li>
+</ul>
+<h3>Market moods in numbers</h3>
+<p>🦢 Black Swan Alert shrinks the rise to ×0.75 but multiplies take-profit gains by 1.6. If you sell on the signal, you end up with about 1.2 times your usual gain. 🐻 Bear Market is ×0.85 and ×1.3, about 1.1 times. Your loss when caught stays the same in every mood, though, and the earlier crash makes the signal easier to miss.</p>
+
+<h2 id="signal">The volume signal in detail</h2>
+<h3>From signal to crash</h3>
+<p>The base time is 0.5 seconds, varied each round by 0.85 to 1.15 times, so about 0.43 to 0.58 seconds. Once your net worth passes $10T it gets shorter (about 0.4s at $100Qa, about 0.3s from $1Sx), and no bonus can push it past 1.2 seconds.</p>
+<h3>The price around the signal</h3>
+<ul>
+<li>About 0.8 seconds before the signal the wiggles calm down, and for the last 0.4 seconds the price does not fall. So the real signal always shows while the price is rising.</li>
+<li>After the signal the wiggles come back over 0.8 seconds, and the price keeps moving until the crash.</li>
+<li>The signal bar is about 2 to 3 times taller than the bars just before it, in the same color. Since one bar is about 0.6 seconds, it looks like the right-most bar suddenly growing.</li>
+</ul>
+<h3>The news line at the signal</h3>
+<p>In normal rounds a 📉 bad-news line appears with the signal, such as ‘Profit-taking sales are piling up’ or ‘Short interest is rising’ (there are five lines). This news does not push the price down. The tutorial and boss fights have no volume signal, and the Daily Challenge has the signal but not this news line.</p>
+<h3>Rules for fake news</h3>
+<ul>
+<li>At normal speed, news only starts about 1.3 seconds after you buy. A leveraged round’s shakeout can come sooner.</li>
+<li>After one news item, no other comes for about 2.7 seconds, and no new news starts in the last 2.7 seconds or so before the real signal. That is why fake bad news and the real signal never overlap.</li>
+<li>Fake bad news drops the price for about 0.35 seconds, then it climbs back to its usual path over about 2 seconds.</li>
+<li>While news plays out, a few volume bars also grow. Look at whether the price is still rising, not just at bar height.</li>
+</ul>
+<p>How far one piece of fake bad news drops the price depends on the stock type. Good news lifts Hype Stocks about 12% and then fades, scaled by type the same way.</p>
+<div class="tw"><table>
+<tr><th>Type</th><th>Fake bad-news drop</th></tr>
+<tr><td>🏛️ Blue Chip</td><td>about 9.8%</td></tr>
+<tr><td>🌐 Global Giants</td><td>about 11.2%</td></tr>
+<tr><td>🔥 Hype Stocks · 🐸 Meme Stocks · 🎉 IPOs</td><td>about 14%</td></tr>
+<tr><td>🟡 Penny Stocks</td><td>about 19.6%</td></tr>
+<tr><td>🎭 Pump Stocks</td><td>about 21%</td></tr>
+<tr><td>🧬 Biotech</td><td>about 25.2%</td></tr>
+</table></div>
+<h3>What makes the signal longer, and what does not</h3>
+<p>Only four things lengthen the time from signal to crash: the 🦊 Savvy Fox type (+0.12s), the 🦊 Fox partner (+0.03/0.06/0.1s), the 👂 Informant skill (+0.02s per level) and 🎭 Pump Stocks (+0.12s).</p>
+<p>⏱️ Slow-Mo (0.6×), 🧘 Steady Nerves (−2% per level), the 🪑 Gaming Chair (−3%) and the ‘Slow Chart’ setting (−20%) slow the chart, but the time from signal to crash is set in real seconds, so it stays the same. What they do help with is watching the price and bars calmly.</p>
+<h3>What to watch while you hold</h3>
+<ol>
+<li>Is the price rising?</li>
+<li>Did the right-most volume bar suddenly grow?</li>
+<li>If both are true, sell right away, even if a bad-news line shows with it.</li>
+<li>If the price drops at once with the news, it is a shakeout. At 1x you can hold.</li>
+</ol>
+
+<h2 id="examples">When to sell: worked examples</h2>
+<h3>$1,000 in Hype Stocks at 1x</h3>
+<ul>
+<li>Sell at +30% and you make $300. The $3 buy fee is extra.</li>
+<li>Wait and sell on the signal at +55% and you make $550.</li>
+<li>Miss the signal and get caught, and you lose $700.</li>
+</ul>
+<p>One crash wipes out about 2.3 sells at +30%. By stock type it looks like this.</p>
+<div class="tw"><table>
+<tr><th>Type</th><th class="n">Crash</th><th>Sells at +30% to cover one crash</th></tr>
+<tr><td>🏛️ Blue Chip</td><td class="n">−45%</td><td class="n">1.5</td></tr>
+<tr><td>🌐 Global Giants</td><td class="n">−60%</td><td class="n">2</td></tr>
+<tr><td>🔥 Hype Stocks</td><td class="n">−70%</td><td class="n">about 2.3</td></tr>
+<tr><td>🟡 Penny Stocks</td><td class="n">−75%</td><td class="n">2.5</td></tr>
+<tr><td>🧬 Biotech</td><td class="n">−80%</td><td class="n">about 2.7</td></tr>
+<tr><td>🎉 IPOs</td><td class="n">−85%</td><td class="n">about 2.8</td></tr>
+<tr><td>🐸 Meme Stocks · 🎭 Pump Stocks</td><td class="n">−92%</td><td class="n">about 3.1</td></tr>
+</table></div>
+<p>Waiting for the signal makes gains bigger, but a miss sets you back by the amounts in this table. Until reading the signal feels natural, it is fine to mix in rounds where you sell near +30%.</p>
+<h3>XP depends more on your streak than on your return</h3>
+<p>The base take-profit XP is 8 + peak accuracy ÷ 10 + 1 for every 20% of return (up to 30). Fever doubles it.</p>
+<ul>
+<li>Selling at +30% with 90% peak accuracy gives 19 XP, or 37 XP in Fever.</li>
+<li>Selling at +100% with 95% peak accuracy gives 23 XP.</li>
+</ul>
+<p>Going from +30% to +100% adds only about 4 XP, while Fever doubles it. For levelling, keeping a streak going makes the bigger difference.</p>
+<h3>The streak bonus</h3>
+<p>On a round with a $300 gain, a 3-win streak adds $15 (5%), a 4-win streak $30 (10%), and from 5 in a row Fever adds $75 (25%). The 🔥 Win Streak Instinct skill and the 🐂 Bull partner raise this bonus further. Selling below your buy price or getting caught ends the streak.</p>
+<h3>Working out peak accuracy</h3>
+<p>If you sold at +40% and the highest price before the crash was +50%, your peak accuracy is 1.4 ÷ 1.5, about 93%. Take your buy price as 1 and divide your sell price by the highest price.</p>
+
+<h2 id="reentry">Re-entry</h2>
+<p>If you sold early and the signal has not shown yet, you can go back in once.</p>
+<ul>
+<li>Only after a sell and before the volume signal shows, once per round.</li>
+<li>The amount is the same as the first buy, or your cash if you have less. It does not work under $10.</li>
+<li>The button works 0.7 seconds after you sell, so a double tap does not re-enter by mistake.</li>
+<li>You pay the fee again, and in a leveraged round the liquidation line is reset from the re-entry price.</li>
+<li>There is no re-entry in boss fights, the tutorial or the Daily Challenge.</li>
+<li>Re-entry gains count from the re-entry price. XP and peak accuracy come from your first sell.</li>
+<li>If the re-entry gets caught, your streak ends even if the whole round is in profit.</li>
+</ul>
+<p><b>Example.</b> You sold $1,000 of Hype Stocks at +20% ($200). The chart kept rising with no signal, so you re-entered at +30% and sold on the signal at +60%. The re-entry gain is $1,000 × (1.6 ÷ 1.3 − 1), about $231, for a round total of about $431. Had the re-entry been caught, you would lose $700, the round would end at −$500, and your streak would end too. Keep that in mind during Fever.</p>
+
+<h2 id="leverage">Leverage: bigger gains, bigger losses</h2>
+<p>Leverage multiplies gains and losses by the multiple. But the rise before the crash is divided by the square root of the multiple, so even selling right before the crash does not grow your gain by the full multiple. When a leveraged round gets caught, the loss is the stock’s crash share × multiple × 0.6.</p>
+<div class="tw"><table>
+<tr><th class="n">Multiple</th><th>Gain if sold right before the crash (vs 1x)</th><th>Loss when caught (vs 1x)</th><th>Hype Stocks caught (share of trade amount)</th></tr>
+<tr><td class="n">1x</td><td class="n">×1</td><td class="n">×1</td><td class="n">70%</td></tr>
+<tr><td class="n">2x</td><td class="n">×1.41</td><td class="n">×1.2</td><td class="n">84%</td></tr>
+<tr><td class="n">3x</td><td class="n">×1.73</td><td class="n">×1.8</td><td class="n">126%</td></tr>
+<tr><td class="n">5x</td><td class="n">×2.24</td><td class="n">×3</td><td class="n">210%</td></tr>
+<tr><td class="n">10x</td><td class="n">×3.16</td><td class="n">×6</td><td class="n">420%</td></tr>
+<tr><td class="n">20x</td><td class="n">×4.47</td><td class="n">×12</td><td class="n">840%</td></tr>
+</table></div>
+<p>How far the price rises before the crash at each multiple is in the <a href="#crash">crash point</a> table above, and the buy fee is in the leverage table in <a href="rules.html">Rules in detail</a>.</p>
+<p><b>Example.</b> Take a round that would crash at +50% at 1x. At 2x it crashes at about +35%, and selling just before gives about 71%. At 5x it crashes at about +22% for about 112%, and at 10x at about +16% for about 158%. Caught in that same round with Hype Stocks, you lose 84% at 2x, 210% at 5x and 420% at 10x. Losses never take more than your cash.</p>
+<h3>Liquidation and fake bad news</h3>
+<ul>
+<li>The liquidation line is buy price × (1 − 0.85 ÷ multiple): −17% at 5x, −8.5% at 10x and about −4.3% at 20x. Touch it and you lose the whole trade amount and the round ends.</li>
+<li>Compare that with the fake bad-news drops above: Biotech, Pump Stocks and Penny Stocks can hit the line from a single piece of fake news near your buy price even at 5x. At 10x or more, any type can.</li>
+<li>A leveraged round can also get one extra shakeout before the signal (16% chance at 2x, up to 75% at 10x and above). It drops 5–18% times the same per-type factor as the fake bad-news table above (Blue Chip 0.7, Global Giants 0.8, Penny Stocks 1.4, Pump Stocks 1.5, Biotech 1.8, all others 1), and it is always over before the signal.</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li>XP counts how far the price rose, so leverage does not raise XP. Since the crash comes sooner, it can even lower it a little.</li>
+<li>The multiple you pick stays set for later rounds until you close the game. It goes back to 1x when you retire, declare bankruptcy, start fresh or reopen the game.</li>
+<li>The 🐉 Dragon partner adds +3/6/10% to take-profit gains on leveraged rounds, but it does not reduce losses.</li>
+</ul>
+
+<h2 id="maxbuy">Max Buy and the climb back</h2>
+<p>Max Buy ignores % of limit and the Trade limit and buys with all your cash. It opens at the Day Trader rank and stays on for one round. If you get caught, your whole cash shrinks by the stock’s crash share. To get back to where you were, you then need these gains.</p>
+<div class="tw"><table>
+<tr><th>Type</th><th class="n">Crash</th><th>Cash left</th><th>Gain needed to recover</th></tr>
+<tr><td>🏛️ Blue Chip</td><td class="n">−45%</td><td class="n">55%</td><td class="n">+82%</td></tr>
+<tr><td>🌐 Global Giants</td><td class="n">−60%</td><td class="n">40%</td><td class="n">+150%</td></tr>
+<tr><td>🔥 Hype Stocks</td><td class="n">−70%</td><td class="n">30%</td><td class="n">+233%</td></tr>
+<tr><td>🟡 Penny Stocks</td><td class="n">−75%</td><td class="n">25%</td><td class="n">+300%</td></tr>
+<tr><td>🧬 Biotech</td><td class="n">−80%</td><td class="n">20%</td><td class="n">+400%</td></tr>
+<tr><td>🎉 IPOs</td><td class="n">−85%</td><td class="n">15%</td><td class="n">+567%</td></tr>
+<tr><td>🐸 Meme Stocks · 🎭 Pump Stocks</td><td class="n">−92%</td><td class="n">8%</td><td class="n">+1,150%</td></tr>
+</table></div>
+<p><b>Example.</b> With $10,000 in cash, a $6,000 Trade limit and 25% of limit, a normal buy is $1,500. Caught on Hype Stocks, you lose $1,050. Play the same round with Max Buy and all $10,000 goes in, and you lose $7,000.</p>
+<ul>
+<li>With leverage on as well, the crash share is multiplied by the multiple × 0.6. A 2x Max Buy on Hype Stocks costs 84% of your cash.</li>
+<li>The 🦁 Lion partner adds +3/6/10% to take-profit gains on Max Buy rounds. Losses stay the same.</li>
+</ul>
+
+<h2 id="loan">How loans and credit grades really move</h2>
+<p>How to borrow, and how much each grade lets you borrow, is in <a href="rules.html">Rules in detail</a>. This section works out how your credit grade and debt actually move from round to round. Look at the numbers below once before you decide.</p>
+<h3>How your credit grade moves</h3>
+<ul>
+<li>You start at BB (AAA is best, D is worst). Every loan drops you 4 grades, and at D you cannot borrow more. Paying off all your debt raises you 1 grade.</li>
+<li>Each round you start with no debt counts toward an upgrade: 1 grade every 15 such rounds from D up to BBB, and every 30 at A and AA.</li>
+<li>If you never borrow, going from BB to AAA takes 90 rounds (15 + 15 + 30 + 30).</li>
+<li>One loan at BB takes you to C, and paying it off brings you to CC. Getting back to BB then takes about 45 more debt-free rounds.</li>
+</ul>
+<h3>Interest is added when a round starts</h3>
+<p>While you are in debt, interest is added each time you start a round. Daily Challenge rounds add none. If you leave the debt for 10 rounds, it grows like this.</p>
+<div class="tw"><table>
+<tr><th>Credit grade</th><th>Interest per round</th><th>Debt after 10 rounds</th></tr>
+<tr><td>AAA</td><td>40%</td><td>about 28.9×</td></tr>
+<tr><td>AA</td><td>42%</td><td>about 33.3×</td></tr>
+<tr><td>A</td><td>44%</td><td>about 38.3×</td></tr>
+<tr><td>BBB</td><td>47%</td><td>about 47.1×</td></tr>
+<tr><td>BB</td><td>49%</td><td>about 53.9×</td></tr>
+<tr><td>B</td><td>51%</td><td>about 61.6×</td></tr>
+<tr><td>CCC</td><td>53%</td><td>about 70.3×</td></tr>
+<tr><td>CC</td><td>56%</td><td>about 85.4×</td></tr>
+<tr><td>C</td><td>58%</td><td>about 97×</td></tr>
+<tr><td>D</td><td>60%</td><td>about 110×</td></tr>
+</table></div>
+<h3>Example: one loan at BB on Lv.10</h3>
+<p>At Lv.10 the level Trade limit is $5,990 (with no gear). A loan at BB is twice that, so you borrow $11,980 and your credit drops to C (58% per round). Your debt limit is 25 times the Trade limit: $149,750. Left alone, with no Auto Repay from take profits, the debt grows like this.</p>
+<div class="tw"><table>
+<tr><th>After borrowing</th><th>Debt</th></tr>
+<tr><td>Start of round 1</td><td>about $18,928</td></tr>
+<tr><td>Start of round 2</td><td>about $29,907</td></tr>
+<tr><td>Start of round 3</td><td>about $47,253</td></tr>
+<tr><td>Start of round 4</td><td>about $74,660</td></tr>
+<tr><td>Start of round 5</td><td>about $117,962</td></tr>
+<tr><td>Start of round 6</td><td>about $186,380 (over the limit)</td></tr>
+</table></div>
+<p>In round 6, the roughly $36,630 over the limit is repaid from your cash automatically. If your cash is short but cash plus investments can cover it, the round does not start and you are told to withdraw. If both fall short, you go into Credit Default, and if you accept the seizure, your gear, consumables, investments and remaining cash are taken (the exact steps are in the <a href="faq.html#loan">FAQ</a>).</p>
+<ul>
+<li>While you are in debt, 30% of each take-profit gain pays it down automatically.</li>
+<li>A Legend 🐻 Bear partner cuts interest by 30%, so 49% at BB becomes about 34.3%.</li>
+</ul>
+
+<h2 id="restart">When you go broke</h2>
+<p>When your cash plus investments falls under $100, the broke screen appears. How the comeback bonus, Start fresh, bankruptcy and the Restart Fund differ is covered in the <a href="faq.html#broke">FAQ</a>.</p>
+<p>Start fresh and bankruptcy both put you back at 1x with Max Buy off. With % of limit at 25%, one crash at 1x then never costs more than 23% of your cash (25% × 92%), because the trade amount is that % of your cash or your Trade limit, whichever is smaller. So you still have money to keep going after a few misses.</p>
+
+<h2 id="partners">Choosing a partner</h2>
+<p>Bond grows by 1 every round, by 1 more for a take profit and by 3 for a boss defeat. At 50 a partner becomes an Adult, at 450 a Legend. If about half your rounds are take profits, bond grows by 1.5 a round on average: about 34 rounds to Adult and about 300 to Legend. Only the equipped partner gives its effect, and the numbers are always fixed.</p>
+<div class="tw"><table>
+<tr><th class="n">Partner</th><th>Effect (Baby/<wbr>Adult/<wbr>Legend)</th><th>Suits you if</th></tr>
+<tr><td class="n">🐹 Hamster</td><td>Take-profit round XP +5/10/15%<br>Legend: a 19 XP take profit → about 21 XP</td><td>you want to level up faster</td></tr>
+<tr><td class="n">🐶 Corgi</td><td>Daily gift cash +10/20/30%</td><td>you play a little every day</td></tr>
+<tr><td class="n">🐂 Bull</td><td>Streak bonus +10/20/30%<br>Legend: the 25% Fever bonus → 32.5%</td><td>you keep long streaks going</td></tr>
+<tr><td class="n">🐧 Penguin</td><td>Boss bounty +10/20/30%<br>Legend: a 35% new-entry bounty → 45.5%</td><td>you are filling the Boss Book</td></tr>
+<tr><td class="n">🐱 Cat</td><td>Hot Tip range −10/20/30%<br>Legend: a range about 50% wide → about 35%</td><td>you use Hot Tips often</td></tr>
+<tr><td class="n">🐼 Panda</td><td>Investment interest +5/10/15%</td><td>you leave money in investments for long</td></tr>
+<tr><td class="n">🐿️ Squirrel</td><td>Buy fee −10/20/30%<br>Legend: the 0.3% fee at 1x → 0.21%</td><td>you play a lot of rounds</td></tr>
+<tr><td class="n">🦊 Fox</td><td>Volume signal +0.03/<wbr>0.06/<wbr>0.1s<br>Legend: the 0.5s base → 0.6s</td><td>you tend to react late</td></tr>
+<tr><td class="n">🐉 Dragon</td><td>Take-profit gain on leveraged rounds +3/6/10%</td><td>you use leverage (losses stay the same)</td></tr>
+<tr><td class="n">🐢 Turtle</td><td>Crash loss −5/10/15%<br>Legend: Meme Stocks’ 92% → 78.2%</td><td>you want smaller losses (not liquidation)</td></tr>
+<tr><td class="n">🦁 Lion</td><td>Take-profit gain on Max Buy rounds +3/6/10%</td><td>you use Max Buy (losses stay the same)</td></tr>
+<tr><td class="n">🐻 Bear</td><td>Loan interest −10/20/30%<br>Legend: 49% at BB → about 34.3%</td><td>you are paying off debt</td></tr>
+</table></div>
+<p>Each friend keeps its own bond, so sticking with one partner gets it to Legend sooner. How each one joins is on the <a href="grow.html">Growth</a> page.</p>
+
+<h2 id="levels">Levels, ranks and milestones</h2>
+<p>Take-profit XP uses the formula above, multiplied by 2 in Fever, by 1.2 for the 🐿️ Scalper Squirrel type, and by the 🐹 Hamster effect, and raised further by 📚 Trade Review, the 🏠 Downtown Studio and retirement bonuses. Getting caught gives 3 XP. Trade limits in the table are the level’s own, with no gear and no market mood effect.</p>
+<div class="tw"><table>
+<tr><th class="n">Level</th><th class="n">Total XP</th><th>Trade limit</th></tr>
+<tr><td class="n">Lv.5</td><td class="n">360</td><td class="n">$2,220</td></tr>
+<tr><td class="n">Lv.10</td><td class="n">1,260</td><td class="n">$5,990</td></tr>
+<tr><td class="n">Lv.20</td><td class="n">4,560</td><td class="n">$43,740</td></tr>
+<tr><td class="n">Lv.30</td><td class="n">9,860</td><td class="n">$319,470</td></tr>
+<tr><td class="n">Lv.40</td><td class="n">17,160</td><td class="n">about $2.33M</td></tr>
+<tr><td class="n">Lv.50</td><td class="n">26,460</td><td class="n">about $17.05M</td></tr>
+<tr><td class="n">Lv.60</td><td class="n">37,760</td><td class="n">about $124.52M</td></tr>
+</table></div>
+<ul>
+<li>At around 20 XP per take profit, reaching Lv.10 takes about 60 take profits, not counting mission rewards.</li>
+<li>The Trade limit grows by 22% per level, and from Lv.20 to Lv.64 crashes come a little sooner. The 25 ranks and what they open are on the <a href="grow.html">Growth</a> page.</li>
+<li>★ Milestones on the Level road (chart themes, name frames, emblems, medals and so on) are decor and features. They pay no money, XP or SP, so they do not change your results.</li>
+<li>Each time your lifetime best total assets passes the next big unit ($100K, $1B, $10T and so on), a quiet record card appears. There is no reward.</li>
+</ul>
+
+<h2 id="missions">Missions, achievements and the Daily Challenge</h2>
+<ul>
+<li>8 daily missions change at midnight (more kinds appear as your rank rises), 10 weekly missions change every Monday, and the 20 career missions set a bigger goal each time you reach one.</li>
+<li>Many missions reward chart reading: ‘Peak accuracy 90%+’, ‘📊 Sell within 1s of the signal’ (a take profit within 1 real second of the signal) and ‘Hold through bad news &amp; profit’, for example.</li>
+<li>Missions that pull in opposite directions, such as a quick profit at +10–30% and a sell at x3 or more, are best aimed for one round at a time.</li>
+<li>Achievements climb from ★1 to ★5 as you repeat them. 🙏 Golden Touch (peak accuracy 95%+) and 🧘 Calm Hands (x2 or more within 1s of the signal) are signal-reading achievements too.</li>
+</ul>
+<h3>Daily Challenge</h3>
+<ul>
+<li>Once a day you play 5 rounds with the same crash points as everyone else. Your money is not used, and you play at 1x, with no items, under Normal Market rules.</li>
+<li>Your score is your sell return as-is (+42% is 42 points). A crash costs 30 points.</li>
+<li>The reward is your level Trade limit (1x) for every 100 points, up to 3 times (300 points), plus 40 XP. The 🛩️ Private Jet gear raises it.</li>
+<li>Since one crash costs 30 points, selling on the signal in all 5 rounds is what protects your score.</li>
+</ul>
+
+<h2 id="checklist">Checklist: beginner to intermediate</h2>
+<h3>From the start to Lv.10</h3>
+<ol>
+<li>Start at 25% of limit and 1x.</li>
+<li>Pick stocks by the ‘Crash −N%’ under each name. Blue Chip and Hype Stocks are easiest at first.</li>
+<li>Every round, follow ‘What to watch while you hold’ above and read bars and price together.</li>
+<li>If you sold early and the signal has not shown, think about re-entry.</li>
+<li>Read the rule screen fully before your first boss fight in round 10.</li>
+<li>Make a backup code once. How to make one, and how offline play works, is in the <a href="faq.html#save">FAQ</a>.</li>
+</ol>
+<h3>Lv.10 to Lv.30</h3>
+<ol>
+<li>Before each round, check the market mood chip and your leverage multiple.</li>
+<li>Try small multiples like 2x first, and avoid high multiples on types that swing hard.</li>
+<li>The 🛡️ Stop-Loss Shield (8% or more of the trade amount) cuts a Hype Stocks crash from 70% to 17.5%. It pays for itself if you get caught more often than about once every 7 rounds.</li>
+<li>Switch to a partner that fits how you play and keep raising one.</li>
+<li>Borrow only when you can see how you will repay. Debt-free rounds raise your credit on their own.</li>
+<li>💳 Broker VIP, which opens at Chart Master, removes the buy fee.</li>
+<li>If you are leaving money in investments, Max Buy and 10x+ rounds halve Patience.</li>
+</ol>
+
+<h2 id="mistakes">Common mistakes</h2>
+<dl>
+<dt>Forgetting leverage is still on</dt>
+<dd>The multiple you pick stays set for the next round. Check it before you start.</dd>
+<dt>Thinking Slow-Mo makes the signal longer</dt>
+<dd>The real time after the signal stays about 0.5 seconds.</dd>
+<dt>Forcing a re-entry during Fever</dt>
+<dd>If the re-entry gets caught, your streak ends even if the whole round is in profit.</dd>
+<dt>Leaving % of limit unchanged in a Liquidity Party</dt>
+<dd>The Trade limit doubles, so the same % means twice the amount per round, and twice the loss when caught.</dd>
+<dt>Ignoring the market mood chip</dt>
+<dd>In a Bear Market and a Black Swan Alert, crashes come 15% and 25% sooner. Waiting as usual makes it easy to miss the signal.</dd>
+<dt>Carrying debt for a long time</dt>
+<dd>Every round adds 40–60% interest. Debt borrowed at BB can pass the limit in 6 rounds.</dd>
+<dt>Trying to win it all back with Max Buy</dt>
+<dd>A caught Hype Stocks Max Buy leaves 30% of your cash, and getting back takes +233%.</dd>
+</dl>
+
+<div class="box">
+<p>The numbers on this page are updated when the game changes. If you spot a difference, please tell us at <a href="mailto:melange.labb@gmail.com">melange.labb@gmail.com</a>. All money in the game is virtual, and this guide is not investment advice.</p>
+</div>
+
+<footer>
+<ul><li><a href="./">Guide home</a></li><li><a href="play.html">Getting started</a></li><li><a href="rules.html">Rules in detail</a></li><li><a href="grow.html">Growth</a></li><li><a href="strategy.html">Strategy guide</a></li><li><a href="words.html">Glossary</a></li><li><a href="faq.html">FAQ</a></li><li><a href="updates.html">Update notes</a></li><li><a href="../privacy.html">Privacy Policy</a></li><li><a href="../about.html">About</a></li></ul>
+<p class="meta">All money in the game is virtual. Nothing here is investment advice.</p>
+<p class="meta">Peakopia · Operated by melange lab · as of v3.6.4</p>
+</footer>
+</main>
+</body>
+</html>
