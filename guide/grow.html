@@ -48,7 +48,9 @@ dd{margin:4px 0 0}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 footer ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:2px 16px}
 footer li{margin:0}
-footer a{display:inline-block;padding:6px 0}</style>
+footer a{display:inline-block;padding:6px 0}td,th{overflow-wrap:break-word}
+@media (max-width:600px){table.stack{min-width:0}table.stack tr.hd{display:none}table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}table.stack tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 12px}table.stack td{border:0;padding:2px 0}table.stack td[data-label]::before{content:attr(data-label) ": ";color:var(--mu);font-size:14px}table.stack td:first-child{font-weight:600}table.stack td:first-child::before{content:none}}
+</style>
 <style media="(prefers-color-scheme: dark)">:root{--bg:#0e1014;--fg:#e8ebf0;--mu:#9ba3b1;--line:#2a2e37;--card:#171b22;--link:#74b6ff}</style>
 </head>
 <body>
@@ -135,20 +137,20 @@ footer a{display:inline-block;padding:6px 0}</style>
 <li>효과는 늘 같은 숫자예요. 확률이나 뽑기는 없어요.</li>
 <li>판 도중에 파트너를 바꾸면 다음 판부터 적용돼요.</li>
 </ul>
-<div class="tw"><table class="wide">
-<tr><th>파트너</th><th>효과</th><th>아기</th><th>어른</th><th>전설</th><th>합류 조건</th></tr>
-<tr><td>🐹 햄스터</td><td>익절 판 경험치</td><td>+5%</td><td>+10%</td><td>+15%</td><td>개미 계급</td></tr>
-<tr><td>🐶 코기</td><td>매일 선물 현금</td><td>+10%</td><td>+20%</td><td>+30%</td><td>단타충 계급</td></tr>
-<tr><td>🐂 황소</td><td>연속 익절 보너스</td><td>+10%</td><td>+20%</td><td>+30%</td><td>5연속 익절 업적</td></tr>
-<tr><td>🐧 펭귄</td><td>보스 현상금</td><td>+10%</td><td>+20%</td><td>+30%</td><td>첫 보스 처치</td></tr>
-<tr><td>🐱 고양이</td><td>찌라시 범위 (늘 맞음)</td><td>−10%</td><td>−20%</td><td>−30%</td><td>스윙러 계급</td></tr>
-<tr><td>🐼 판다</td><td>투자 상품 이자</td><td>+5%</td><td>+10%</td><td>+15%</td><td>슈퍼개미 계급</td></tr>
-<tr><td>🐿️ 다람쥐</td><td>매수 수수료</td><td>−10%</td><td>−20%</td><td>−30%</td><td>전업투자자 계급</td></tr>
-<tr><td>🦊 여우</td><td>거래량 신호 더 일찍</td><td>0.03초</td><td>0.06초</td><td>0.1초</td><td>차트 장인 계급</td></tr>
-<tr><td>🐉 드래곤</td><td>레버리지 판 익절 수익</td><td>+3%</td><td>+6%</td><td>+10%</td><td>보스 5종 처치</td></tr>
-<tr><td>🐢 거북이</td><td>폭락 손실</td><td>−5%</td><td>−10%</td><td>−15%</td><td>큰손 계급</td></tr>
-<tr><td>🦁 사자</td><td>영끌 판 익절 수익</td><td>+3%</td><td>+6%</td><td>+10%</td><td>펀드매니저 계급</td></tr>
-<tr><td>🐻 곰</td><td>대출 이자</td><td>−10%</td><td>−20%</td><td>−30%</td><td>세력 계급</td></tr>
+<div class="tw"><table class="wide stack">
+<tr class="hd"><th>파트너</th><th>효과</th><th>아기</th><th>어른</th><th>전설</th><th>합류 조건</th></tr>
+<tr><td data-label="파트너">🐹 햄스터</td><td data-label="효과">익절 판 경험치</td><td data-label="아기">+5%</td><td data-label="어른">+10%</td><td data-label="전설">+15%</td><td data-label="합류 조건">개미 계급</td></tr>
+<tr><td data-label="파트너">🐶 코기</td><td data-label="효과">매일 선물 현금</td><td data-label="아기">+10%</td><td data-label="어른">+20%</td><td data-label="전설">+30%</td><td data-label="합류 조건">단타충 계급</td></tr>
+<tr><td data-label="파트너">🐂 황소</td><td data-label="효과">연속 익절 보너스</td><td data-label="아기">+10%</td><td data-label="어른">+20%</td><td data-label="전설">+30%</td><td data-label="합류 조건">5연속 익절 업적</td></tr>
+<tr><td data-label="파트너">🐧 펭귄</td><td data-label="효과">보스 현상금</td><td data-label="아기">+10%</td><td data-label="어른">+20%</td><td data-label="전설">+30%</td><td data-label="합류 조건">첫 보스 처치</td></tr>
+<tr><td data-label="파트너">🐱 고양이</td><td data-label="효과">찌라시 범위 (늘 맞음)</td><td data-label="아기">−10%</td><td data-label="어른">−20%</td><td data-label="전설">−30%</td><td data-label="합류 조건">스윙러 계급</td></tr>
+<tr><td data-label="파트너">🐼 판다</td><td data-label="효과">투자 상품 이자</td><td data-label="아기">+5%</td><td data-label="어른">+10%</td><td data-label="전설">+15%</td><td data-label="합류 조건">슈퍼개미 계급</td></tr>
+<tr><td data-label="파트너">🐿️ 다람쥐</td><td data-label="효과">매수 수수료</td><td data-label="아기">−10%</td><td data-label="어른">−20%</td><td data-label="전설">−30%</td><td data-label="합류 조건">전업투자자 계급</td></tr>
+<tr><td data-label="파트너">🦊 여우</td><td data-label="효과">거래량 신호 더 일찍</td><td data-label="아기">0.03초</td><td data-label="어른">0.06초</td><td data-label="전설">0.1초</td><td data-label="합류 조건">차트 장인 계급</td></tr>
+<tr><td data-label="파트너">🐉 드래곤</td><td data-label="효과">레버리지 판 익절 수익</td><td data-label="아기">+3%</td><td data-label="어른">+6%</td><td data-label="전설">+10%</td><td data-label="합류 조건">보스 5종 처치</td></tr>
+<tr><td data-label="파트너">🐢 거북이</td><td data-label="효과">폭락 손실</td><td data-label="아기">−5%</td><td data-label="어른">−10%</td><td data-label="전설">−15%</td><td data-label="합류 조건">큰손 계급</td></tr>
+<tr><td data-label="파트너">🦁 사자</td><td data-label="효과">영끌 판 익절 수익</td><td data-label="아기">+3%</td><td data-label="어른">+6%</td><td data-label="전설">+10%</td><td data-label="합류 조건">펀드매니저 계급</td></tr>
+<tr><td data-label="파트너">🐻 곰</td><td data-label="효과">대출 이자</td><td data-label="아기">−10%</td><td data-label="어른">−20%</td><td data-label="전설">−30%</td><td data-label="합류 조건">세력 계급</td></tr>
 </table></div>
 <p>여우 파트너로 신호가 길어져도 최대 1.2초는 그대로예요. 거북이 파트너는 강제청산 손실은 줄이지 않아요. 예전에 있던 ‘가장 많이 자란 친구 경험치 +3/6%’는 v3.6.0에서 이 효과표로 바뀌었어요.</p>
 
@@ -158,17 +160,17 @@ footer a{display:inline-block;padding:6px 0}</style>
 <li>은퇴해도 그대로 남아요.</li>
 <li>빚이 있으면 올릴 수 없고, 빚으로 파산하면 압류돼요.</li>
 </ul>
-<div class="tw"><table class="wide">
-<tr><th>장비 (D → SSS)</th><th>효과 (D → SSS)</th><th>D 계급</th><th>C~SSS 레벨</th></tr>
-<tr><td>🖥️ 듀얼 모니터 → 신의 모니터</td><td>익절 수익 +3% → +9%</td><td>단타충</td><td>20·35·50·70·85·100</td></tr>
-<tr><td>🪑 게이밍 의자 → 신선놀음 소파</td><td>차트 속도 −3%, C부터 1배 판 손절 손실 −5% → −30%</td><td>슈퍼개미</td><td>25·45·60·75·95·110</td></tr>
-<tr><td>💳 증권사 VIP → 신의 회계사</td><td>수수료·레버리지 이자 면제, C부터 1배 판 세금 −5% → −30%</td><td>차트 장인</td><td>35·50·70·85·105·120</td></tr>
-<tr><td>🏠 증권가 오피스텔 → 신의 별장</td><td>얻는 XP +5% → +8%</td><td>큰손</td><td>40·60·80·100·120·140</td></tr>
-<tr><td>🏎️ 슈퍼카 → 신의 슈퍼카</td><td>1배 투자 한도 +10% → +16%</td><td>펀드매니저</td><td>45·65·85·110·130·150</td></tr>
-<tr><td>🛥️ 요트 → 신의 요트</td><td>1배 투자 한도 +20% → +32%</td><td>헤지펀드</td><td>55·75·100·120·145·165</td></tr>
-<tr><td>🏢 번화가 빌딩 → 신의 타워</td><td>일일 미션 현금 2배 + 기본 한도의 2% → 12%</td><td>차트골목 늑대</td><td>60·85·110·130·155·180</td></tr>
-<tr><td>🛩️ 전용기 → 신의 은하 여행</td><td>챌린지 보상 +10% → +50%</td><td>투자의 신</td><td>70·95·120·145·170·195</td></tr>
-<tr><td>🏦 증권사 인수 → 신의 거래소</td><td>1배 투자 한도 +50% → +80%</td><td>시장 그 자체</td><td>80·105·135·160·185·210</td></tr>
+<div class="tw"><table class="wide stack">
+<tr class="hd"><th>장비 (D → SSS)</th><th>효과 (D → SSS)</th><th>D 계급</th><th>C~SSS 레벨</th></tr>
+<tr><td data-label="장비 (D → SSS)">🖥️ 듀얼 모니터 → 신의 모니터</td><td data-label="효과 (D → SSS)">익절 수익 +3% → +9%</td><td data-label="D 계급">단타충</td><td data-label="C~SSS 레벨">20·35·50·70·85·100</td></tr>
+<tr><td data-label="장비 (D → SSS)">🪑 게이밍 의자 → 신선놀음 소파</td><td data-label="효과 (D → SSS)">차트 속도 −3%, C부터 1배 판 손절 손실 −5% → −30%</td><td data-label="D 계급">슈퍼개미</td><td data-label="C~SSS 레벨">25·45·60·75·95·110</td></tr>
+<tr><td data-label="장비 (D → SSS)">💳 증권사 VIP → 신의 회계사</td><td data-label="효과 (D → SSS)">수수료·레버리지 이자 면제, C부터 1배 판 세금 −5% → −30%</td><td data-label="D 계급">차트 장인</td><td data-label="C~SSS 레벨">35·50·70·85·105·120</td></tr>
+<tr><td data-label="장비 (D → SSS)">🏠 증권가 오피스텔 → 신의 별장</td><td data-label="효과 (D → SSS)">얻는 XP +5% → +8%</td><td data-label="D 계급">큰손</td><td data-label="C~SSS 레벨">40·60·80·100·120·140</td></tr>
+<tr><td data-label="장비 (D → SSS)">🏎️ 슈퍼카 → 신의 슈퍼카</td><td data-label="효과 (D → SSS)">1배 투자 한도 +10% → +16%</td><td data-label="D 계급">펀드매니저</td><td data-label="C~SSS 레벨">45·65·85·110·130·150</td></tr>
+<tr><td data-label="장비 (D → SSS)">🛥️ 요트 → 신의 요트</td><td data-label="효과 (D → SSS)">1배 투자 한도 +20% → +32%</td><td data-label="D 계급">헤지펀드</td><td data-label="C~SSS 레벨">55·75·100·120·145·165</td></tr>
+<tr><td data-label="장비 (D → SSS)">🏢 번화가 빌딩 → 신의 타워</td><td data-label="효과 (D → SSS)">일일 미션 현금 2배 + 기본 한도의 2% → 12%</td><td data-label="D 계급">차트골목 늑대</td><td data-label="C~SSS 레벨">60·85·110·130·155·180</td></tr>
+<tr><td data-label="장비 (D → SSS)">🛩️ 전용기 → 신의 은하 여행</td><td data-label="효과 (D → SSS)">챌린지 보상 +10% → +50%</td><td data-label="D 계급">투자의 신</td><td data-label="C~SSS 레벨">70·95·120·145·170·195</td></tr>
+<tr><td data-label="장비 (D → SSS)">🏦 증권사 인수 → 신의 거래소</td><td data-label="효과 (D → SSS)">1배 투자 한도 +50% → +80%</td><td data-label="D 계급">시장 그 자체</td><td data-label="C~SSS 레벨">80·105·135·160·185·210</td></tr>
 </table></div>
 <p>레버리지 판과 영끌 판에서는 모니터가 단계와 관계없이 +3%만 줘요.</p>
 
@@ -180,24 +182,24 @@ footer a{display:inline-block;padding:6px 0}</style>
 
 <h2>투자 상품 💼</h2>
 <p>내 계좌 탭에서 예수금을 투자 상품에 넣어 둘 수 있어요. 판을 하는 동안 이자가 붙거나, 출렁임이 있는 상품은 손실이 날 수도 있어요. 이자와 출렁임은 판 수가 아니라 플레이 시간으로 세고, 한 판은 최대 6초로 셈해요.</p>
-<div class="tw"><table class="wide">
-<tr><th>분류</th><th>상품</th><th>특징</th><th>열림</th></tr>
-<tr><td>예금·적금</td><td>🏦 정기적금</td><td>원금 보장 · 수수료 없음 · 언제든 빼기</td><td>처음부터</td></tr>
-<tr><td>예금·적금</td><td>🗓️ 정기예금</td><td>출렁임 없음 · 오래 둘수록 이율 ↑ · 만기 전 해지 수수료 최대 2%</td><td>단타충</td></tr>
-<tr><td>채권</td><td>📜 국채</td><td>거의 안전 · 하락장에도 이자</td><td>개미</td></tr>
-<tr><td>채권</td><td>🧾 회사채</td><td>국채보다 이자 많고 조금 출렁임</td><td>세력</td></tr>
-<tr><td>부동산</td><td>🏢 부동산 리츠</td><td>출렁임 있음 · 하락장엔 이자 줄어듦</td><td>스윙러</td></tr>
-<tr><td>부동산</td><td>🏠 월세 주택</td><td>월세가 판마다 예수금으로 · 팔 때 수수료 큼</td><td>투자의 신</td></tr>
-<tr><td>부동산</td><td>🏙️ 오피스 빌딩</td><td>한도 큼 · 40분 묵혀야 제값</td><td>Lv.70</td></tr>
-<tr><td>주식·펀드</td><td>📊 인덱스 펀드</td><td>시장 평균 · 출렁임 있음</td><td>슈퍼개미</td></tr>
-<tr><td>주식·펀드</td><td>🌳 배당주 펀드</td><td>배당이 판마다 예수금으로 · 주가는 출렁임</td><td>헤지펀드</td></tr>
-<tr><td>주식·펀드</td><td>📈 성장주 펀드</td><td>이율 높고 출렁임 큼</td><td>Lv.100</td></tr>
-<tr><td>주식·펀드</td><td>🛰️ 우주항공 펀드</td><td>가장 큰 펀드 · 50분 묵혀야 제값</td><td>Lv.150</td></tr>
-<tr><td>해외·금</td><td>🌐 해외 주식 펀드</td><td>하락장 영향 절반 · 환전 수수료</td><td>시장 그 자체</td></tr>
-<tr><td>해외·금</td><td>🟡 금</td><td>장세와 상관없이 일정 · 조금 출렁임</td><td>큰손</td></tr>
-<tr><td>큰손 운용</td><td>🏛️ 국부펀드 위탁</td><td>순자산의 30%까지 이자 · 출렁임 없음</td><td>순자산 1,000조</td></tr>
-<tr><td>큰손 운용</td><td>🚄 글로벌 인프라</td><td>순자산의 20%까지 이자 · 조금 출렁임</td><td>순자산 1,000조</td></tr>
-<tr><td>큰손 운용</td><td>🌆 지주회사 지분</td><td>순자산의 10%까지 이자 · 출렁임 있음</td><td>순자산 1,000조</td></tr>
+<div class="tw"><table class="wide stack">
+<tr class="hd"><th>분류</th><th>상품</th><th>특징</th><th>열림</th></tr>
+<tr><td data-label="분류">예금·적금</td><td data-label="상품">🏦 정기적금</td><td data-label="특징">원금 보장 · 수수료 없음 · 언제든 빼기</td><td data-label="열림">처음부터</td></tr>
+<tr><td data-label="분류">예금·적금</td><td data-label="상품">🗓️ 정기예금</td><td data-label="특징">출렁임 없음 · 오래 둘수록 이율 ↑ · 만기 전 해지 수수료 최대 2%</td><td data-label="열림">단타충</td></tr>
+<tr><td data-label="분류">채권</td><td data-label="상품">📜 국채</td><td data-label="특징">거의 안전 · 하락장에도 이자</td><td data-label="열림">개미</td></tr>
+<tr><td data-label="분류">채권</td><td data-label="상품">🧾 회사채</td><td data-label="특징">국채보다 이자 많고 조금 출렁임</td><td data-label="열림">세력</td></tr>
+<tr><td data-label="분류">부동산</td><td data-label="상품">🏢 부동산 리츠</td><td data-label="특징">출렁임 있음 · 하락장엔 이자 줄어듦</td><td data-label="열림">스윙러</td></tr>
+<tr><td data-label="분류">부동산</td><td data-label="상품">🏠 월세 주택</td><td data-label="특징">월세가 판마다 예수금으로 · 팔 때 수수료 큼</td><td data-label="열림">투자의 신</td></tr>
+<tr><td data-label="분류">부동산</td><td data-label="상품">🏙️ 오피스 빌딩</td><td data-label="특징">한도 큼 · 40분 묵혀야 제값</td><td data-label="열림">Lv.70</td></tr>
+<tr><td data-label="분류">주식·펀드</td><td data-label="상품">📊 인덱스 펀드</td><td data-label="특징">시장 평균 · 출렁임 있음</td><td data-label="열림">슈퍼개미</td></tr>
+<tr><td data-label="분류">주식·펀드</td><td data-label="상품">🌳 배당주 펀드</td><td data-label="특징">배당이 판마다 예수금으로 · 주가는 출렁임</td><td data-label="열림">헤지펀드</td></tr>
+<tr><td data-label="분류">주식·펀드</td><td data-label="상품">📈 성장주 펀드</td><td data-label="특징">이율 높고 출렁임 큼</td><td data-label="열림">Lv.100</td></tr>
+<tr><td data-label="분류">주식·펀드</td><td data-label="상품">🛰️ 우주항공 펀드</td><td data-label="특징">가장 큰 펀드 · 50분 묵혀야 제값</td><td data-label="열림">Lv.150</td></tr>
+<tr><td data-label="분류">해외·금</td><td data-label="상품">🌐 해외 주식 펀드</td><td data-label="특징">하락장 영향 절반 · 환전 수수료</td><td data-label="열림">시장 그 자체</td></tr>
+<tr><td data-label="분류">해외·금</td><td data-label="상품">🟡 금</td><td data-label="특징">장세와 상관없이 일정 · 조금 출렁임</td><td data-label="열림">큰손</td></tr>
+<tr><td data-label="분류">큰손 운용</td><td data-label="상품">🏛️ 국부펀드 위탁</td><td data-label="특징">순자산의 30%까지 이자 · 출렁임 없음</td><td data-label="열림">순자산 1,000조</td></tr>
+<tr><td data-label="분류">큰손 운용</td><td data-label="상품">🚄 글로벌 인프라</td><td data-label="특징">순자산의 20%까지 이자 · 조금 출렁임</td><td data-label="열림">순자산 1,000조</td></tr>
+<tr><td data-label="분류">큰손 운용</td><td data-label="상품">🌆 지주회사 지분</td><td data-label="특징">순자산의 10%까지 이자 · 출렁임 있음</td><td data-label="열림">순자산 1,000조</td></tr>
 </table></div>
 <ul>
 <li><b>이자 붙는 한도</b> · 상품마다 이자가 붙는 한도가 있어요. 한도를 넘는 돈에는 이자가 붙지 않아요.</li>

@@ -48,7 +48,9 @@ dd{margin:4px 0 0}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 footer ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:2px 16px}
 footer li{margin:0}
-footer a{display:inline-block;padding:6px 0}</style>
+footer a{display:inline-block;padding:6px 0}td,th{overflow-wrap:break-word}
+@media (max-width:600px){table.stack{min-width:0}table.stack tr.hd{display:none}table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}table.stack tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 12px}table.stack td{border:0;padding:2px 0}table.stack td[data-label]::before{content:attr(data-label) ": ";color:var(--mu);font-size:14px}table.stack td:first-child{font-weight:600}table.stack td:first-child::before{content:none}}
+</style>
 <style media="(prefers-color-scheme: dark)">:root{--bg:#0e1014;--fg:#e8ebf0;--mu:#9ba3b1;--line:#2a2e37;--card:#171b22;--link:#74b6ff}</style>
 </head>
 <body>
@@ -94,14 +96,14 @@ footer a{display:inline-block;padding:6px 0}</style>
 
 <h2>Leverage ⚡</h2>
 <p>Leverage trades at a multiple of the amount you put in. Gains and losses both grow by that multiple. Each multiple opens as your rank rises. The multiple you pick stays set after a round ends, so check it before you start a round.</p>
-<div class="tw"><table class="wide">
-<tr><th>Multiple</th><th>Opens at rank</th><th>Liquidation</th><th>Buy fee</th><th>Rise size</th><th>Leverage shakeout</th></tr>
-<tr><td>1x</td><td>From the start</td><td>None</td><td>0.3%</td><td>×1</td><td>None</td></tr>
-<tr><td>2x</td><td>Rookie</td><td>−43%</td><td>0.5%</td><td>about ×0.71</td><td>16%</td></tr>
-<tr><td>3x</td><td>Swing Pro</td><td>−28%</td><td>0.7%</td><td>about ×0.58</td><td>24%</td></tr>
-<tr><td>5x</td><td>Full-time Trader</td><td>−17%</td><td>1.1%</td><td>about ×0.45</td><td>40%</td></tr>
-<tr><td>10x</td><td>Big Shot</td><td>−9%</td><td>2.1%</td><td>about ×0.32</td><td>75%</td></tr>
-<tr><td>20x</td><td>Whale</td><td>−4%</td><td>4.1%</td><td>about ×0.22</td><td>75%</td></tr>
+<div class="tw"><table class="wide stack">
+<tr class="hd"><th>Multiple</th><th>Opens at rank</th><th>Liquidation</th><th>Buy fee</th><th>Rise size</th><th>Leverage shakeout</th></tr>
+<tr><td data-label="Multiple">1x</td><td data-label="Opens at rank">From the start</td><td data-label="Liquidation">None</td><td data-label="Buy fee">0.3%</td><td data-label="Rise size">×1</td><td data-label="Leverage shakeout">None</td></tr>
+<tr><td data-label="Multiple">2x</td><td data-label="Opens at rank">Rookie</td><td data-label="Liquidation">−43%</td><td data-label="Buy fee">0.5%</td><td data-label="Rise size">about ×0.71</td><td data-label="Leverage shakeout">16%</td></tr>
+<tr><td data-label="Multiple">3x</td><td data-label="Opens at rank">Swing Pro</td><td data-label="Liquidation">−28%</td><td data-label="Buy fee">0.7%</td><td data-label="Rise size">about ×0.58</td><td data-label="Leverage shakeout">24%</td></tr>
+<tr><td data-label="Multiple">5x</td><td data-label="Opens at rank">Full-time Trader</td><td data-label="Liquidation">−17%</td><td data-label="Buy fee">1.1%</td><td data-label="Rise size">about ×0.45</td><td data-label="Leverage shakeout">40%</td></tr>
+<tr><td data-label="Multiple">10x</td><td data-label="Opens at rank">Big Shot</td><td data-label="Liquidation">−9%</td><td data-label="Buy fee">2.1%</td><td data-label="Rise size">about ×0.32</td><td data-label="Leverage shakeout">75%</td></tr>
+<tr><td data-label="Multiple">20x</td><td data-label="Opens at rank">Whale</td><td data-label="Liquidation">−4%</td><td data-label="Buy fee">4.1%</td><td data-label="Rise size">about ×0.22</td><td data-label="Leverage shakeout">75%</td></tr>
 </table></div>
 <ul>
 <li><b>Liquidation line</b> · If the price falls this far below your buy price, you are liquidated. The exact line is buy price × (1 − 0.85 ÷ multiple); the table shows it rounded, as the game does. The chart shows it as the 💀 Liquidation line.</li>
@@ -210,11 +212,11 @@ footer a{display:inline-block;padding:6px 0}</style>
 
 <h2>Hot Tip 🔍 and other items</h2>
 <p>Turn items on with the 🧰 Items button on the Trade tab. An item works only in the round you turn it on, and it is off again next round. The cost each round scales with your trade amount and can rise up to 3 times when you hold a lot of cash. The 🏷️ Penny Pincher skill cuts item cost by 4% per level.</p>
-<div class="tw"><table class="wide">
-<tr><th>Item</th><th>Effect</th><th>Cost per round</th><th>Opens at rank</th></tr>
-<tr><td>🛡️ Stop-Loss Shield</td><td>Crash loss −75% (you still lose at least 10%). No effect on liquidation</td><td>8% of the trade amount</td><td>Rookie</td></tr>
-<tr><td>🔍 Hot Tip</td><td>Shows the crash zone as a price range (always accurate)</td><td>5% of the trade amount</td><td>Day Trader</td></tr>
-<tr><td>⏱️ Slow-Mo</td><td>Chart speed 0.6×</td><td>6% of the trade amount</td><td>Swing Pro</td></tr>
+<div class="tw"><table class="wide stack">
+<tr class="hd"><th>Item</th><th>Effect</th><th>Cost per round</th><th>Opens at rank</th></tr>
+<tr><td data-label="Item">🛡️ Stop-Loss Shield</td><td data-label="Effect">Crash loss −75% (you still lose at least 10%). No effect on liquidation</td><td data-label="Cost per round">8% of the trade amount</td><td data-label="Opens at rank">Rookie</td></tr>
+<tr><td data-label="Item">🔍 Hot Tip</td><td data-label="Effect">Shows the crash zone as a price range (always accurate)</td><td data-label="Cost per round">5% of the trade amount</td><td data-label="Opens at rank">Day Trader</td></tr>
+<tr><td data-label="Item">⏱️ Slow-Mo</td><td data-label="Effect">Chart speed 0.6×</td><td data-label="Cost per round">6% of the trade amount</td><td data-label="Opens at rank">Swing Pro</td></tr>
 </table></div>
 <h3>The hot tip range</h3>
 <ul>

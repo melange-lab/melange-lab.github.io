@@ -48,7 +48,9 @@ dd{margin:4px 0 0}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 footer ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:2px 16px}
 footer li{margin:0}
-footer a{display:inline-block;padding:6px 0}</style>
+footer a{display:inline-block;padding:6px 0}td,th{overflow-wrap:break-word}
+@media (max-width:600px){table.stack{min-width:0}table.stack tr.hd{display:none}table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}table.stack tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 12px}table.stack td{border:0;padding:2px 0}table.stack td[data-label]::before{content:attr(data-label) ": ";color:var(--mu);font-size:14px}table.stack td:first-child{font-weight:600}table.stack td:first-child::before{content:none}}
+</style>
 <style media="(prefers-color-scheme: dark)">:root{--bg:#0e1014;--fg:#e8ebf0;--mu:#9ba3b1;--line:#2a2e37;--card:#171b22;--link:#74b6ff}</style>
 </head>
 <body>
@@ -94,14 +96,14 @@ footer a{display:inline-block;padding:6px 0}</style>
 
 <h2>레버리지 ⚡</h2>
 <p>레버리지는 투자금의 몇 배로 사고파는 기능이에요. 수익도 손실도 배수만큼 커져요. 배수는 계급이 오르면 하나씩 열려요. 고른 배수는 판이 끝나도 그대로 남아 있으니, 판을 시작하기 전에 꼭 확인해요.</p>
-<div class="tw"><table class="wide">
-<tr><th>배수</th><th>열리는 계급</th><th>청산가</th><th>매수 수수료</th><th>오르는 폭</th><th>레버리지 개미털기</th></tr>
-<tr><td>1배</td><td>처음부터</td><td>없음</td><td>0.3%</td><td>×1</td><td>없음</td></tr>
-<tr><td>2배</td><td>개미</td><td>−43%</td><td>0.5%</td><td>약 ×0.71</td><td>16%</td></tr>
-<tr><td>3배</td><td>스윙러</td><td>−28%</td><td>0.7%</td><td>약 ×0.58</td><td>24%</td></tr>
-<tr><td>5배</td><td>전업투자자</td><td>−17%</td><td>1.1%</td><td>약 ×0.45</td><td>40%</td></tr>
-<tr><td>10배</td><td>큰손</td><td>−9%</td><td>2.1%</td><td>약 ×0.32</td><td>75%</td></tr>
-<tr><td>20배</td><td>세력</td><td>−4%</td><td>4.1%</td><td>약 ×0.22</td><td>75%</td></tr>
+<div class="tw"><table class="wide stack">
+<tr class="hd"><th>배수</th><th>열리는 계급</th><th>청산가</th><th>매수 수수료</th><th>오르는 폭</th><th>레버리지 개미털기</th></tr>
+<tr><td data-label="배수">1배</td><td data-label="열리는 계급">처음부터</td><td data-label="청산가">없음</td><td data-label="매수 수수료">0.3%</td><td data-label="오르는 폭">×1</td><td data-label="레버리지 개미털기">없음</td></tr>
+<tr><td data-label="배수">2배</td><td data-label="열리는 계급">개미</td><td data-label="청산가">−43%</td><td data-label="매수 수수료">0.5%</td><td data-label="오르는 폭">약 ×0.71</td><td data-label="레버리지 개미털기">16%</td></tr>
+<tr><td data-label="배수">3배</td><td data-label="열리는 계급">스윙러</td><td data-label="청산가">−28%</td><td data-label="매수 수수료">0.7%</td><td data-label="오르는 폭">약 ×0.58</td><td data-label="레버리지 개미털기">24%</td></tr>
+<tr><td data-label="배수">5배</td><td data-label="열리는 계급">전업투자자</td><td data-label="청산가">−17%</td><td data-label="매수 수수료">1.1%</td><td data-label="오르는 폭">약 ×0.45</td><td data-label="레버리지 개미털기">40%</td></tr>
+<tr><td data-label="배수">10배</td><td data-label="열리는 계급">큰손</td><td data-label="청산가">−9%</td><td data-label="매수 수수료">2.1%</td><td data-label="오르는 폭">약 ×0.32</td><td data-label="레버리지 개미털기">75%</td></tr>
+<tr><td data-label="배수">20배</td><td data-label="열리는 계급">세력</td><td data-label="청산가">−4%</td><td data-label="매수 수수료">4.1%</td><td data-label="오르는 폭">약 ×0.22</td><td data-label="레버리지 개미털기">75%</td></tr>
 </table></div>
 <ul>
 <li><b>청산가</b> · 산 가격보다 이만큼 내려가면 강제청산돼요. 정확히는 산 가격 × (1 − 0.85 ÷ 배수)이고, 표의 값은 게임 화면처럼 반올림한 값이에요. 차트에 💀 청산가 줄로 보여요.</li>
@@ -210,11 +212,11 @@ footer a{display:inline-block;padding:6px 0}</style>
 
 <h2>찌라시 🔍와 다른 아이템</h2>
 <p>아이템은 거래 탭의 🧰 칸에서 켜요. 켠 판에만 효과가 있고, 다음 판에는 다시 꺼져 있어요. 비용은 판마다 투자금에 비례하고, 예수금이 많으면 최대 3배까지 붙어요. 🏷️ 짠테크 스킬은 레벨당 아이템 가격을 4% 낮춰요.</p>
-<div class="tw"><table class="wide">
-<tr><th>아이템</th><th>효과</th><th>판마다 비용</th><th>열리는 계급</th></tr>
-<tr><td>🛡️ 손절보험</td><td>폭락 손실 75% 감소 (최소 10%는 잃음). 강제청산에는 효과 없음</td><td>투자금의 8%</td><td>개미</td></tr>
-<tr><td>🔍 찌라시</td><td>폭락이 올 가격 구간을 범위로 알려 줌 (늘 정확)</td><td>투자금의 5%</td><td>단타충</td></tr>
-<tr><td>⏱️ 슬로모션</td><td>차트 속도 0.6배</td><td>투자금의 6%</td><td>스윙러</td></tr>
+<div class="tw"><table class="wide stack">
+<tr class="hd"><th>아이템</th><th>효과</th><th>판마다 비용</th><th>열리는 계급</th></tr>
+<tr><td data-label="아이템">🛡️ 손절보험</td><td data-label="효과">폭락 손실 75% 감소 (최소 10%는 잃음). 강제청산에는 효과 없음</td><td data-label="판마다 비용">투자금의 8%</td><td data-label="열리는 계급">개미</td></tr>
+<tr><td data-label="아이템">🔍 찌라시</td><td data-label="효과">폭락이 올 가격 구간을 범위로 알려 줌 (늘 정확)</td><td data-label="판마다 비용">투자금의 5%</td><td data-label="열리는 계급">단타충</td></tr>
+<tr><td data-label="아이템">⏱️ 슬로모션</td><td data-label="효과">차트 속도 0.6배</td><td data-label="판마다 비용">투자금의 6%</td><td data-label="열리는 계급">스윙러</td></tr>
 </table></div>
 <h3>찌라시 범위</h3>
 <ul>

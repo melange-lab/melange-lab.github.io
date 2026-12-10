@@ -48,7 +48,9 @@ dd{margin:4px 0 0}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
 footer ul{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:2px 16px}
 footer li{margin:0}
-footer a{display:inline-block;padding:6px 0}</style>
+footer a{display:inline-block;padding:6px 0}td,th{overflow-wrap:break-word}
+@media (max-width:600px){table.stack{min-width:0}table.stack tr.hd{display:none}table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}table.stack tr{border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 12px}table.stack td{border:0;padding:2px 0}table.stack td[data-label]::before{content:attr(data-label) ": ";color:var(--mu);font-size:14px}table.stack td:first-child{font-weight:600}table.stack td:first-child::before{content:none}}
+</style>
 <style media="(prefers-color-scheme: dark)">:root{--bg:#0e1014;--fg:#e8ebf0;--mu:#9ba3b1;--line:#2a2e37;--card:#171b22;--link:#74b6ff}</style>
 </head>
 <body>
@@ -135,20 +137,20 @@ footer a{display:inline-block;padding:6px 0}</style>
 <li>Effects are always the same fixed numbers. There is no chance or draw involved.</li>
 <li>If you switch partners mid-round, the change applies from the next round.</li>
 </ul>
-<div class="tw"><table class="wide">
-<tr><th>Partner</th><th>Effect</th><th>Baby</th><th>Adult</th><th>Legend</th><th>Joins at</th></tr>
-<tr><td>🐹 Hamster</td><td>Take-profit round XP</td><td>+5%</td><td>+10%</td><td>+15%</td><td>Rookie rank</td></tr>
-<tr><td>🐶 Corgi</td><td>Daily gift cash</td><td>+10%</td><td>+20%</td><td>+30%</td><td>Day Trader rank</td></tr>
-<tr><td>🐂 Bull</td><td>Streak bonus</td><td>+10%</td><td>+20%</td><td>+30%</td><td>5-win streak achievement</td></tr>
-<tr><td>🐧 Penguin</td><td>Boss bounty</td><td>+10%</td><td>+20%</td><td>+30%</td><td>First boss defeat</td></tr>
-<tr><td>🐱 Cat</td><td>Hot tip range (always right)</td><td>−10%</td><td>−20%</td><td>−30%</td><td>Swing Pro rank</td></tr>
-<tr><td>🐼 Panda</td><td>Investment interest</td><td>+5%</td><td>+10%</td><td>+15%</td><td>Pro Trader rank</td></tr>
-<tr><td>🐿️ Squirrel</td><td>Buy fee</td><td>−10%</td><td>−20%</td><td>−30%</td><td>Full-time Trader rank</td></tr>
-<tr><td>🦊 Fox</td><td>Volume signal earlier</td><td>0.03s</td><td>0.06s</td><td>0.1s</td><td>Chart Master rank</td></tr>
-<tr><td>🐉 Dragon</td><td>Take-profit gain on leveraged rounds</td><td>+3%</td><td>+6%</td><td>+10%</td><td>Defeat 5 different bosses</td></tr>
-<tr><td>🐢 Turtle</td><td>Crash loss</td><td>−5%</td><td>−10%</td><td>−15%</td><td>Big Shot rank</td></tr>
-<tr><td>🦁 Lion</td><td>Take-profit gain on Max Buy rounds</td><td>+3%</td><td>+6%</td><td>+10%</td><td>Fund Manager rank</td></tr>
-<tr><td>🐻 Bear</td><td>Loan interest</td><td>−10%</td><td>−20%</td><td>−30%</td><td>Whale rank</td></tr>
+<div class="tw"><table class="wide stack">
+<tr class="hd"><th>Partner</th><th>Effect</th><th>Baby</th><th>Adult</th><th>Legend</th><th>Joins at</th></tr>
+<tr><td data-label="Partner">🐹 Hamster</td><td data-label="Effect">Take-profit round XP</td><td data-label="Baby">+5%</td><td data-label="Adult">+10%</td><td data-label="Legend">+15%</td><td data-label="Joins at">Rookie rank</td></tr>
+<tr><td data-label="Partner">🐶 Corgi</td><td data-label="Effect">Daily gift cash</td><td data-label="Baby">+10%</td><td data-label="Adult">+20%</td><td data-label="Legend">+30%</td><td data-label="Joins at">Day Trader rank</td></tr>
+<tr><td data-label="Partner">🐂 Bull</td><td data-label="Effect">Streak bonus</td><td data-label="Baby">+10%</td><td data-label="Adult">+20%</td><td data-label="Legend">+30%</td><td data-label="Joins at">5-win streak achievement</td></tr>
+<tr><td data-label="Partner">🐧 Penguin</td><td data-label="Effect">Boss bounty</td><td data-label="Baby">+10%</td><td data-label="Adult">+20%</td><td data-label="Legend">+30%</td><td data-label="Joins at">First boss defeat</td></tr>
+<tr><td data-label="Partner">🐱 Cat</td><td data-label="Effect">Hot tip range (always right)</td><td data-label="Baby">−10%</td><td data-label="Adult">−20%</td><td data-label="Legend">−30%</td><td data-label="Joins at">Swing Pro rank</td></tr>
+<tr><td data-label="Partner">🐼 Panda</td><td data-label="Effect">Investment interest</td><td data-label="Baby">+5%</td><td data-label="Adult">+10%</td><td data-label="Legend">+15%</td><td data-label="Joins at">Pro Trader rank</td></tr>
+<tr><td data-label="Partner">🐿️ Squirrel</td><td data-label="Effect">Buy fee</td><td data-label="Baby">−10%</td><td data-label="Adult">−20%</td><td data-label="Legend">−30%</td><td data-label="Joins at">Full-time Trader rank</td></tr>
+<tr><td data-label="Partner">🦊 Fox</td><td data-label="Effect">Volume signal earlier</td><td data-label="Baby">0.03s</td><td data-label="Adult">0.06s</td><td data-label="Legend">0.1s</td><td data-label="Joins at">Chart Master rank</td></tr>
+<tr><td data-label="Partner">🐉 Dragon</td><td data-label="Effect">Take-profit gain on leveraged rounds</td><td data-label="Baby">+3%</td><td data-label="Adult">+6%</td><td data-label="Legend">+10%</td><td data-label="Joins at">Defeat 5 different bosses</td></tr>
+<tr><td data-label="Partner">🐢 Turtle</td><td data-label="Effect">Crash loss</td><td data-label="Baby">−5%</td><td data-label="Adult">−10%</td><td data-label="Legend">−15%</td><td data-label="Joins at">Big Shot rank</td></tr>
+<tr><td data-label="Partner">🦁 Lion</td><td data-label="Effect">Take-profit gain on Max Buy rounds</td><td data-label="Baby">+3%</td><td data-label="Adult">+6%</td><td data-label="Legend">+10%</td><td data-label="Joins at">Fund Manager rank</td></tr>
+<tr><td data-label="Partner">🐻 Bear</td><td data-label="Effect">Loan interest</td><td data-label="Baby">−10%</td><td data-label="Adult">−20%</td><td data-label="Legend">−30%</td><td data-label="Joins at">Whale rank</td></tr>
 </table></div>
 <p>Even with the Fox partner, the signal is never longer than 1.2 seconds. The Turtle partner does not reduce liquidation losses. The old ‘XP bonus from your most grown friend (+3/6%)’ was replaced by this effect table in v3.6.0.</p>
 
@@ -158,17 +160,17 @@ footer a{display:inline-block;padding:6px 0}</style>
 <li>Gear stays when you retire.</li>
 <li>You cannot upgrade while in debt, and gear is seized in a debt bankruptcy.</li>
 </ul>
-<div class="tw"><table class="wide">
-<tr><th>Gear (D → SSS)</th><th>Effect (D → SSS)</th><th>D rank</th><th>C–SSS levels</th></tr>
-<tr><td>🖥️ Dual Monitor → Divine Monitor</td><td>Take-profit gains +3% → +9%</td><td>Day Trader</td><td>20·35·50·70·85·100</td></tr>
-<tr><td>🪑 Gaming Chair → Timeless Sofa</td><td>Chart speed −3%; from C, stop-loss losses on 1x rounds −5% → −30%</td><td>Pro Trader</td><td>25·45·60·75·95·110</td></tr>
-<tr><td>💳 Broker VIP → Divine Accountant</td><td>No fees or leverage interest; from C, tax on 1x rounds −5% → −30%</td><td>Chart Master</td><td>35·50·70·85·105·120</td></tr>
-<tr><td>🏠 Downtown Studio → Divine Villa</td><td>XP gained +5% → +8%</td><td>Big Shot</td><td>40·60·80·100·120·140</td></tr>
-<tr><td>🏎️ Supercar → Divine Supercar</td><td>1× trade limit +10% → +16%</td><td>Fund Manager</td><td>45·65·85·110·130·150</td></tr>
-<tr><td>🛥️ Yacht → Divine Yacht</td><td>1× trade limit +20% → +32%</td><td>Hedge Fund</td><td>55·75·100·120·145·165</td></tr>
-<tr><td>🏢 Uptown Tower → Divine Tower</td><td>Daily mission cash 2× + 2% → 12% of the base limit</td><td>Chart Wolf</td><td>60·85·110·130·155·180</td></tr>
-<tr><td>🛩️ Private Jet → Divine Voyage</td><td>Challenge reward +10% → +50%</td><td>Market God</td><td>70·95·120·145·170·195</td></tr>
-<tr><td>🏦 Buy a Brokerage → Divine Exchange</td><td>1× trade limit +50% → +80%</td><td>The Market Itself</td><td>80·105·135·160·185·210</td></tr>
+<div class="tw"><table class="wide stack">
+<tr class="hd"><th>Gear (D → SSS)</th><th>Effect (D → SSS)</th><th>D rank</th><th>C–SSS levels</th></tr>
+<tr><td data-label="Gear (D → SSS)">🖥️ Dual Monitor → Divine Monitor</td><td data-label="Effect (D → SSS)">Take-profit gains +3% → +9%</td><td data-label="D rank">Day Trader</td><td data-label="C–SSS levels">20·35·50·70·85·100</td></tr>
+<tr><td data-label="Gear (D → SSS)">🪑 Gaming Chair → Timeless Sofa</td><td data-label="Effect (D → SSS)">Chart speed −3%; from C, stop-loss losses on 1x rounds −5% → −30%</td><td data-label="D rank">Pro Trader</td><td data-label="C–SSS levels">25·45·60·75·95·110</td></tr>
+<tr><td data-label="Gear (D → SSS)">💳 Broker VIP → Divine Accountant</td><td data-label="Effect (D → SSS)">No fees or leverage interest; from C, tax on 1x rounds −5% → −30%</td><td data-label="D rank">Chart Master</td><td data-label="C–SSS levels">35·50·70·85·105·120</td></tr>
+<tr><td data-label="Gear (D → SSS)">🏠 Downtown Studio → Divine Villa</td><td data-label="Effect (D → SSS)">XP gained +5% → +8%</td><td data-label="D rank">Big Shot</td><td data-label="C–SSS levels">40·60·80·100·120·140</td></tr>
+<tr><td data-label="Gear (D → SSS)">🏎️ Supercar → Divine Supercar</td><td data-label="Effect (D → SSS)">1× trade limit +10% → +16%</td><td data-label="D rank">Fund Manager</td><td data-label="C–SSS levels">45·65·85·110·130·150</td></tr>
+<tr><td data-label="Gear (D → SSS)">🛥️ Yacht → Divine Yacht</td><td data-label="Effect (D → SSS)">1× trade limit +20% → +32%</td><td data-label="D rank">Hedge Fund</td><td data-label="C–SSS levels">55·75·100·120·145·165</td></tr>
+<tr><td data-label="Gear (D → SSS)">🏢 Uptown Tower → Divine Tower</td><td data-label="Effect (D → SSS)">Daily mission cash 2× + 2% → 12% of the base limit</td><td data-label="D rank">Chart Wolf</td><td data-label="C–SSS levels">60·85·110·130·155·180</td></tr>
+<tr><td data-label="Gear (D → SSS)">🛩️ Private Jet → Divine Voyage</td><td data-label="Effect (D → SSS)">Challenge reward +10% → +50%</td><td data-label="D rank">Market God</td><td data-label="C–SSS levels">70·95·120·145·170·195</td></tr>
+<tr><td data-label="Gear (D → SSS)">🏦 Buy a Brokerage → Divine Exchange</td><td data-label="Effect (D → SSS)">1× trade limit +50% → +80%</td><td data-label="D rank">The Market Itself</td><td data-label="C–SSS levels">80·105·135·160·185·210</td></tr>
 </table></div>
 <p>On leveraged and Max Buy rounds, the monitor gives only +3%, whatever its step.</p>
 
@@ -180,24 +182,24 @@ footer a{display:inline-block;padding:6px 0}</style>
 
 <h2>Investments 💼</h2>
 <p>On the Account tab you can put cash into investment products. While you play, they earn interest, or for products that swing, they can lose. Interest and swings are counted by play time, not by the number of rounds, and each round counts for at most 6 seconds.</p>
-<div class="tw"><table class="wide">
-<tr><th>Group</th><th>Product</th><th>What it is like</th><th>Opens</th></tr>
-<tr><td>Deposits</td><td>🏦 Savings Deposit</td><td>Principal safe · no fee · take out any time</td><td>From the start</td></tr>
-<tr><td>Deposits</td><td>🗓️ Term Deposit</td><td>No swings · rate rises the longer it stays · withdrawal fee before maturity up to 2%</td><td>Day Trader</td></tr>
-<tr><td>Bonds</td><td>📜 Government Bonds</td><td>Almost safe · still pays in a bear market</td><td>Rookie</td></tr>
-<tr><td>Bonds</td><td>🧾 Corp. Bonds</td><td>Pays more than government bonds, swings a little</td><td>Whale</td></tr>
-<tr><td>Real Estate</td><td>🏢 Real Estate REIT</td><td>Swings · pays less in a bear market</td><td>Swing Pro</td></tr>
-<tr><td>Real Estate</td><td>🏠 Rental Home</td><td>Rent goes to your cash every round · big fee to sell</td><td>Market God</td></tr>
-<tr><td>Real Estate</td><td>🏙️ Office Tower</td><td>Big cap · needs 40 min to pay in full</td><td>Lv.70</td></tr>
-<tr><td>Stocks &amp; funds</td><td>📊 Index Fund</td><td>Market average · swings</td><td>Pro Trader</td></tr>
-<tr><td>Stocks &amp; funds</td><td>🌳 Dividend Fund</td><td>Dividends go to your cash every round · the price swings</td><td>Hedge Fund</td></tr>
-<tr><td>Stocks &amp; funds</td><td>📈 Growth Fund</td><td>High rate, big swings</td><td>Lv.100</td></tr>
-<tr><td>Stocks &amp; funds</td><td>🛰️ Space Fund</td><td>The biggest fund · needs 50 min to pay in full</td><td>Lv.150</td></tr>
-<tr><td>Overseas &amp; gold</td><td>🌐 World Stock Fund</td><td>Half the bear-market hit · exchange fee</td><td>The Market Itself</td></tr>
-<tr><td>Overseas &amp; gold</td><td>🟡 Gold</td><td>Same in every market · swings a little</td><td>Big Shot</td></tr>
-<tr><td>Big league</td><td>🏛️ Sovereign Fund Mandate</td><td>Interest on up to 30% of net worth · no swings</td><td>$1T net worth</td></tr>
-<tr><td>Big league</td><td>🚄 Global Infrastructure</td><td>Interest on up to 20% of net worth · small swings</td><td>$1T net worth</td></tr>
-<tr><td>Big league</td><td>🌆 Holding Company Stake</td><td>Interest on up to 10% of net worth · swings</td><td>$1T net worth</td></tr>
+<div class="tw"><table class="wide stack">
+<tr class="hd"><th>Group</th><th>Product</th><th>What it is like</th><th>Opens</th></tr>
+<tr><td data-label="Group">Deposits</td><td data-label="Product">🏦 Savings Deposit</td><td data-label="What it is like">Principal safe · no fee · take out any time</td><td data-label="Opens">From the start</td></tr>
+<tr><td data-label="Group">Deposits</td><td data-label="Product">🗓️ Term Deposit</td><td data-label="What it is like">No swings · rate rises the longer it stays · withdrawal fee before maturity up to 2%</td><td data-label="Opens">Day Trader</td></tr>
+<tr><td data-label="Group">Bonds</td><td data-label="Product">📜 Government Bonds</td><td data-label="What it is like">Almost safe · still pays in a bear market</td><td data-label="Opens">Rookie</td></tr>
+<tr><td data-label="Group">Bonds</td><td data-label="Product">🧾 Corp. Bonds</td><td data-label="What it is like">Pays more than government bonds, swings a little</td><td data-label="Opens">Whale</td></tr>
+<tr><td data-label="Group">Real Estate</td><td data-label="Product">🏢 Real Estate REIT</td><td data-label="What it is like">Swings · pays less in a bear market</td><td data-label="Opens">Swing Pro</td></tr>
+<tr><td data-label="Group">Real Estate</td><td data-label="Product">🏠 Rental Home</td><td data-label="What it is like">Rent goes to your cash every round · big fee to sell</td><td data-label="Opens">Market God</td></tr>
+<tr><td data-label="Group">Real Estate</td><td data-label="Product">🏙️ Office Tower</td><td data-label="What it is like">Big cap · needs 40 min to pay in full</td><td data-label="Opens">Lv.70</td></tr>
+<tr><td data-label="Group">Stocks &amp; funds</td><td data-label="Product">📊 Index Fund</td><td data-label="What it is like">Market average · swings</td><td data-label="Opens">Pro Trader</td></tr>
+<tr><td data-label="Group">Stocks &amp; funds</td><td data-label="Product">🌳 Dividend Fund</td><td data-label="What it is like">Dividends go to your cash every round · the price swings</td><td data-label="Opens">Hedge Fund</td></tr>
+<tr><td data-label="Group">Stocks &amp; funds</td><td data-label="Product">📈 Growth Fund</td><td data-label="What it is like">High rate, big swings</td><td data-label="Opens">Lv.100</td></tr>
+<tr><td data-label="Group">Stocks &amp; funds</td><td data-label="Product">🛰️ Space Fund</td><td data-label="What it is like">The biggest fund · needs 50 min to pay in full</td><td data-label="Opens">Lv.150</td></tr>
+<tr><td data-label="Group">Overseas &amp; gold</td><td data-label="Product">🌐 World Stock Fund</td><td data-label="What it is like">Half the bear-market hit · exchange fee</td><td data-label="Opens">The Market Itself</td></tr>
+<tr><td data-label="Group">Overseas &amp; gold</td><td data-label="Product">🟡 Gold</td><td data-label="What it is like">Same in every market · swings a little</td><td data-label="Opens">Big Shot</td></tr>
+<tr><td data-label="Group">Big league</td><td data-label="Product">🏛️ Sovereign Fund Mandate</td><td data-label="What it is like">Interest on up to 30% of net worth · no swings</td><td data-label="Opens">$1T net worth</td></tr>
+<tr><td data-label="Group">Big league</td><td data-label="Product">🚄 Global Infrastructure</td><td data-label="What it is like">Interest on up to 20% of net worth · small swings</td><td data-label="Opens">$1T net worth</td></tr>
+<tr><td data-label="Group">Big league</td><td data-label="Product">🌆 Holding Company Stake</td><td data-label="What it is like">Interest on up to 10% of net worth · swings</td><td data-label="Opens">$1T net worth</td></tr>
 </table></div>
 <ul>
 <li><b>Earning cap</b> · Each product has a cap on the money that earns interest. Money above the cap earns nothing.</li>
