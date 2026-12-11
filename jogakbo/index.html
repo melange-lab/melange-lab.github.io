@@ -80,9 +80,9 @@
 
   /* features */
   .feats{padding:100px 0 40px}
-  .feat{display:grid;grid-template-columns:1fr;gap:32px;align-items:center;padding:48px 0}
-  .feat-media{background:var(--paper);border-radius:var(--r-lg);padding:36px 24px 0;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;border:1px solid var(--line);height:440px}
-  .feat-media img{width:min(280px,80%);border-radius:26px 26px 0 0;box-shadow:0 24px 48px -20px rgba(33,26,20,.4);border:6px solid #15110e;border-bottom:0}
+  .feat{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;padding:28px 0}
+  .feat-media{background:var(--paper);border-radius:var(--r-lg);padding:32px 24px;overflow:hidden;display:flex;justify-content:center;align-items:center;border:1px solid var(--line)}
+  .feat-media img{width:min(240px,72%);height:auto;border-radius:28px;box-shadow:0 24px 48px -20px rgba(33,26,20,.4);border:6px solid #15110e}
   .feat-media.red{background:#f1ddd3}.feat-media.sand{background:#ece0c8}.feat-media.ink{background:#2a231d}.feat-media.cream{background:#f7f1e3}
   .num{font-size:14px;font-weight:700;color:var(--red);letter-spacing:.08em}
   .feat h3{font-size:clamp(26px,3.4vw,38px);line-height:1.2;font-weight:650;letter-spacing:-.025em;margin:10px 0 12px}
@@ -149,9 +149,9 @@
   @media (min-width:720px){
     .wrap{padding:0 32px}
     .hero{margin:0 14px}
-    .feat{grid-template-columns:1fr 1fr;gap:64px;padding:56px 0}
+    .feat{grid-template-columns:1fr 1fr;gap:56px;padding:32px 0}
     .feat:nth-child(even) .feat-media{order:2}
-    .feat-media{padding:48px 32px 0;height:520px}
+    .feat-media{padding:40px 32px}
     .story-in{grid-template-columns:1.05fr 1fr;gap:72px}
     .cards{grid-template-columns:repeat(3,1fr)}
     .price{grid-template-columns:1fr 1fr}
@@ -224,17 +224,6 @@
     <div class="feat">
       <div class="feat-media cream rv"><img src="assets/app_ko_5.jpg" data-en="assets/app_en_5.jpg" alt="" loading="lazy" width="600" height="1304"></div>
       <div class="rv"><span class="num">05</span><h3><span class="ko">넘겨 보기와 프로필 격자</span><span class="en">Carousel and profile grid</span></h3><p><span class="ko">인스타그램 넘겨 보기와 프로필 격자에 맞게 나눠서 저장합니다.</span><span class="en">Split and save to fit Instagram carousels and your profile grid.</span></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="story">
-  <div class="wrap story-in">
-    <div class="story-img rv"><img src="assets/phone_fabric_ko.jpg" data-en="assets/phone_fabric_en.jpg" alt="" loading="lazy" width="1200" height="1500"></div>
-    <div class="story-tx rv">
-      <span class="eyebrow"><span class="ko">만든 사람</span><span class="en">Who made it</span></span>
-      <h2 class="h2"><span class="ko">타투이스트가<br>직접 만들었습니다</span><span class="en">Made by<br>a tattoo artist</span></h2>
-      <p class="sub" style="margin:0"><span class="ko">작업물 피드를 정리하려고 만든 도구입니다. 천 조각을 잇는 한국 전통 조각보에서 이름과 색을 가져왔습니다.</span><span class="en">It started as a tool to organize a portfolio feed. The name and colors come from jogakbo, Korean patchwork made from fabric scraps.</span></p>
     </div>
   </div>
 </section>
