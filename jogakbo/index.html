@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/pretendard.css" as="style">
 <link rel="stylesheet" href="fonts/pretendard.css">
+<script>document.documentElement.classList.add("js")</script>
 <style>
   :root{
     --bg:#faf8f4; --paper:#ffffff; --fg:#141210; --muted:#57514a; --soft:#8a8278; --line:rgba(20,18,16,.09);
@@ -55,23 +56,17 @@
   .lang button[aria-pressed="true"]{background:var(--paper);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 
   /* hero */
-  .hero{position:relative;overflow:hidden;padding:calc(104px + env(safe-area-inset-top)) 0 64px}
+  .hero{position:relative;overflow:hidden;padding:calc(84px + env(safe-area-inset-top)) 0 56px}
   .hero-bg{display:none}
-  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:44px;align-items:center;text-align:center}
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:30px;align-items:center;text-align:center}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:18px;letter-spacing:0;background:var(--paper);border-radius:999px;padding:6px 13px 6px 11px;box-shadow:inset 0 0 0 1px var(--line)}
   .eyebrow::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--red)}
-  .hero h1{font-size:clamp(40px,11vw,76px);line-height:1.16;font-weight:750;letter-spacing:-.032em;margin:0 0 18px}
+  .hero h1{font-size:clamp(36px,10vw,76px);line-height:1.16;font-weight:750;letter-spacing:-.032em;margin:0 0 18px}
   html[lang="en"] .hero h1{letter-spacing:-.04em;line-height:1.05}
   .hero p.lead{font-size:clamp(17px,2vw,20px);line-height:1.65;color:var(--muted);margin:0 auto 30px;max-width:440px}
   .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .cta-row .pill-dark{padding:15px 26px;font-size:16px}
   .tiny{font-size:13px;color:var(--soft);margin:16px 0 0;letter-spacing:0}
-  .stage{position:relative;width:min(300px,74vw);margin:0 auto}
-  .stage i{position:absolute;border-radius:22px;z-index:0}
-  .stage i:nth-child(1){width:52%;height:34%;left:-14%;top:8%;background:var(--clay)}
-  .stage i:nth-child(2){width:40%;height:30%;right:-13%;top:30%;background:var(--sand)}
-  .stage i:nth-child(3){width:46%;height:26%;left:-9%;bottom:6%;background:var(--stone)}
-  .stage i:nth-child(4){width:16%;aspect-ratio:1;height:auto;right:-5%;bottom:16%;background:var(--red);border-radius:14px}
   .vid{position:relative;z-index:1;width:100%;border-radius:30px;overflow:hidden;background:#efe8da;box-shadow:0 2px 6px rgba(20,18,16,.06),0 40px 70px -30px rgba(20,18,16,.45);aspect-ratio:886/1920}
   .vid video{width:100%;height:100%;object-fit:cover}
 
@@ -146,6 +141,33 @@
   .rv.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
+
+  /* quilt intro */
+  .quilt{position:relative;width:min(80vw,330px);order:-1;aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:6px;padding:6px;background:#fff;border-radius:22px;box-shadow:0 2px 6px rgba(20,18,16,.05),0 40px 80px -36px rgba(20,18,16,.45)}
+  .t{position:relative;overflow:hidden;border-radius:6px;background:var(--stone)}
+  .t img{width:100%;height:100%;object-fit:cover}
+  .t-red{background:var(--red)}
+  .t-sand{background:var(--sand)}
+  .t-heart{background:var(--clay)}
+  .t-heart img{clip-path:url(#heart)}
+  .cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .cut path{fill:none;stroke:var(--red);stroke-width:.9;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-width:3px;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+  .js .quilt .t{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.86)}
+  .js .quilt.on .t{opacity:1;transform:none;transition:transform 1.25s cubic-bezier(.18,1.3,.4,1) calc(var(--d) + .25s),opacity .4s ease calc(var(--d) + .25s)}
+  .js .quilt.on .cut path{animation:cut 1.2s cubic-bezier(.6,0,.2,1) 2.1s forwards}
+  .js .quilt.on{animation:snap .5s ease 1.75s}
+  @keyframes cut{0%{opacity:1;stroke-dashoffset:1}55%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+  @keyframes snap{40%{transform:scale(.985)}100%{transform:none}}
+  .js .hero .hl{opacity:0;transform:translateY(18px)}
+  .js .hero.on .hl{opacity:1;transform:none;transition:opacity .7s ease var(--d),transform .8s cubic-bezier(.2,.8,.2,1) var(--d)}
+  .js .feat.rv{transform:translateY(34px) rotate(-2.5deg)}
+  .js .feat.rv:nth-child(even){transform:translateY(34px) rotate(2.5deg)}
+  .js .feat.rv.in{transform:none}
+  .feat.rv:nth-child(2){transition-delay:.06s}.feat.rv:nth-child(3){transition-delay:.12s}.feat.rv:nth-child(4){transition-delay:.18s}.feat.rv:nth-child(5){transition-delay:.24s}
+  .vids{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+  .vids .vid,.vids .reel{width:min(260px,44vw);margin:0;border-radius:22px}
+  html[lang="en"] .vids .vid{width:min(280px,70vw)}
+  @media (prefers-reduced-motion:reduce){.js .quilt .t,.js .hero .hl,.js .feat.rv{opacity:1!important;transform:none!important;transition:none!important}.js .quilt.on,.js .quilt.on .cut path{animation:none}}
   @media (max-width:520px){.nav-links{display:none}}
   @media (max-width:360px){.pill-dark.nav-get{display:none}}
   @media (min-width:720px){
@@ -162,8 +184,8 @@
     .hero-in{grid-template-columns:1.1fr 1fr;text-align:left;gap:72px}
     .hero p.lead{margin-left:0}
     .cta-row{justify-content:flex-start}
-    .stage{width:320px}
-    .stage i:nth-child(1){left:-30%;width:64%}.stage i:nth-child(2){right:-26%;width:50%}
+    .quilt{width:min(100%,480px);order:0}
+    .vids .vid,.vids .reel{width:270px}
     .feats{grid-template-columns:repeat(5,1fr);gap:20px}
     .shot{padding:16px}
     .reel-in{grid-template-columns:1fr 1fr;gap:72px}
@@ -196,16 +218,28 @@
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div>
-      <span class="eyebrow">JOGAKBO · iPhone</span><br>
-      <h1><span class="ko">선을 그으면<br>칸이 나뉩니다</span><span class="en">Draw a line.<br>The cell splits.</span></h1>
-      <p class="lead"><span class="ko">사진과 영상을 한 장의 격자로 엮는 편집 앱. 곡선도, 비스듬한 선도 그대로 칸이 됩니다.</span><span class="en">Weave photos and videos into one grid. Curves and diagonals become cells, just as you draw them.</span></p>
-      <div class="cta-row">
+      <span class="eyebrow hl" style="--d:.05s">JOGAKBO · iPhone</span><br>
+      <h1 class="hl" style="--d:.15s"><span class="ko">선을 그으면<br>칸이 나뉩니다</span><span class="en">Draw a line.<br>The cell splits.</span></h1>
+      <p class="lead hl" style="--d:.3s"><span class="ko">사진과 영상을 한 장의 격자로 엮는 편집 앱. 곡선도, 비스듬한 선도 그대로 칸이 됩니다.</span><span class="en">Weave photos and videos into one grid. Curves and diagonals become cells, just as you draw them.</span></p>
+      <div class="cta-row hl" style="--d:.42s">
         <a class="pill pill-dark" href="https://apps.apple.com/app/id6845591837"><span class="ko">App Store에서 받기</span><span class="en">Get it on the App Store</span></a>
         <a class="pill pill-soft" href="#features"><span class="ko">둘러보기</span><span class="en">Take a look</span></a>
       </div>
-      <p class="tiny"><span class="ko">무료 · 앱 내 구입 있음 · 가입 없음 · 광고 없음</span><span class="en">Free · In-app purchase · No sign-up · No ads</span></p>
+      <p class="tiny hl" style="--d:.5s"><span class="ko">무료 · 앱 내 구입 있음 · 가입 없음 · 광고 없음</span><span class="en">Free · In-app purchase · No sign-up · No ads</span></p>
     </div>
-    <div class="stage"><i></i><i></i><i></i><i></i><div class="vid"><video id="pv" muted loop playsinline autoplay preload="metadata" poster="assets/preview_ko_poster.jpg" aria-label="App preview"></video></div></div>
+    <div class="quilt" id="quilt" aria-hidden="true">
+      <div class="t" style="grid-column:1/5;grid-row:1/3;--x:79px;--y:143px;--r:-25deg;--d:0.00s"><img src="assets/q/sky.jpg" alt=""></div>
+      <div class="t" style="grid-column:5/7;grid-row:1/4;--x:-128px;--y:-106px;--r:9deg;--d:0.10s"><img src="assets/q/tulip.jpg" alt=""></div>
+      <div class="t t-red" style="grid-column:1/2;grid-row:3/4;--x:-124px;--y:-64px;--r:-23deg;--d:0.20s"></div>
+      <div class="t" style="grid-column:2/5;grid-row:3/5;--x:113px;--y:-90px;--r:-23deg;--d:0.30s"><img src="assets/q/puppy.jpg" alt=""></div>
+      <div class="t" style="grid-column:1/2;grid-row:4/7;--x:67px;--y:-88px;--r:12deg;--d:0.40s"><img src="assets/q/sea.jpg" alt=""></div>
+      <div class="t t-heart" style="grid-column:5/7;grid-row:4/6;--x:-133px;--y:66px;--r:-14deg;--d:0.50s"><img src="assets/q/latte.jpg" alt=""></div>
+      <div class="t" style="grid-column:2/4;grid-row:5/7;--x:-131px;--y:-97px;--r:-2deg;--d:0.60s"><img src="assets/q/sunset.jpg" alt=""></div>
+      <div class="t t-sand" style="grid-column:4/5;grid-row:5/6;--x:-129px;--y:-133px;--r:-9deg;--d:0.70s"></div>
+      <div class="t" style="grid-column:4/7;grid-row:6/7;--x:-73px;--y:-107px;--r:-22deg;--d:0.80s"><img src="assets/q/cake.jpg" alt=""></div>
+      <svg width="0" height="0" style="position:absolute"><clipPath id="heart" clipPathUnits="objectBoundingBox"><path transform="scale(.01)" d="M50 90 C20 68 8 52 8 34 C8 19 19 9 32 9 C40 9 46 13 50 20 C54 13 60 9 68 9 C81 9 92 19 92 34 C92 52 80 68 50 90Z"/></clipPath></svg>
+      <svg class="cut" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 70 L97 24" pathLength="1"/></svg>
+    </div>
   </div>
 </section>
 
@@ -227,14 +261,17 @@
   </div>
 </section>
 
-<section class="sec ko" id="video">
+<section class="sec" id="video">
   <div class="wrap reel-in">
     <div class="center">
       <span class="eyebrow rv">VIDEO</span>
-      <h2 class="h2 rv">영상으로 보기</h2>
-      <p class="sub rv">선 하나로 칸을 나누고, 모양으로 오리고, 영상까지 한 장에 담는 과정을 18초로 담았습니다.</p>
+      <h2 class="h2 rv"><span class="ko">영상으로 보기</span><span class="en">See it in motion</span></h2>
+      <p class="sub rv"><span class="ko">선 하나로 칸을 나누고, 모양으로 오리고, 영상까지 한 장에 담는 과정을 18초로 담았습니다.</span><span class="en">Split cells with a line, cut out shapes, and put videos in the same frame.</span></p>
     </div>
-    <div class="reel rv"><video controls playsinline preload="none" poster="assets/reel_ko_poster.jpg" aria-label="조각보 소개 영상"><source src="assets/reel_ko.mp4" type="video/mp4"></video></div>
+    <div class="vids">
+      <div class="vid rv"><video id="pv" muted loop playsinline autoplay preload="metadata" poster="assets/preview_ko_poster.jpg" aria-label="App preview"></video></div>
+      <div class="reel rv ko"><video controls playsinline preload="none" poster="assets/reel_ko_poster.jpg" aria-label="조각보 소개 영상"><source src="assets/reel_ko.mp4" type="video/mp4"></video></div>
+    </div>
   </div>
 </section>
 
@@ -294,6 +331,8 @@
   var l=q==='ko'||q==='en'?q:((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');
   set(l,false);
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l,true);});});
+  var hero=document.querySelector('.hero'), q=document.getElementById('quilt');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){hero.classList.add('on');q.classList.add('on');});});
   var nav=document.getElementById('nav');
   function onS(){nav.classList.toggle('scrolled',scrollY>20);}
   addEventListener('scroll',onS,{passive:true}); onS();
