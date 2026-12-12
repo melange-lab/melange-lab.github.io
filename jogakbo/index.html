@@ -140,8 +140,8 @@ window.scrollTo(0,0);</script>
   footer{padding:28px 0 calc(32px + env(safe-area-inset-bottom));color:var(--inkmuted);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:56px}
   footer a{text-decoration:none;margin-right:16px}
 
-  .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-  .rv.in{opacity:1;transform:none}
+  .rv{opacity:0;transition:opacity .6s ease}
+  .rv.in{opacity:1}
   @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
 
@@ -163,8 +163,6 @@ window.scrollTo(0,0);</script>
   @keyframes snap{40%{transform:scale(.985)}100%{transform:none}}
   .js .hero .hl{opacity:0;transform:translateY(18px)}
   .js .hero.on .hl{opacity:1;transform:none;transition:opacity .7s ease var(--d),transform .8s cubic-bezier(.2,.8,.2,1) var(--d)}
-  .js .feat.rv{transform:translateY(24px)}
-  .js .feat.rv.in{transform:none}
   .feat.rv:nth-child(2){transition-delay:.06s}.feat.rv:nth-child(3){transition-delay:.12s}.feat.rv:nth-child(4){transition-delay:.18s}.feat.rv:nth-child(5){transition-delay:.24s}
   .vids{display:flex;gap:14px;justify-content:center;align-items:flex-start}
   .vids .vid,.vids .reel{width:min(260px,44vw);margin:0;border-radius:22px}
@@ -182,7 +180,7 @@ window.scrollTo(0,0);</script>
   .quilt .t.swap img{opacity:0}
   @media (hover:hover){.quilt .t{transition:transform .25s ease}.quilt.on .t:hover{transform:scale(1.04);z-index:2}}
   .band{overflow:hidden;padding:18px 0;margin-top:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .band-track{display:flex;gap:10px;width:max-content;animation:marquee 34s linear infinite;animation-play-state:paused}
+  .band-track{display:flex;gap:10px;width:max-content;will-change:transform;animation:marquee 34s linear infinite;animation-play-state:paused}
   .band.play .band-track{animation-play-state:running}
   .chip{display:inline-flex;align-items:center;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:650;white-space:nowrap;letter-spacing:-.015em}
   .c-red{background:var(--red);color:#fff}.c-sand{background:var(--sand)}.c-clay{background:var(--clay)}.c-stone{background:var(--stone)}.c-ink{background:var(--fg);color:#fff}
@@ -272,11 +270,11 @@ window.scrollTo(0,0);</script>
       <p class="sub rv"><span class="ko">자르기, 모양, 영상, 글자, 나눠 저장까지 한 앱에서 합니다.</span><span class="en">Cut, shape, add video and text, then split and save, all in one app.</span></p>
     </div>
     <div class="feats">
-      <article class="feat rv"><div class="shot"><img src="assets/app_ko_1.jpg" data-en="assets/app_en_1.jpg" alt="" loading="lazy" width="900" height="1957"></div><span class="num">01</span><h3><span class="ko">자유 자르기</span><span class="en">Freeform cuts</span></h3><p><span class="ko">손가락으로 선을 그으면 그대로 칸이 나뉩니다. 곡선과 사선도 됩니다. 자주 쓰는 격자 19가지는 한 번에 고를 수 있습니다.</span><span class="en">Draw with your finger and the cell splits right there, curves and diagonals included. Or pick one of 19 ready-made layouts.</span></p></article>
-      <article class="feat rv"><div class="shot"><img src="assets/app_ko_2.jpg" data-en="assets/app_en_2.jpg" alt="" loading="lazy" width="900" height="1957"></div><span class="num">02</span><h3><span class="ko">30가지 모양 오리기</span><span class="en">30 shape cut-outs</span></h3><p><span class="ko">하트, 원, 별 등 30가지 모양으로 칸을 오립니다. 직접 그린 모양은 내 모양으로 저장합니다. 배경 지우기 스티커로 사진의 주인공 윤곽대로도 오립니다(iOS 17 이상).</span><span class="en">Cut cells into 30 shapes such as heart, circle and star. Save the shapes you draw as My shapes. Cut-out stickers cut a cell along the main subject of a photo (iOS 17 or later).</span></p></article>
-      <article class="feat rv"><div class="shot"><img src="assets/app_ko_3.jpg" data-en="assets/app_en_3.jpg" alt="" loading="lazy" width="900" height="1957"></div><span class="num">03</span><h3><span class="ko">영상 격자</span><span class="en">Video grid</span></h3><p><span class="ko">칸마다 영상을 넣고 사진과 섞어, 영상 한 편으로 저장합니다.</span><span class="en">Put a video in any cell, mix it with photos, and save it all as one video.</span></p><span class="tag"><span class="ko">앱 내 구입</span><span class="en">In-app purchase</span></span></article>
-      <article class="feat rv"><div class="shot"><img src="assets/app_ko_4.jpg" data-en="assets/app_en_4.jpg" alt="" loading="lazy" width="900" height="1957"></div><span class="num">04</span><h3><span class="ko">글자와 워터마크</span><span class="en">Text and watermark</span></h3><p><span class="ko">제목을 얹고, 내 계정이나 로고를 워터마크로 올립니다.</span><span class="en">Add a title, and put your handle or logo on as a watermark.</span></p></article>
-      <article class="feat rv"><div class="shot"><img src="assets/app_ko_5.jpg" data-en="assets/app_en_5.jpg" alt="" loading="lazy" width="900" height="1957"></div><span class="num">05</span><h3><span class="ko">넘겨 보기와 프로필 격자</span><span class="en">Carousel and profile grid</span></h3><p><span class="ko">인스타그램 넘겨 보기와 프로필 격자에 맞게 나눠서 저장합니다. 저장한 뒤 바로 공유하거나 인스타그램을 엽니다.</span><span class="en">Split and save to fit Instagram carousels and your profile grid. Share right after saving, or open Instagram.</span></p></article>
+      <article class="feat rv"><div class="shot"><img src="assets/app_ko_1.jpg" data-en="assets/app_en_1.jpg" alt="" loading="lazy" decoding="async" width="900" height="1957"></div><span class="num">01</span><h3><span class="ko">자유 자르기</span><span class="en">Freeform cuts</span></h3><p><span class="ko">손가락으로 선을 그으면 그대로 칸이 나뉩니다. 곡선과 사선도 됩니다. 자주 쓰는 격자 19가지는 한 번에 고를 수 있습니다.</span><span class="en">Draw with your finger and the cell splits right there, curves and diagonals included. Or pick one of 19 ready-made layouts.</span></p></article>
+      <article class="feat rv"><div class="shot"><img src="assets/app_ko_2.jpg" data-en="assets/app_en_2.jpg" alt="" loading="lazy" decoding="async" width="900" height="1957"></div><span class="num">02</span><h3><span class="ko">30가지 모양 오리기</span><span class="en">30 shape cut-outs</span></h3><p><span class="ko">하트, 원, 별 등 30가지 모양으로 칸을 오립니다. 직접 그린 모양은 내 모양으로 저장합니다. 배경 지우기 스티커로 사진의 주인공 윤곽대로도 오립니다(iOS 17 이상).</span><span class="en">Cut cells into 30 shapes such as heart, circle and star. Save the shapes you draw as My shapes. Cut-out stickers cut a cell along the main subject of a photo (iOS 17 or later).</span></p></article>
+      <article class="feat rv"><div class="shot"><img src="assets/app_ko_3.jpg" data-en="assets/app_en_3.jpg" alt="" loading="lazy" decoding="async" width="900" height="1957"></div><span class="num">03</span><h3><span class="ko">영상 격자</span><span class="en">Video grid</span></h3><p><span class="ko">칸마다 영상을 넣고 사진과 섞어, 영상 한 편으로 저장합니다.</span><span class="en">Put a video in any cell, mix it with photos, and save it all as one video.</span></p><span class="tag"><span class="ko">앱 내 구입</span><span class="en">In-app purchase</span></span></article>
+      <article class="feat rv"><div class="shot"><img src="assets/app_ko_4.jpg" data-en="assets/app_en_4.jpg" alt="" loading="lazy" decoding="async" width="900" height="1957"></div><span class="num">04</span><h3><span class="ko">글자와 워터마크</span><span class="en">Text and watermark</span></h3><p><span class="ko">제목을 얹고, 내 계정이나 로고를 워터마크로 올립니다.</span><span class="en">Add a title, and put your handle or logo on as a watermark.</span></p></article>
+      <article class="feat rv"><div class="shot"><img src="assets/app_ko_5.jpg" data-en="assets/app_en_5.jpg" alt="" loading="lazy" decoding="async" width="900" height="1957"></div><span class="num">05</span><h3><span class="ko">넘겨 보기와 프로필 격자</span><span class="en">Carousel and profile grid</span></h3><p><span class="ko">인스타그램 넘겨 보기와 프로필 격자에 맞게 나눠서 저장합니다. 저장한 뒤 바로 공유하거나 인스타그램을 엽니다.</span><span class="en">Split and save to fit Instagram carousels and your profile grid. Share right after saving, or open Instagram.</span></p></article>
     </div>
     <p class="swipe"><span class="ko">옆으로 넘겨 보세요 →</span><span class="en">Swipe to see more →</span></p>
   </div>
@@ -289,7 +287,7 @@ window.scrollTo(0,0);</script>
       <p class="sub rv"><span class="ko">선 하나로 칸을 나누고, 모양으로 오리고, 영상까지 한 장에 담는 과정을 18초로 담았습니다.</span><span class="en">Split cells with a line, cut out shapes, and put videos in the same frame.</span></p>
     </div>
     <div class="vids">
-      <div class="vid rv"><video id="pv" muted loop playsinline autoplay preload="metadata" poster="assets/preview_ko_poster.jpg" aria-label="App preview"></video></div>
+      <div class="vid rv"><video id="pv" muted loop playsinline preload="none" poster="assets/preview_ko_poster.jpg" aria-label="App preview"></video></div>
       <div class="reel rv ko"><video controls playsinline preload="none" poster="assets/reel_ko_poster.jpg" aria-label="조각보 소개 영상"><source src="assets/reel_ko.mp4" type="video/mp4"></video></div>
     </div>
   </div>
@@ -338,12 +336,18 @@ window.scrollTo(0,0);</script>
   var H=document.documentElement;
   var T={ko:'조각보 JOGAKBO · 사진·영상 격자 편집 앱',en:'JOGAKBO · Photo & Video Grid Editor for iPhone & iPad'};
   var pv=document.getElementById('pv');
+  var pvVis=false;
+  function playPv(){ if(!pv.getAttribute('src')) pv.src=pv.dataset.src; var p=pv.play(); if(p&&p.catch)p.catch(function(){}); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){pvVis=es[0].isIntersecting; if(pvVis) playPv(); else pv.pause();},{rootMargin:'100px 0px'}).observe(pv);
+  } else { setTimeout(playPv,1500); }
   function set(l,push){
     H.lang=l; document.title=T[l];
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});
     document.querySelectorAll('img[data-en]').forEach(function(i){ if(!i.dataset.ko) i.dataset.ko=i.getAttribute('src'); i.src=l==='en'?i.dataset.en:i.dataset.ko; });
     var src='assets/preview_'+l+'.mp4';
-    if(pv.getAttribute('src')!==src){pv.poster='assets/preview_'+l+'_poster.jpg';pv.src=src;var p=pv.play();if(p&&p.catch)p.catch(function(){});}
+    pv.dataset.src=src; pv.poster='assets/preview_'+l+'_poster.jpg';
+    if(pv.getAttribute('src') && pv.getAttribute('src')!==src){pv.src=src; if(pvVis) playPv();}
     if(push){try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u);}catch(e){}}
   }
   var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
