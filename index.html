@@ -3747,10 +3747,12 @@ const ON_PC=location.protocol==='app:';
 if(ON_PC){CFG.adClient='';CFG.donateUrl='';CFG.iap=false;}
 const NAT=!onCG&&!ON_PC&&!!window.PeakopiaAds&&/ PeakopiaApp\//.test(navigator.userAgent),natCb={};let natOff=0;
 window.pkAd=(ev,tk)=>{const c=natCb[tk];if(!c)return;if(ev==='start')c.s();else if(ev==='reward')c.r();else{delete natCb[tk];(ev==='close'?c.c:c.f)();}};
+const natNo=()=>{try{return NAT&&!!window.PeakopiaPay&&!!window.PeakopiaPay.owned();}catch(e){return false;}};
+window.pkPay=ev=>{if(ev==='owned'){adHold=0;adPend=0;toast('🚫 광고 제거 완료! 고마워요');}else if(ev==='fail')toast('결제를 완료하지 못했어요');else if(ev==='pending')toast('결제 확인 중이에요 · 끝나면 광고가 사라져요');if(curTab==='set')tab('set',1);};
 const GI=$('gintro'),GI_OFF=ON_PC||onCG;if(GI_OFF)document.documentElement.classList.add('nogi');
 function giSync(){if(!GI||GI_OFF)return;const sp=ttl&&!card.hidden&&card.querySelector('.ttsp');if(sp){if(GI.parentNode!==card){card.insertBefore(GI,sp);bdSync();}}else if(GI.parentNode===card||!GI.parentNode)$('buddy').after(GI);}
 new MutationObserver(giSync).observe(card,{childList:true,attributes:true,attributeFilter:['hidden','class']});
-const BUILD='v3.6.6 · b261212a · '+LANG+'-'+(ON_PC?'pc':onCG?'cg':NAT?'app':/(^|\.)itch\.(io|zone)$|hwcdn\.net$/.test(location.hostname)||/itch\.io/.test(document.referrer)?'itch':'web');
+const BUILD='v3.6.7 · b261213a · '+LANG+'-'+(ON_PC?'pc':onCG?'cg':NAT?'app':/(^|\.)itch\.(io|zone)$|hwcdn\.net$/.test(location.hostname)||/itch\.io/.test(document.referrer)?'itch':'web');
 if(onCG){const sc=document.createElement('script');sc.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';
   sc.onload=async()=>{try{const S=window.CrazyGames.SDK;await S.init();if(S.environment!=='disabled'){CG.S=S;CG.on=true;cgLoad();try{const ms=v=>{v=v&&typeof v==='object'?v:S.game.settings;cgMute=!!(v&&v.muteAudio);document.body.classList.toggle('noChat',!!(v&&v.disableChat));if(touched||cgMute)bgm.sync();};ms();S.game.addSettingsChangeListener(ms);}catch(e){}if(state==='holding'||state==='ghost')cgPlay(true);}}catch(e){}CG.done=1;};sc.onerror=()=>{CG.done=1;};document.head.appendChild(sc);}
 let cgG=false;
@@ -3762,7 +3764,7 @@ let adHold=0,adDue=0,adPend=0,adReq=0,adReqT=0,presPend=0;
 const reqEnd=()=>{adReq=0;clearTimeout(adReqT);};
 function adDecide(){adDue=0;adHold=0;if(state==='holding'||state==='ghost'||document.hidden||(state==='result'||state==='over')&&card.querySelector('#adWin,#adLoss,#adRevive'))adPend=1;else midAd();}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&adDue)adDecide();});
-function midAd(){if(premOwn('noads'))return;if(!adsOn())return;if(adPause||adReq){adPend=1;return;}adReq=1;adReqT=setTimeout(()=>{bossAdLate(adReqT);reqEnd();if(CG.on)adsOff();},CG.on?45000:1500);const tk=adReqT;let got=0;const on=()=>{got=1;if(adReqT===tk)reqEnd();adStart(tk);},off=i=>{got=1;if(adReqT===tk)reqEnd();adEnd(tk);if(!CG.on&&i&&/^(notReady|error|timeout|invalid|other)$/.test(i.breakStatus))adsOff();};if(!CG.on)setTimeout(()=>{if(!got)adsOff();},10000);
+function midAd(){if(premOwn('noads')||natNo())return;if(!adsOn())return;if(adPause||adReq){adPend=1;return;}adReq=1;adReqT=setTimeout(()=>{bossAdLate(adReqT);reqEnd();if(CG.on)adsOff();},CG.on?45000:1500);const tk=adReqT;let got=0;const on=()=>{got=1;if(adReqT===tk)reqEnd();adStart(tk);},off=i=>{got=1;if(adReqT===tk)reqEnd();adEnd(tk);if(!CG.on&&i&&/^(notReady|error|timeout|invalid|other)$/.test(i.breakStatus))adsOff();};if(!CG.on)setTimeout(()=>{if(!got)adsOff();},10000);
   try{if(CG.on)CG.S.ad.requestAd('midgame',{adStarted:on,adFinished:off,adError:()=>{off();adsOff();}});else if(NAT){natCb[tk]={s:on,r:()=>{},c:()=>off(),f:()=>off()};window.PeakopiaAds.showInter(tk);}else window.adBreak({type:'next',name:'round30',beforeAd:on,afterAd:off,adBreakDone:off});}catch(e){off();adsOff();}}
 const AD_LIM={win:5,loss:3,item:3};
 const adCnt=k=>{const a=store.get('shg_adc',{});return dayOrd(a.d)>=dayN()?(a[k]||0):0;};
@@ -4856,7 +4858,7 @@ function careerCheck(){
   if(got){gainXp(30*got);store.set('shg_stats',stats);}
 }
 function recordRound(r){
-  if(adPend||(stats.rounds+1)%30===0){adPend=0;adHold=adsOn()&&!premOwn('noads');adDue=performance.now()+1800;}
+  if(adPend||(stats.rounds+1)%30===0){adPend=0;adHold=adsOn()&&!premOwn('noads')&&!natNo();adDue=performance.now()+1800;}
   try{seasonXp(r.win||r.bossKill?20:10);}catch(e){}
   const c=stats.c;c.rounds++;if(r.win){c.wins++;if(r.m>=2)c.x2++;if(r.m>=3)c.x3++;if(r.m>=5)c.x5++;if(r.m>=10)c.x10++;if(r.pct>=90)c.p90++;if(r.pct>=95)c.p95++;if(r.streak===5)c.fever++;if(r.tq)c.tq=(c.tq||0)+1;if(r.sawDip)c.dip++;if(r.tell){c.tell=(c.tell||0)+1;if(r.sawDip)c.both=(c.both||0)+1;}if(r.tq&&r.m>=2)unlock('calm');}
   if(r.liq)c.liq++;
@@ -5531,7 +5533,9 @@ function pageSet(){
    '<h3>백업</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="setbtn ghost" type="button" id="bkOut">💾 백업 코드 복사</button><button class="setbtn ghost" type="button" id="bkIn">📥 백업 불러오기</button></div><p class="lead" style="margin-top:8px">'+(ON_PC?'기록은 이 PC에만 저장돼요. 가끔 백업 코드를 메모장에 저장해 두세요. 다른 PC로 옮길 때도 써요.':(/ PeakopiaApp\//.test(navigator.userAgent)?'기록은 이 앱 안에만 저장되고, 앱을 지우면 함께 지워져요. 가끔 백업 코드를 메모장에 저장해 두세요. 다른 폰으로 옮길 때도 써요.':'기록은 이 폰의 브라우저에만 저장돼요. 아이폰은 홈 화면에 추가하지 않으면 오래 안 쓸 때 지워질 수 있으니, 가끔 백업 코드를 메모장에 저장해 두세요. 다른 폰으로 옮길 때도 써요.'))+'</p>'+
    (memSave?'<p class="lead" style="margin-top:8px;color:var(--danger-t)">'+(ON_PC?'⚠️ 지금 이 PC에 저장이 안 되고 있어서 기록이 이 창에만 남아요. 창을 닫기 전에 백업 코드를 복사해 두고, 다음에 백업 불러오기로 이어서 하세요.':'⚠️ 지금 이 브라우저는 저장을 막고 있어서 기록이 이 창에만 남아요. 창을 닫기 전에 백업 코드를 복사해 두고, 다음에 백업 불러오기로 이어서 하세요.')+'</p>':'')+
    '<h3>안내</h3><p class="lead">모든 돈은 가상 머니이고, 이 게임은 실제 투자 조언이 아니에요.</p>'+(ON_PC||onCG?'':'<div style="display:flex;gap:8px">'+[['guide/','📖 게임 가이드'],['privacy.html','개인정보처리방침'],['about.html','운영자 소개']].map(([h,t])=>'<a class="setbtn ghost" style="flex:1 1 auto;padding:var(--sp-2) var(--sp-1);font-size:var(--t-chip);text-align:center;text-decoration:none" href="'+h+'" target="_blank" rel="noopener">'+t+'</a>').join('')+'</div>')+'<h3>개인정보</h3><p class="lead">'+(ON_PC?'이 게임은 회원가입이 없고, 플레이 기록은 이 PC에만 저장되며 서버로 보내지 않습니다.':'이 게임은 회원가입이 없고, 플레이 기록은 이 기기 브라우저에만 저장되며 서버로 보내지 않습니다. 광고는 Google AdSense(CrazyGames에서는 CrazyGames SDK)에서 불러오며, 광고 업체가 쿠키를 사용할 수 있습니다.')+'</p>'+(onCG||ON_PC?'':'<button class="setbtn ghost" type="button" id="cmpBtn" style="width:100%" hidden>🛡️ 개인정보·쿠키 설정</button>')+
-   (NAT&&(()=>{try{return window.PeakopiaAds.privacyNeeded();}catch(e){return false;}})()?'<h3>광고</h3><button class="setbtn ghost" type="button" id="adPriv" style="width:100%">🔒 광고 개인정보 설정</button>':'')+
+   (NAT?(()=>{const P=window.PeakopiaPay;let own=false,rd=false,pr='',pv=false;try{own=!!P&&P.owned();rd=!!P&&P.ready();pr=P?String(P.price()).replace(/[<>&"]/g,''):'';}catch(e){}try{pv=window.PeakopiaAds.privacyNeeded();}catch(e){}
+    const pay=own?'<button class="setbtn ghost" type="button" disabled style="width:100%">🚫 광고 제거 패스 사용 중</button>':rd&&pr?'<button class="setbtn" type="button" id="noAdsBuy" style="width:100%">'+'🚫 광고 제거 패스 · '+pr+'</button><p class="lead" style="margin-top:8px">한 번 사면 배너와 30판마다 나오는 광고가 사라져요. 광고 보고 보상 받기는 원할 때 그대로 쓸 수 있어요.</p>':'';
+    return pay||pv?'<h3>광고</h3>'+pay+(pv?'<button class="setbtn ghost" type="button" id="adPriv" style="width:100%'+(pay?';margin-top:8px':'')+'">🔒 광고 개인정보 설정</button>':''):'';})():'')+
    (ON_PC?'<h3>게임</h3><button class="setbtn ghost" type="button" id="pcQuit" style="width:100%">🚪 게임 종료</button><p class="lead" style="margin-top:8px">Esc를 누르면 메뉴가 열려요</p>':'')+'<h3>데이터</h3><button class="setbtn danger" type="button" id="wipe" style="width:100%">모든 기록 초기화</button><p class="lead" style="margin-top:8px">'+(ON_PC?'기록은 이 PC에만 저장됩니다. 초기화하면 계급, 스킬, 업적이 모두 사라집니다.':(/ PeakopiaApp\//.test(navigator.userAgent)?'기록은 이 앱 안에만 저장됩니다. 초기화하면 계급, 스킬, 업적이 모두 사라집니다.':'기록은 이 기기의 브라우저에만 저장됩니다. 초기화하면 계급, 스킬, 업적이 모두 사라집니다.'))+(onCG?' CrazyGames 백업도 지워집니다.':'')+(PREM_ON?' 💎 구매한 프리미엄 아이템은 그대로 남아요.':'')+'</p>'+
    (CFG.donateUrl?'<h3>개발자 응원</h3><a class="setbtn ghost" style="display:block;text-align:center;text-decoration:none;width:100%" href="'+CFG.donateUrl+'" target="_blank" rel="noopener">☕ 커피 한 잔 후원하기</a><p class="lead" style="margin-top:8px">후원은 게임 내 보상과 무관한 순수 응원이에요.</p>':'')+'<h3>친구 초대</h3><button class="setbtn" type="button" id="invite" style="width:100%">📤 친구에게 게임 공유하기</button>'+
    '<p class="lead" style="margin-top:10px">떡상 계좌 키우기 '+BUILD+' · 가상 머니 게임이며 실제 투자·현금과 무관합니다. 실제 돈은 쓰이지 않습니다.</p>';
@@ -5603,6 +5607,7 @@ function bindPage(name){
     catch(e){toast(e===1?'백업 코드가 끝까지 복사되지 않았어요 · SHG1:부터 끝까지 다시 복사해 주세요':'백업 코드가 올바르지 않아요');}},'');
   {const q=$('pcQuit');if(q)q.onclick=pcQuit;}
   {const q=$('adPriv');if(q)q.onclick=()=>{try{window.PeakopiaAds.privacy();}catch(e){}};}
+  {const q=$('noAdsBuy');if(q)q.onclick=()=>{try{window.PeakopiaPay.buy();}catch(e){toast('결제를 완료하지 못했어요');}};}
   const w=$('wipe');if(w)resetArm=0;
   if(w)w.onclick=()=>{const dt=Date.now()-resetArm;if(dt<700)return;
     if(dt>3000){resetArm=Date.now();w.textContent=tw('정말 초기화할까요? 3초 안에 한 번 더 누르세요');clearTimeout(w._t);w._t=setTimeout(()=>{if(w.isConnected){resetArm=0;w.textContent='모든 기록 초기화';}},3000);return;}
