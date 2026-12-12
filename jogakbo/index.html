@@ -221,14 +221,10 @@ window.scrollTo(0,0);</script>
   /* 5 scroll demo */
   .sd{padding:72px 0 0}
   .sd-in{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;justify-items:center;text-align:center}
-  .sd-k{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.04em;margin:0 0 8px}
   .sd-steps{display:grid;min-height:2.6em}
   .sd-step{grid-area:1/1;margin:0;font-size:clamp(28px,7vw,48px);line-height:1.2;font-weight:750;letter-spacing:-.03em;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
   .sd-step.on{opacity:1;transform:none}
   html:not(.motion) .sd-step{opacity:0}html:not(.motion) .sd-step:last-child{opacity:1;transform:none}
-  .sd-dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
-  .sd-dots i{width:22px;height:4px;border-radius:2px;background:rgba(20,18,16,.12);transition:background .3s}
-  .sd-dots i.on{background:var(--red)}
   .sd-frame{position:relative;width:min(70vw,360px);aspect-ratio:4/5}
   .pc{position:absolute;inset:0;background:#efe8da;overflow:hidden;border-radius:4px}
   .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -261,13 +257,12 @@ window.scrollTo(0,0);</script>
   .hs-bar i{display:block;height:100%;background:var(--fg);transform-origin:left;transform:scaleX(0)}
   /* 3 stacking cards */
   .stack{display:block;margin-top:44px;max-width:640px;margin-left:auto;margin-right:auto}
-  .stack .card{position:sticky;top:calc(84px + var(--i)*14px);min-height:190px;padding:26px 26px 28px;margin-bottom:16px;display:flex;flex-direction:column;justify-content:space-between;border-radius:24px;box-shadow:0 -14px 34px -10px rgba(0,0,0,.55)}
+  .stack .card{position:sticky;top:calc(84px + var(--i)*14px);min-height:170px;padding:26px 26px 28px;margin-bottom:16px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:24px;box-shadow:0 -14px 34px -10px rgba(0,0,0,.55)}
   .stack .card:nth-child(1){background:#1f1d1b}.stack .card:nth-child(2){background:#2a2724}.stack .card:nth-child(3){background:#35312d}
-  .stack .card .cn{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.06em;font-variant-numeric:tabular-nums}
   .stack .card b{font-size:clamp(22px,5.4vw,28px);line-height:1.35;letter-spacing:-.03em;font-weight:700}
   .stack .card small{margin:0 0 6px}
   @media (min-width:720px){.motion .hs .feat{width:330px}.stack .card{min-height:220px;padding:32px}}
-  @media (min-width:980px){.sd-in{grid-template-columns:1fr 1fr;text-align:left;justify-items:start}.sd-in .sd-frame{justify-self:center}.sd-dots{justify-content:flex-start}}
+  @media (min-width:980px){.sd-in{grid-template-columns:1fr 1fr;text-align:left;justify-items:start}.sd-in .sd-frame{justify-self:center}}
 </style>
 </head>
 <body>
@@ -325,14 +320,12 @@ window.scrollTo(0,0);</script>
   <div class="sd-stick">
     <div class="wrap sd-in">
       <div>
-        <p class="sd-k"><span class="ko">이렇게 만듭니다</span><span class="en">HOW IT WORKS</span></p>
         <div class="sd-steps">
           <p class="sd-step on"><span class="ko">선을 하나 긋고</span><span class="en">Draw one line</span></p>
           <p class="sd-step"><span class="ko">한 번 더 그으면</span><span class="en">Draw another</span></p>
           <p class="sd-step"><span class="ko">칸마다 사진을 넣고</span><span class="en">Fill each cell</span></p>
           <p class="sd-step"><span class="ko">한 장으로 완성</span><span class="en">One finished frame</span></p>
         </div>
-        <div class="sd-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
       </div>
       <div class="sd-frame" aria-hidden="true">
         <div class="pc p1"><img src="assets/q/sky.jpg" alt="" loading="lazy"></div>
@@ -384,9 +377,9 @@ window.scrollTo(0,0);</script>
       <p class="sub rv"><span class="ko">모든 편집은 기기 안에서 이뤄집니다.</span><span class="en">All editing happens on the device.</span></p>
     </div>
     <div class="cards stack">
-      <div class="card" style="--i:0"><span class="cn">01</span><div><small><span class="ko">계정</span><span class="en">Account</span></small><b><span class="ko">가입 없이 바로 씁니다</span><span class="en">No sign-up. Just open and use.</span></b></div></div>
-      <div class="card" style="--i:1"><span class="cn">02</span><div><small><span class="ko">처리</span><span class="en">Processing</span></small><b><span class="ko">사진을 서버로 보내지 않습니다</span><span class="en">Nothing is uploaded to a server.</span></b></div></div>
-      <div class="card" style="--i:2"><span class="cn">03</span><div><small><span class="ko">광고</span><span class="en">Ads</span></small><b><span class="ko">광고도, 추적도 없습니다</span><span class="en">No ads. No tracking.</span></b></div></div>
+      <div class="card" style="--i:0"><div><small><span class="ko">계정</span><span class="en">Account</span></small><b><span class="ko">가입 없이 바로 씁니다</span><span class="en">No sign-up. Just open and use.</span></b></div></div>
+      <div class="card" style="--i:1"><div><small><span class="ko">처리</span><span class="en">Processing</span></small><b><span class="ko">사진을 서버로 보내지 않습니다</span><span class="en">Nothing is uploaded to a server.</span></b></div></div>
+      <div class="card" style="--i:2"><div><small><span class="ko">광고</span><span class="en">Ads</span></small><b><span class="ko">광고도, 추적도 없습니다</span><span class="en">No ads. No tracking.</span></b></div></div>
     </div>
 
     <div class="price">
@@ -496,7 +489,7 @@ window.scrollTo(0,0);</script>
   var copy=document.querySelector('.hero-copy');
   var sd=document.getElementById('how'), sdStick=sd.querySelector('.sd-stick');
   var la=sd.querySelector('.la'), lb=sd.querySelector('.lb'), pcs=sd.querySelectorAll('.pc'), imgs=sd.querySelectorAll('.pc img');
-  var steps=sd.querySelectorAll('.sd-step'), dots=sd.querySelectorAll('.sd-dots i'), frame=sd.querySelector('.sd-frame'), curStep=0;
+  var steps=sd.querySelectorAll('.sd-step'), frame=sd.querySelector('.sd-frame'), curStep=0;
   var hs=document.getElementById('features'), hsStick=hs.querySelector('.hs-stick'), track=hs.querySelector('.feats'), bar=hs.querySelector('.hs-bar i');
   var hsOver=0, lastW=0, wide=false;
   function measure(){
@@ -525,9 +518,9 @@ window.scrollTo(0,0);</script>
       pcs[1].style.transform='translate('+(gB+sp)+'px,'+(-gA-sp*.6)+'px)';
       pcs[2].style.transform='translate(0,'+(gA+sp*.8)+'px)';
       imgs[0].style.opacity=seg(c,0,.6); imgs[1].style.opacity=seg(c,.2,.8); imgs[2].style.opacity=seg(c,.4,1);
-      frame.style.transform='scale('+(1-d*.04)+') rotate('+(-d*2)+'deg)';
+      frame.style.transform='scale('+(1-d*.04)+')';
       var st=p<.26?0:p<.48?1:p<.72?2:3;
-      if(st!==curStep){curStep=st;steps.forEach(function(e,i){e.classList.toggle('on',i===st);});dots.forEach(function(e,i){e.classList.toggle('on',i<=st);});}
+      if(st!==curStep){curStep=st;steps.forEach(function(e,i){e.classList.toggle('on',i===st);});}
     }
     // 2 horizontal scroll
     var hr=hs.getBoundingClientRect();
