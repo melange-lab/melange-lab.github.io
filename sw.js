@@ -3,7 +3,7 @@
 //  - 설치 때 첫 화면 그림·글꼴(FIRST)도 같이 받음 (하나 못 받아도 설치는 계속)
 //  - 페이지가 이미 받은 같은 사이트 파일 목록을 보내면(warm) 캐시에 없는 것만 받아 둠 (서비스워커가 붙기 전에 받은 파일 · 새 버전으로 캐시를 바꾼 직후)
 // v77 (v3.6.3): 첫 판·다시 온 첫 화면에서 처음 쓰는 그림·글꼴 조각도 FIRST에 · 오프라인에서 게임이 아닌 페이지(가이드·안내)는 게임 대신 '인터넷 연결이 필요해요' 안내
-const CACHE = 'sanghanga-v79';
+const CACHE = 'sanghanga-v80';
 const CORE = ['./', 'index.html', 'en/', 'en/index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const EN = new URL('en/', self.location).pathname;
 const HOME = new URL('./', self.location).pathname;
