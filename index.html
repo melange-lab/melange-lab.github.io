@@ -3747,12 +3747,13 @@ const ON_PC=location.protocol==='app:';
 if(ON_PC){CFG.adClient='';CFG.donateUrl='';CFG.iap=false;}
 const NAT=!onCG&&!ON_PC&&!!window.PeakopiaAds&&/ PeakopiaApp\//.test(navigator.userAgent),natCb={};let natOff=0;
 window.pkAd=(ev,tk)=>{const c=natCb[tk];if(!c)return;if(ev==='start')c.s();else if(ev==='reward')c.r();else{delete natCb[tk];(ev==='close'?c.c:c.f)();}};
-const natNo=()=>{try{return NAT&&!!window.PeakopiaPay&&!!window.PeakopiaPay.owned();}catch(e){return false;}};
-window.pkPay=ev=>{if(ev==='owned'){adHold=0;adPend=0;toast('🚫 광고 제거 완료! 고마워요');}else if(ev==='fail')toast('결제를 완료하지 못했어요');else if(ev==='pending')toast('결제 확인 중이에요 · 끝나면 광고가 사라져요');if(curTab==='set')tab('set',1);};
+const natNo=()=>{try{return NAT&&!!window.PeakopiaPay&&!!window.PeakopiaPay.owned();}catch(e){return false;}}; const natPr=()=>{try{const P=window.PeakopiaPay;return NAT&&P&&!P.owned()&&P.ready()?String(P.price()).replace(/[<>&"]/g,''):'';}catch(e){return '';}};
+const natTip=k=>{if(!natPr())return;const t=store.get('shg_natTip',{});if(t[k]===dayKey())return;t[k]=dayKey();store.set('shg_natTip',t);toast(k==='pre'?'📺 곧 광고가 나와요 · 상점에서 광고 제거 패스로 끌 수 있어요':'🚫 광고 그만 보기 · 상점 › 광고 제거 패스 '+natPr());};
+window.pkPay=ev=>{if(ev==='owned'){adHold=0;adPend=0;toast('🚫 광고 제거 완료! 고마워요');}else if(ev==='fail')toast('결제를 완료하지 못했어요');else if(ev==='pending')toast('결제 확인 중이에요 · 끝나면 광고가 사라져요');if(curTab==='set')tab('set',1);else if(curTab==='shop'&&!$('page').hidden)rerender('shop');};
 const GI=$('gintro'),GI_OFF=ON_PC||onCG;if(GI_OFF)document.documentElement.classList.add('nogi');
 function giSync(){if(!GI||GI_OFF)return;const sp=ttl&&!card.hidden&&card.querySelector('.ttsp');if(sp){if(GI.parentNode!==card){card.insertBefore(GI,sp);bdSync();}}else if(GI.parentNode===card||!GI.parentNode)$('buddy').after(GI);}
 new MutationObserver(giSync).observe(card,{childList:true,attributes:true,attributeFilter:['hidden','class']});
-const BUILD='v3.6.7 · b261213a · '+LANG+'-'+(ON_PC?'pc':onCG?'cg':NAT?'app':/(^|\.)itch\.(io|zone)$|hwcdn\.net$/.test(location.hostname)||/itch\.io/.test(document.referrer)?'itch':'web');
+const BUILD='v3.6.8 · b261213b · '+LANG+'-'+(ON_PC?'pc':onCG?'cg':NAT?'app':/(^|\.)itch\.(io|zone)$|hwcdn\.net$/.test(location.hostname)||/itch\.io/.test(document.referrer)?'itch':'web');
 if(onCG){const sc=document.createElement('script');sc.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';
   sc.onload=async()=>{try{const S=window.CrazyGames.SDK;await S.init();if(S.environment!=='disabled'){CG.S=S;CG.on=true;cgLoad();try{const ms=v=>{v=v&&typeof v==='object'?v:S.game.settings;cgMute=!!(v&&v.muteAudio);document.body.classList.toggle('noChat',!!(v&&v.disableChat));if(touched||cgMute)bgm.sync();};ms();S.game.addSettingsChangeListener(ms);}catch(e){}if(state==='holding'||state==='ghost')cgPlay(true);}}catch(e){}CG.done=1;};sc.onerror=()=>{CG.done=1;};document.head.appendChild(sc);}
 let cgG=false;
@@ -3764,7 +3765,7 @@ let adHold=0,adDue=0,adPend=0,adReq=0,adReqT=0,presPend=0;
 const reqEnd=()=>{adReq=0;clearTimeout(adReqT);};
 function adDecide(){adDue=0;adHold=0;if(state==='holding'||state==='ghost'||document.hidden||(state==='result'||state==='over')&&card.querySelector('#adWin,#adLoss,#adRevive'))adPend=1;else midAd();}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&adDue)adDecide();});
-function midAd(){if(premOwn('noads')||natNo())return;if(!adsOn())return;if(adPause||adReq){adPend=1;return;}adReq=1;adReqT=setTimeout(()=>{bossAdLate(adReqT);reqEnd();if(CG.on)adsOff();},CG.on?45000:1500);const tk=adReqT;let got=0;const on=()=>{got=1;if(adReqT===tk)reqEnd();adStart(tk);},off=i=>{got=1;if(adReqT===tk)reqEnd();adEnd(tk);if(!CG.on&&i&&/^(notReady|error|timeout|invalid|other)$/.test(i.breakStatus))adsOff();};if(!CG.on)setTimeout(()=>{if(!got)adsOff();},10000);
+function midAd(){if(premOwn('noads')||natNo())return;if(!adsOn())return;if(adPause||adReq){adPend=1;return;}adReq=1;adReqT=setTimeout(()=>{bossAdLate(adReqT);reqEnd();if(CG.on)adsOff();},CG.on?45000:1500);const tk=adReqT;let got=0;const on=()=>{got=1;if(adReqT===tk)reqEnd();adStart(tk);},off=i=>{got=1;const sh=adTok===tk;if(adReqT===tk)reqEnd();adEnd(tk);if(sh&&NAT)setTimeout(()=>natTip('post'),600);if(!CG.on&&i&&/^(notReady|error|timeout|invalid|other)$/.test(i.breakStatus))adsOff();};if(!CG.on)setTimeout(()=>{if(!got)adsOff();},10000);
   try{if(CG.on)CG.S.ad.requestAd('midgame',{adStarted:on,adFinished:off,adError:()=>{off();adsOff();}});else if(NAT){natCb[tk]={s:on,r:()=>{},c:()=>off(),f:()=>off()};window.PeakopiaAds.showInter(tk);}else window.adBreak({type:'next',name:'round30',beforeAd:on,afterAd:off,adBreakDone:off});}catch(e){off();adsOff();}}
 const AD_LIM={win:5,loss:3,item:3};
 const adCnt=k=>{const a=store.get('shg_adc',{});return dayOrd(a.d)>=dayN()?(a[k]||0):0;};
@@ -4858,7 +4859,7 @@ function careerCheck(){
   if(got){gainXp(30*got);store.set('shg_stats',stats);}
 }
 function recordRound(r){
-  if(adPend||(stats.rounds+1)%30===0){adPend=0;adHold=adsOn()&&!premOwn('noads')&&!natNo();adDue=performance.now()+1800;}
+  if(adPend||(stats.rounds+1)%30===0){adPend=0;adHold=adsOn()&&!premOwn('noads')&&!natNo();adDue=performance.now()+1800;if(adHold)natTip('pre');}
   try{seasonXp(r.win||r.bossKill?20:10);}catch(e){}
   const c=stats.c;c.rounds++;if(r.win){c.wins++;if(r.m>=2)c.x2++;if(r.m>=3)c.x3++;if(r.m>=5)c.x5++;if(r.m>=10)c.x10++;if(r.pct>=90)c.p90++;if(r.pct>=95)c.p95++;if(r.streak===5)c.fever++;if(r.tq)c.tq=(c.tq||0)+1;if(r.sawDip)c.dip++;if(r.tell){c.tell=(c.tell||0)+1;if(r.sawDip)c.both=(c.both||0)+1;}if(r.tq&&r.m>=2)unlock('calm');}
   if(r.liq)c.liq++;
@@ -5118,6 +5119,7 @@ function pageShop(){const CB=CONSUM.filter(c=>!c.nobuy),wc=CB[wkOrd(weekKey())%C
    '<div class="seg sseg" role="group" aria-label="상점">'+[['item','아이템'],['decor','꾸미기'],['bank','은행']].map(([k,t])=>'<button type="button" data-sseg="'+k+'" aria-pressed="'+(shopSeg===k)+'">'+t+'</button>').join('')+'</div>'+
    '<div class="secs shop" data-seg="'+shopSeg+'">'+
    '<section class="sec full" id="secItem">'+
+   (natPr()?'<div class="free"><i>🚫</i><div><b>광고 제거 패스</b><small>배너와 30판마다 나오는 광고 없이</small></div><button class="setbtn" id="noAdsShop" type="button">'+natPr()+'</button></div>':'')+
    (adOk('item')&&!bossTW()?'<div class="free"><i>📺</i><div><b>광고 보고 '+adItemCon().e+' '+adItemCon().n+' 1개 받기</b><small>오늘 '+(AD_LIM.item-adCnt('item'))+'번 남음</small></div><button class="setbtn rw" id="adItem" type="button">받기</button></div>':'')+
    '<h3>✨ 소모품 <span class="mu">· 가질수록 1.6배씩 비싸져요</span></h3>'+
    '<div class="feat pan" style="--g:'+CGL[wc.id]+'"><div class="fart">'+icI(wc.e,wc.n)+'</div><div class="ftx"><h4>'+wc.n+' <span class="rtag">추천</span></h4><p>'+wc.d+'</p>'+own(wc)+'</div><div class="frow">'+ub(wc)+pb(wc,fp,1)+'</div></div>'+
@@ -5607,7 +5609,7 @@ function bindPage(name){
     catch(e){toast(e===1?'백업 코드가 끝까지 복사되지 않았어요 · SHG1:부터 끝까지 다시 복사해 주세요':'백업 코드가 올바르지 않아요');}},'');
   {const q=$('pcQuit');if(q)q.onclick=pcQuit;}
   {const q=$('adPriv');if(q)q.onclick=()=>{try{window.PeakopiaAds.privacy();}catch(e){}};}
-  {const q=$('noAdsBuy');if(q)q.onclick=()=>{try{window.PeakopiaPay.buy();}catch(e){toast('결제를 완료하지 못했어요');}};}
+  ['noAdsBuy','noAdsShop'].forEach(id=>{const q=$(id);if(q)q.onclick=()=>{try{window.PeakopiaPay.buy();}catch(e){toast('결제를 완료하지 못했어요');}};});
   const w=$('wipe');if(w)resetArm=0;
   if(w)w.onclick=()=>{const dt=Date.now()-resetArm;if(dt<700)return;
     if(dt>3000){resetArm=Date.now();w.textContent=tw('정말 초기화할까요? 3초 안에 한 번 더 누르세요');clearTimeout(w._t);w._t=setTimeout(()=>{if(w.isConnected){resetArm=0;w.textContent='모든 기록 초기화';}},3000);return;}
