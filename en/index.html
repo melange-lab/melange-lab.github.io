@@ -852,6 +852,7 @@ header h1{display:none}
 .pst.s0{color:#a9dcff;border-color:#3d6f99;background:#13233a}.pst.s2{color:var(--on-gold);background:linear-gradient(90deg,#ffe08a,#ffad33);border-color:var(--gold)}
 .pst .ico{width:1.2em;height:1.2em;vertical-align:-.25em;margin:0 .1em 0 -.1em}
 .petp{padding:12px 14px;margin-top:6px}
+#webOff{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:radial-gradient(120% 80% at 50% 0%,#1c2740 0%,#0b0f18 70%);color:#eef2fa;display:flex;align-items:flex-start;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 18px 32px}#webOff .wo{width:100%;max-width:420px;text-align:center;display:flex;flex-direction:column;gap:14px}#webOff .grade.ttl img{width:min(78%,300px);height:auto}#webOff h2{margin:4px 0 0;font-size:22px}#webOff p{margin:0;line-height:1.55;color:#c9d2e3}#webOff .wo-go{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:52px;border-radius:14px;font-weight:800;font-size:17px;background:linear-gradient(180deg,#ffd76a,#f5b82e);color:#2a1d00;box-shadow:0 4px 0 #b9831a}#webOff .wo-bk{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}#webOff .wo-bk ol{margin:8px 0 12px;padding-left:20px;line-height:1.6;color:#c9d2e3}#webOff .wo-bk button{width:100%}#webOff textarea{width:100%;height:84px;margin-top:8px;font-size:12px;border-radius:10px;background:#0b0f18;color:#eef2fa;border:1px solid rgba(255,255,255,.2)}#webOff .wo-ln a{color:#9fb4dc}html.webOff,html.webOff body{overflow:hidden}
 .pph{display:flex;gap:12px;align-items:center}.pcare{display:flex;gap:8px;margin-top:var(--sp-3)}.pcare button{flex:1;min-height:48px;border-radius:var(--r-sm);background:var(--panel2);border:1px solid var(--hair);color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;cursor:pointer}.pcare button b{font-size:14px}.pcare button small{font-size:11px;opacity:.75}.pcare button.dim{opacity:.55}.ppa.hop img{animation:ptJmp .9s ease-out}.stmp{display:flex;justify-content:center;gap:6px;margin:10px 0 2px}.stmp i{width:24px;height:24px;border-radius:50%;border:1.5px dashed var(--hair);font-style:normal;font-size:13px;line-height:21px;text-align:center}.stmp i.on{border:1.5px solid var(--gold);background:rgba(245,197,66,.16)}.nofx .ppa.hop img{animation:none}
 .ppa{flex:none;width:clamp(96px,30vw,128px);height:clamp(112px,34vw,146px);display:flex;align-items:flex-end;justify-content:center;border-radius:var(--r-md);background:radial-gradient(ellipse 70% 40% at 50% 92%,var(--halo1),transparent 70%);font-size:56px;line-height:1}
 .ppa.s0{background:radial-gradient(ellipse 75% 45% at 50% 90%,var(--halo0),transparent 72%)}.ppa.s2{background:radial-gradient(ellipse 80% 60% at 50% 80%,var(--halo2),transparent 72%)} 
@@ -3752,7 +3753,7 @@ window.pkPay=ev=>{if(ev==='owned'){adHold=0;adPend=0;toast('🚫 Ads removed! Th
 const GI=$('gintro'),GI_OFF=ON_PC||onCG;if(GI_OFF)document.documentElement.classList.add('nogi');
 function giSync(){if(!GI||GI_OFF)return;const sp=ttl&&!card.hidden&&card.querySelector('.ttsp');if(sp){if(GI.parentNode!==card){card.insertBefore(GI,sp);bdSync();}}else if(GI.parentNode===card||!GI.parentNode)$('buddy').after(GI);}
 new MutationObserver(giSync).observe(card,{childList:true,attributes:true,attributeFilter:['hidden','class']});
-const BUILD='v3.7.0 · b261218a · '+LANG+'-'+(ON_PC?'pc':onCG?'cg':NAT?'app':/(^|\.)itch\.(io|zone)$|hwcdn\.net$/.test(location.hostname)||/itch\.io/.test(document.referrer)?'itch':'web');
+const BUILD='v3.7.1 · b261218b · '+LANG+'-'+(ON_PC?'pc':onCG?'cg':NAT?'app':/(^|\.)itch\.(io|zone)$|hwcdn\.net$/.test(location.hostname)||/itch\.io/.test(document.referrer)?'itch':'web');
 if(onCG){const sc=document.createElement('script');sc.src='https://sdk.crazygames.com/crazygames-sdk-v3.js';
   sc.onload=async()=>{try{const S=window.CrazyGames.SDK;await S.init();if(S.environment!=='disabled'){CG.S=S;CG.on=true;cgLoad();try{const ms=v=>{v=v&&typeof v==='object'?v:S.game.settings;cgMute=!!(v&&v.muteAudio);document.body.classList.toggle('noChat',!!(v&&v.disableChat));if(touched||cgMute)bgm.sync();};ms();S.game.addSettingsChangeListener(ms);}catch(e){}if(state==='holding'||state==='ghost')cgPlay(true);}}catch(e){}CG.done=1;};sc.onerror=()=>{CG.done=1;};document.head.appendChild(sc);}
 let cgG=false;
@@ -4837,7 +4838,22 @@ function careDo(k){if(!pet||!pet.own[pet.sel]||!once())return;const id=pet.sel;
   if(k==='pat'){if(usedToday('shg_pat')){toast('🤚 Already petted today · come back tomorrow');return;}store.set('shg_pat',dayKey());petGain(id,PAT_XP);toast('💕 '+CHARS[id]+' · so happy! Bond +'+PAT_XP);}
   else{if(!careGet().sn){toast('🍪 No snacks yet · claim the daily gift 7 times to get 3');return;}careMod(c=>{c.sn=Math.max(0,c.sn-1);});petGain(id,SNACK_XP);toast('🍪 '+CHARS[id]+' · yum! Bond +'+SNACK_XP);}
   sfx.up();vib(HAP.sell);rerender('grow');const a=document.querySelector('#petP .ppa');if(a){a.classList.add('hop');const r=a.getBoundingClientRect();if(SET.fx)burst(r.left+r.width/2,r.top+r.height/2,18);}petCue(1);}
+
+const PLAY_URL='https://play.google.com/store/apps/details?id=io.github.melangelab.ddeoksang';
+const WEB_OFF=(()=>{try{const u=navigator.userAgent;return !ON_PC&&!onCG&&!/ Peakopia(App|IOS)\//.test(u)&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!/(^|\.)itch\.(io|zone)$|hwcdn\.net$/.test(location.hostname);}catch(e){return false;}})();
+function webOff(){let has=false;try{has=(JSON.parse(localStorage.getItem('shg_stats')||'{}').rounds||0)>0;}catch(e){}
+  const d=document.createElement('div');d.id='webOff';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="wo">'+ttlH()+'<h2>Play it in the app now</h2><p>This game is now available only as an Android app.<br>Search Google Play for <b>Peakopia</b>.</p><a class="pri big52 wo-go" href="'+PLAY_URL+'" target="_blank" rel="noopener">▶ Get it on Google Play</a>'+
+   (has?'<div class="wo-bk"><b>Move your progress from this browser</b><ol><li>Copy your backup code with the button below</li><li>Paste it in the app under Settings › Load Backup</li></ol><button type="button" class="setbtn ghost" id="woBk">💾 Copy Backup Code</button></div>':'')+
+   '<p class="wo-ln"><a href="guide/">Game guide</a> · <a href="privacy.html">Privacy policy</a></p></div>';
+  document.body.appendChild(d);document.documentElement.classList.add('webOff');
+  addEventListener('keydown',e=>{if(!e.target.closest||!e.target.closest('#webOff')||e.key===' ')e.stopImmediatePropagation();},true);
+  const b=$('woBk');if(b)b.onclick=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('shg_')&&!k.startsWith('shg_prem'))o[k]=localStorage.getItem(k);}delete o.shg_errlog;const code='SHG1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+    const show=()=>{let t=$('woCode');if(!t){t=document.createElement('textarea');t.id='woCode';t.readOnly=true;b.after(t);}t.value=code;t.select();};
+    (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>{b.textContent='✅ Copied · paste it in the app';},show);};
+}
 function boot(){
+  if(WEB_OFF){webOff();return;}
   idleTake();
   if(!profile){card.innerHTML=tw(ttHead()+'<div class="ttgl">'+ttSteps()+'<div class="btns"><button class="pri" id="qSkip" type="button">▶ Just play</button></div><button id="qStart" type="button" class="lnk">🧪 <u>Investor type quiz</u><small>5 questions · optional</small></button><p class="vm">All money here is virtual · not investment advice</p></div>');
     bdNext={k:'still',id:'hamster',t:1};showCard();$('qStart').onclick=startQuiz;$('qSkip').onclick=()=>{if(profile)return;setProfile('squirrel');card.hidden=true;if(!tutDone)coachReady();else showIntro();};setBtn();}
