@@ -2,79 +2,542 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="조각보 JOGAKBO: 선으로 자르는 사진·영상 격자 편집 앱. 문의와 개인정보처리방침.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>조각보 JOGAKBO · 사진·영상 격자 편집 앱</title>
+<meta name="description" content="선을 그으면 칸이 나뉩니다. 조각보는 사진과 영상을 한 장의 격자로 엮는 iPhone·iPad 앱입니다. 가입 없음, 광고 없음.">
 <link rel="canonical" href="https://melange-lab.github.io/jogakbo/">
-<title>조각보 JOGAKBO · 지원</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="apple-itunes-app" content="app-id=6845591837">
+<meta name="theme-color" content="#faf8f4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="조각보 JOGAKBO">
+<meta property="og:description" content="사진과 영상을 한 장의 격자로. 선으로 자르는 격자 편집 앱.">
+<meta property="og:url" content="https://melange-lab.github.io/jogakbo/">
+<meta property="og:image" content="https://melange-lab.github.io/jogakbo/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/pretendard.css" as="style">
+<link rel="stylesheet" href="fonts/pretendard.css">
+<script>document.documentElement.classList.add("js");
+try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash){history.replaceState(null,'',location.pathname+location.search);}}catch(e){}
+window.scrollTo(0,0);</script>
 <style>
-  :root { --bg: #f4efe4; --fg: #2b2118; --muted: #8a7b66; --line: rgba(43,33,24,0.18); }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; word-break: keep-all; }
-  main { max-width: 680px; margin: 0 auto; padding: 40px 20px 64px; }
-  h1 { font-size: 26px; margin: 0 0 4px; }
-  h2 { font-size: 17px; margin: 32px 0 6px; }
-  p, li { margin: 6px 0; }
-  ul { padding-left: 20px; }
-  .meta { color: var(--muted); font-size: 15px; margin: 0; }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
-  a { color: inherit; }
+  :root{
+    --bg:#faf8f4; --paper:#ffffff; --fg:#141210; --muted:#57514a; --soft:#8a8278; --line:rgba(20,18,16,.09);
+    --red:#d2462b; --sand:#e9dcc6; --clay:#efd9cf; --stone:#e6e1d8;
+    --ink:#131211; --ink2:#1e1c1a; --inkfg:#f5f2ec; --inkmuted:#a8a196;
+    --r-xl:32px; --r-lg:22px;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:68px}
+  body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.7 var(--font);letter-spacing:-.006em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  img,video{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit;color:inherit;letter-spacing:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
+  html[lang="en"] .ko, html[lang="ko"] .en{display:none!important}
+  html[lang="en"] body{letter-spacing:-.011em}
+
+  /* nav */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top);transition:background .3s,box-shadow .3s}
+  .nav.scrolled{background:rgba(250,248,244,.97);box-shadow:0 1px 0 var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:8px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+  .logo img{width:28px;height:28px;border-radius:8px}
+  .nav-r{display:flex;align-items:center;gap:8px}
+  .nav-links a{font-size:15px;font-weight:500;text-decoration:none;padding:8px 10px;color:var(--muted)}
+  .nav-links a:hover{color:var(--fg)}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap;border:0;cursor:pointer;letter-spacing:-.01em;transition:transform .15s,opacity .15s}
+  .pill:active{transform:scale(.97)}
+  .pill-dark{background:var(--fg);color:#fff;padding:8px 15px;font-size:14px}
+  .pill-soft{background:var(--paper);color:var(--fg);padding:15px 24px;font-size:16px;box-shadow:inset 0 0 0 1px var(--line)}
+  .pill-light{background:var(--inkfg);color:var(--fg);padding:16px 28px;font-size:17px}
+  .lang{display:flex;background:rgba(20,18,16,.06);border-radius:999px;padding:3px}
+  .lang button{border:0;background:none;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;color:var(--soft)}
+  .lang button[aria-pressed="true"]{background:var(--paper);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:calc(84px + env(safe-area-inset-top)) 0 56px}
+  .hero-bg{display:none}
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:30px;align-items:center;text-align:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:18px;letter-spacing:0;background:var(--paper);border-radius:999px;padding:6px 13px 6px 11px;box-shadow:inset 0 0 0 1px var(--line)}
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--red)}
+  .hero h1{font-size:clamp(36px,10vw,76px);line-height:1.16;font-weight:750;letter-spacing:-.032em;margin:0 0 18px}
+  html[lang="en"] .hero h1{letter-spacing:-.04em;line-height:1.05}
+  .hero p.lead{font-size:clamp(17px,2vw,20px);line-height:1.65;color:var(--muted);margin:0 auto 30px;max-width:440px}
+  .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .cta-row .pill-dark{padding:15px 26px;font-size:16px}
+  .tiny{font-size:13px;color:var(--soft);margin:16px 0 0;letter-spacing:0}
+  .vid{position:relative;z-index:1;width:100%;border-radius:30px;overflow:hidden;background:#efe8da;box-shadow:0 2px 6px rgba(20,18,16,.06),0 40px 70px -30px rgba(20,18,16,.45);aspect-ratio:886/1920}
+  .vid video{width:100%;height:100%;object-fit:cover}
+
+  /* sections */
+  section{position:relative}
+  .band{contain:paint}
+  .sec{padding:88px 0 0}
+  .center{text-align:center}
+  .h2{font-size:clamp(30px,7.4vw,52px);line-height:1.22;font-weight:750;letter-spacing:-.03em;margin:0 0 14px}
+  html[lang="en"] .h2{letter-spacing:-.035em;line-height:1.1}
+  .sub{font-size:clamp(16px,1.8vw,19px);line-height:1.7;color:var(--muted);margin:0 auto;max-width:520px}
+
+  /* features */
+  .feats{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:36px 22px 8px;margin:0 -22px;scroll-padding:0 22px}
+  .feats::-webkit-scrollbar{display:none}
+  .feat{flex:0 0 76vw;max-width:310px;scroll-snap-align:start}
+  .shot{border-radius:var(--r-lg);overflow:hidden;background:var(--clay);padding:20px}
+  .feat:nth-child(2) .shot{background:var(--sand)}
+  .feat:nth-child(3) .shot{background:#2a2622}
+  .feat:nth-child(4) .shot{background:var(--stone)}
+  .feat:nth-child(5) .shot{background:#ead7c9}
+  .shot img{width:100%;height:auto;border-radius:14px;box-shadow:0 12px 30px -12px rgba(20,18,16,.35)}
+  .num{display:block;margin-top:18px;font-size:12px;font-weight:700;color:var(--soft);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .feat h3{font-size:20px;line-height:1.35;font-weight:700;letter-spacing:-.025em;margin:4px 0 6px}
+  .feat p{color:var(--muted);margin:0;font-size:15.5px;line-height:1.65}
+  .tag{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;background:var(--paper);color:var(--fg);border-radius:999px;padding:4px 10px;box-shadow:inset 0 0 0 1px var(--line);letter-spacing:0}
+  .swipe{font-size:13px;color:var(--soft);text-align:center;margin:14px 0 0}
+
+  /* video */
+  .reel-in{display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+  .reel{width:min(300px,74vw);margin:0 auto;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 40px 70px -30px rgba(20,18,16,.45);aspect-ratio:9/16}
+  .reel video{width:100%;height:100%;object-fit:cover}
+
+  /* dark */
+  .dark{background:var(--ink);color:var(--inkfg);margin-top:104px;padding:88px 0 0;border-radius:var(--r-xl) var(--r-xl) 0 0}
+  .dark .sub{color:var(--inkmuted)}
+  .dark .eyebrow{background:rgba(255,255,255,.06);color:var(--inkmuted);box-shadow:none}
+  .shield{width:36px;height:36px;margin:0 auto 20px;color:var(--inkfg);opacity:.9}
+  .cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:40px}
+  .card{background:var(--ink2);border-radius:var(--r-lg);padding:20px 22px;border:1px solid rgba(255,255,255,.05)}
+  .card small{display:block;color:var(--inkmuted);font-size:13px;margin-bottom:2px;letter-spacing:0}
+  .card b{font-size:18px;font-weight:650;line-height:1.45;letter-spacing:-.02em}
+  .price{margin-top:72px;display:grid;grid-template-columns:1fr;gap:10px}
+  .plan{border-radius:var(--r-lg);padding:26px 24px;background:var(--ink2);border:1px solid rgba(255,255,255,.05)}
+  .plan.hl{background:var(--inkfg);color:var(--fg)}
+  .plan h4{margin:4px 0 6px;font-size:22px;font-weight:750;letter-spacing:-.025em}
+  .plan .k{font-size:13px;font-weight:600;color:var(--inkmuted);letter-spacing:0}
+  .plan.hl .k{color:var(--red)}
+  .plan ul{margin:12px 0 0;padding:0;list-style:none}
+  .plan li{padding:9px 0;border-top:1px solid rgba(255,255,255,.07);font-size:15.5px}
+  .plan.hl li{border-color:var(--line)}
+
+  /* faq */
+  .faq{margin-top:80px}
+  .faq-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .faq h2{font-size:clamp(26px,3.6vw,36px);font-weight:750;letter-spacing:-.03em;margin:0}
+  .faq-head a{font-size:14px;color:var(--inkmuted);text-decoration:none}
+  details{border-top:1px solid rgba(255,255,255,.1)}
+  details:last-of-type{border-bottom:1px solid rgba(255,255,255,.1)}
+  summary{list-style:none;cursor:pointer;padding:19px 36px 19px 0;font-size:16.5px;font-weight:550;position:relative;letter-spacing:-.015em}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;border-right:1.8px solid var(--inkmuted);border-bottom:1.8px solid var(--inkmuted);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+  details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+  details p{margin:0 0 20px;color:var(--inkmuted);font-size:15.5px;line-height:1.7}
+  details a{color:var(--inkfg)}
+
+  .final{text-align:center;padding:96px 0 24px}
+  .final img{width:68px;height:68px;border-radius:16px;margin:0 auto 22px}
+  footer{padding:28px 0 calc(32px + env(safe-area-inset-bottom));color:var(--inkmuted);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:56px}
+  footer a{text-decoration:none;margin-right:16px}
+
+  .rv{opacity:0;transition:opacity .6s ease}
+  .rv.in{opacity:1}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+
+  /* quilt intro */
+  .quilt{position:relative;width:min(80vw,330px);order:-1;aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:6px;padding:6px;background:#fff;border-radius:22px;box-shadow:0 2px 6px rgba(20,18,16,.05),0 40px 80px -36px rgba(20,18,16,.45)}
+  .t{position:relative;overflow:hidden;border-radius:6px;background:var(--stone)}
+  .t img{width:100%;height:100%;object-fit:cover}
+  .t-red{background:var(--red)}
+  .t-sand{background:var(--sand)}
+  .t-heart{background:var(--clay)}
+  .t-heart img{clip-path:url(#heart)}
+  .cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .cut path{fill:none;stroke:var(--red);stroke-width:.9;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-width:3px;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+  .js .quilt .t{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.86)}
+  .js .quilt.on .t{opacity:1;transform:none;transition:transform 1.25s cubic-bezier(.18,1.3,.4,1) calc(var(--d) + .25s),opacity .4s ease calc(var(--d) + .25s)}
+  .js .quilt.on .cut path{animation:cut 1.2s cubic-bezier(.6,0,.2,1) 2.1s forwards}
+  .js .quilt.on{animation:snap .5s ease 1.75s}
+  @keyframes cut{0%{opacity:1;stroke-dashoffset:1}55%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+  @keyframes snap{40%{transform:scale(.985)}100%{transform:none}}
+  .js .hero .hl{opacity:0;transform:translateY(18px)}
+  .js .hero.on .hl{opacity:1;transform:none;transition:opacity .7s ease var(--d),transform .8s cubic-bezier(.2,.8,.2,1) var(--d)}
+  .feat.rv:nth-child(2){transition-delay:.06s}.feat.rv:nth-child(3){transition-delay:.12s}.feat.rv:nth-child(4){transition-delay:.18s}.feat.rv:nth-child(5){transition-delay:.24s}
+  .vids{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+  .vids .vid,.vids .reel{width:min(260px,44vw);margin:0;border-radius:22px}
+  html[lang="en"] .vids .vid{width:min(280px,70vw)}
+  @media (prefers-reduced-motion:reduce){.js .quilt .t,.js .hero .hl,.js .feat.rv{opacity:1!important;transform:none!important;transition:none!important}.js .quilt.on,.js .quilt.on .cut path{animation:none}}
+
+  /* eye-catch */
+  .hero h1 mark{background:none;color:inherit;position:relative;z-index:0;white-space:nowrap}
+  .hero h1 mark::after{content:"";position:absolute;left:-.06em;right:-.06em;bottom:.26em;height:.28em;background:var(--red);opacity:.9;z-index:-1;border-radius:3px;transform-origin:left center;transform:scaleX(0)}
+  .js .hero.on h1 mark::after{transform:scaleX(1);transition:transform .7s cubic-bezier(.7,0,.2,1) 1s}
+  html:not(.js) .hero h1 mark::after{transform:none}
+  .pill-red{background:var(--red);color:#fff;padding:15px 26px;font-size:16px;box-shadow:0 10px 24px -10px rgba(210,70,43,.7)}
+  .pill-red:hover{filter:brightness(1.05)}
+  .quilt .t img{transition:opacity .45s ease}
+  .quilt .t.swap img{opacity:0}
+  @media (hover:hover){.quilt .t{transition:transform .25s ease}.quilt.on .t:hover{transform:scale(1.04);z-index:2}}
+  .band{overflow:hidden;padding:18px 0;margin-top:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .band-track{display:flex;gap:10px;width:max-content;will-change:transform;animation:marquee 34s linear infinite;animation-play-state:paused}
+  .band.play .band-track{animation-play-state:running}
+  .chip{display:inline-flex;align-items:center;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:650;white-space:nowrap;letter-spacing:-.015em}
+  .c-red{background:var(--red);color:#fff}.c-sand{background:var(--sand)}.c-clay{background:var(--clay)}.c-stone{background:var(--stone)}.c-ink{background:var(--fg);color:#fff}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.band-track{animation:none}.js .hero.on h1 mark::after{transition:none}}
+  @media (max-width:520px){.nav-links{display:none}}
+  @media (max-width:360px){.pill-dark.nav-get{display:none}}
+  @media (min-width:720px){
+    .wrap{padding:0 32px}
+    .sec{padding-top:120px}
+    .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;overflow:visible;margin:0;padding:48px 0 0}
+    .feat{max-width:none}
+    .swipe{display:none}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .price{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:980px){
+    .hero{padding:calc(128px + env(safe-area-inset-top)) 0 80px}
+    .hero-in{grid-template-columns:1.1fr 1fr;text-align:left;gap:72px}
+    .hero p.lead{margin-left:0}
+    .cta-row{justify-content:flex-start}
+    .quilt{width:min(100%,480px);order:0}
+    .vids .vid,.vids .reel{width:270px}
+    .feats{grid-template-columns:repeat(5,1fr);gap:20px}
+    .shot{padding:16px}
+    .reel-in{grid-template-columns:1fr 1fr;gap:72px}
+    .reel-in .center{text-align:left}
+    .reel-in .sub{margin:0}
+  }
+
+  /* ===== scroll effects ===== */
+  /* 1 blur reveal */
+  .js .br .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.25em)}
+  .js .br.in .w{opacity:1;filter:blur(0);transform:none;transition:opacity .8s ease calc(var(--i)*.07s),filter .8s ease calc(var(--i)*.07s),transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.07s)}
+  .js .br.done .w{filter:none;transition:none}
+  /* 4 parallax */
+  .motion .quilt,.motion .hero-copy{will-change:translate}
+  /* 5 scroll demo */
+  .sd{padding:72px 0 0}
+  .sd-in{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;justify-items:center;text-align:center}
+  .sd-steps{display:grid;min-height:2.6em}
+  .sd-step{grid-area:1/1;margin:0;font-size:clamp(28px,7vw,48px);line-height:1.2;font-weight:750;letter-spacing:-.03em;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .sd-step.on{opacity:1;transform:none}
+  html:not(.motion) .sd-step{opacity:0}html:not(.motion) .sd-step:last-child{opacity:1;transform:none}
+  .sd-frame{position:relative;width:min(70vw,360px);aspect-ratio:4/5}
+  .pc{position:absolute;inset:0;background:#efe8da;overflow:hidden;border-radius:4px}
+  .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .p1{clip-path:polygon(0 0,58% 0,50% 46%,0 62%)}
+  .p2{clip-path:polygon(58% 0,100% 0,100% 30%,50% 46%)}
+  .p3{clip-path:polygon(0 62%,100% 30%,100% 100%,0 100%)}
+  .p1 img{width:60%;height:64%}.p2 img{left:48%;width:52%;height:48%}.p3 img{top:28%;height:72%}
+  .sd-frame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .sd-frame path{fill:none;stroke:var(--red);stroke-width:.9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+  .motion .sd{padding:0;height:290vh}
+  .motion .sd-stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+  .motion .sd-frame path{stroke-dashoffset:1}
+  .motion .pc img{opacity:0}
+  /* 2 horizontal scroll */
+  .motion .hs{padding:0}
+  .motion .hs-stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:44px}
+  .motion .hs .sub{display:none}
+  .motion .hs .h2{margin:0}
+  .motion .hs .feats{display:flex;width:max-content;overflow:visible;margin:0;padding:22px 22px 0;gap:14px;scroll-snap-type:none;will-change:transform}
+  .motion .hs .feats::after{content:"";flex:0 0 8px}
+  .motion .hs .feat{flex:0 0 auto;width:min(74vw,290px);max-width:none}
+  .motion .hs .shot{height:min(50svh,500px);display:flex;justify-content:center;padding:16px}
+  .motion .hs .shot img{height:100%;width:auto}
+  .motion .hs .num{margin-top:12px}
+  .motion .hs .feat h3{font-size:18px;margin:2px 0 4px}
+  .motion .hs .feat p{font-size:14.5px;line-height:1.55}
+  .motion .hs .swipe{display:none}
+  .hs-bar{display:none}
+  .motion .hs-bar{display:block;width:120px;height:3px;border-radius:2px;background:rgba(20,18,16,.1);margin:18px auto 0;overflow:hidden}
+  .hs-bar i{display:block;height:100%;background:var(--fg);transform-origin:left;transform:scaleX(0)}
+  /* 3 stacking cards */
+  .stack{display:block;margin-top:44px;max-width:640px;margin-left:auto;margin-right:auto}
+  .stack .card{position:sticky;top:calc(84px + var(--i)*14px);min-height:170px;padding:26px 26px 28px;margin-bottom:16px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:24px;box-shadow:0 -14px 34px -10px rgba(0,0,0,.55)}
+  .stack .card:nth-child(1){background:#1f1d1b}.stack .card:nth-child(2){background:#2a2724}.stack .card:nth-child(3){background:#35312d}
+  .stack .card b{font-size:clamp(22px,5.4vw,28px);line-height:1.35;letter-spacing:-.03em;font-weight:700}
+  .stack .card small{margin:0 0 6px}
+  @media (min-width:720px){.motion .hs .feat{width:330px}.stack .card{min-height:220px;padding:32px}}
+  @media (min-width:980px){.sd-in{grid-template-columns:1fr 1fr;text-align:left;justify-items:start}.sd-in .sd-frame{justify-self:center}}
 </style>
 </head>
 <body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="assets/icon.png" alt="" width="28" height="28"><span>조각보</span></a>
+    <div class="nav-r">
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features"><span class="ko">기능</span><span class="en">Features</span></a>
+        <a href="#privacy"><span class="ko">개인정보</span><span class="en">Privacy</span></a>
+        <a href="#faq"><span class="ko">문의</span><span class="en">Support</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-l="ko" aria-pressed="true">KO</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="pill pill-dark nav-get" href="https://apps.apple.com/app/id6845591837"><span class="ko">앱 받기</span><span class="en">Get app</span></a>
+    </div>
+  </div>
+</header>
+
 <main>
-
-<section lang="ko">
-<h1>조각보 JOGAKBO</h1>
-<p class="meta">선으로 자르는 사진·영상 격자 · iPhone 앱</p>
-
-<p>선을 그으면 칸이 나뉩니다. 곡선도, 비스듬한 선도. 조각보는 사진과 영상을 한 장의 격자로 엮는 편집 앱입니다.</p>
-<ul>
-  <li>자유 자르기와 11가지 모양</li>
-  <li>글자, 워터마크, 넘겨 보기, 프로필 격자</li>
-  <li>영상 격자: 칸마다 영상을 넣어 MP4로 저장 (평생 이용권, 한 번 결제)</li>
-</ul>
-<p>광고 없음. 가입 없음. 사진과 영상은 기기 안에서만 처리합니다.</p>
-
-<h2>문의</h2>
-<p>사용 중 문제나 제안은 메일로 보내 주세요. 아이폰 기종, iOS 버전, 앱 버전(홈 화면 맨 아래)을 함께 적어 주시면 빨리 확인할 수 있습니다.</p>
-<p><a href="mailto:melange.labb@gmail.com">melange.labb@gmail.com</a></p>
-
-<h2>자주 묻는 질문</h2>
-<p><b>영상 격자 이용권을 다시 받으려면?</b><br>같은 Apple 계정으로 로그인한 뒤, 영상 격자 구매 화면에서 「구매 복원」을 누르세요. 가족 공유도 됩니다.</p>
-<p><b>만든 작업은 어디에 저장되나요?</b><br>저장한 이미지와 영상은 사진 앱에 들어갑니다. 하던 작업은 앱 안에만 보관되며, 앱을 지우면 함께 지워집니다.</p>
-
-<h2>개인정보처리방침</h2>
-<p><a href="privacy/">조각보 개인정보 처리방침 보기</a></p>
-<p class="meta">운영: 멜란지랩 (MELANGE LAB)</p>
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow hl" style="--d:.05s">JOGAKBO · iPhone · iPad</span><br>
+      <h1 class="hl" style="--d:.15s"><span class="ko">선을 그으면<br><mark>칸이</mark> 나뉩니다</span><span class="en">Draw a line.<br>The cell <mark>splits.</mark></span></h1>
+      <p class="lead hl" style="--d:.3s"><span class="ko">사진과 영상을 한 장의 격자로 엮는 편집 앱. 곡선도, 비스듬한 선도 그대로 칸이 됩니다.</span><span class="en">Weave photos and videos into one grid. Curves and diagonals become cells, just as you draw them.</span></p>
+      <div class="cta-row hl" style="--d:.42s">
+        <a class="pill pill-red" href="https://apps.apple.com/app/id6845591837"><span class="ko">App Store에서 받기</span><span class="en">Get it on the App Store</span></a>
+        <a class="pill pill-soft" href="#features"><span class="ko">둘러보기</span><span class="en">Take a look</span></a>
+      </div>
+      <p class="tiny hl" style="--d:.5s"><span class="ko">무료 · 앱 내 구입 있음 · 가입 없음 · 광고 없음</span><span class="en">Free · In-app purchase · No sign-up · No ads</span></p>
+    </div>
+    <div class="quilt" id="quilt" aria-hidden="true">
+      <div class="t" style="grid-column:1/5;grid-row:1/3;--x:79px;--y:143px;--r:-25deg;--d:0.00s"><img src="assets/q/sky.jpg" alt=""></div>
+      <div class="t" style="grid-column:5/7;grid-row:1/4;--x:-128px;--y:-106px;--r:9deg;--d:0.10s"><img src="assets/q/tulip.jpg" alt=""></div>
+      <div class="t t-red" style="grid-column:1/2;grid-row:3/4;--x:-124px;--y:-64px;--r:-23deg;--d:0.20s"></div>
+      <div class="t" style="grid-column:2/5;grid-row:3/5;--x:113px;--y:-90px;--r:-23deg;--d:0.30s"><img src="assets/q/puppy.jpg" alt=""></div>
+      <div class="t" style="grid-column:1/2;grid-row:4/7;--x:67px;--y:-88px;--r:12deg;--d:0.40s"><img src="assets/q/sea.jpg" alt=""></div>
+      <div class="t t-heart" style="grid-column:5/7;grid-row:4/6;--x:-133px;--y:66px;--r:-14deg;--d:0.50s"><img src="assets/q/latte.jpg" alt=""></div>
+      <div class="t" style="grid-column:2/4;grid-row:5/7;--x:-131px;--y:-97px;--r:-2deg;--d:0.60s"><img src="assets/q/sunset.jpg" alt=""></div>
+      <div class="t t-sand" style="grid-column:4/5;grid-row:5/6;--x:-129px;--y:-133px;--r:-9deg;--d:0.70s"></div>
+      <div class="t" style="grid-column:4/7;grid-row:6/7;--x:-73px;--y:-107px;--r:-22deg;--d:0.80s"><img src="assets/q/cake.jpg" alt=""></div>
+      <svg width="0" height="0" style="position:absolute"><clipPath id="heart" clipPathUnits="objectBoundingBox"><path transform="scale(.01)" d="M50 90 C20 68 8 52 8 34 C8 19 19 9 32 9 C40 9 46 13 50 20 C54 13 60 9 68 9 C81 9 92 19 92 34 C92 52 80 68 50 90Z"/></clipPath></svg>
+      <svg class="cut" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 70 L97 24" pathLength="1"/></svg>
+    </div>
+  </div>
 </section>
 
-<hr>
+<div class="band" aria-hidden="true"><div class="band-track"><span class="chip c-red"><span class="ko">자유 자르기</span><span class="en">Freeform cuts</span></span><span class="chip c-sand"><span class="ko">30가지 모양</span><span class="en">30 shapes</span></span><span class="chip c-clay"><span class="ko">내 모양</span><span class="en">My shapes</span></span><span class="chip c-stone"><span class="ko">영상 격자</span><span class="en">Video grid</span></span><span class="chip c-ink"><span class="ko">배경 지우기 스티커</span><span class="en">Cut-out stickers</span></span><span class="chip c-red"><span class="ko">글자와 워터마크</span><span class="en">Text and watermark</span></span><span class="chip c-sand"><span class="ko">넘겨 보기</span><span class="en">Carousel</span></span><span class="chip c-clay"><span class="ko">프로필 격자</span><span class="en">Profile grid</span></span><span class="chip c-stone"><span class="ko">가입 없음</span><span class="en">No sign-up</span></span><span class="chip c-ink"><span class="ko">광고 없음</span><span class="en">No ads</span></span><span class="chip c-red"><span class="ko">자유 자르기</span><span class="en">Freeform cuts</span></span><span class="chip c-sand"><span class="ko">30가지 모양</span><span class="en">30 shapes</span></span><span class="chip c-clay"><span class="ko">내 모양</span><span class="en">My shapes</span></span><span class="chip c-stone"><span class="ko">영상 격자</span><span class="en">Video grid</span></span><span class="chip c-ink"><span class="ko">배경 지우기 스티커</span><span class="en">Cut-out stickers</span></span><span class="chip c-red"><span class="ko">글자와 워터마크</span><span class="en">Text and watermark</span></span><span class="chip c-sand"><span class="ko">넘겨 보기</span><span class="en">Carousel</span></span><span class="chip c-clay"><span class="ko">프로필 격자</span><span class="en">Profile grid</span></span><span class="chip c-stone"><span class="ko">가입 없음</span><span class="en">No sign-up</span></span><span class="chip c-ink"><span class="ko">광고 없음</span><span class="en">No ads</span></span></div></div>
 
-<section lang="en">
-<h1>JOGAKBO</h1>
-<p class="meta">Freeform photo &amp; video grids · iPhone app</p>
-
-<p>Draw a line and the cell splits. Curves, diagonals, any shape. JOGAKBO weaves your photos and videos into one grid.</p>
-<ul>
-  <li>Freeform cuts and 11 shapes</li>
-  <li>Text, watermark, carousel and profile grid</li>
-  <li>Video Grid: put a video in any cell and save as MP4 (lifetime pass, pay once)</li>
-</ul>
-<p>No ads. No sign-up. Your photos and videos are processed only on your device.</p>
-
-<h2>Contact</h2>
-<p>For problems or suggestions, please email us. Including your iPhone model, iOS version and app version (shown at the bottom of the home screen) helps us respond faster.</p>
-<p><a href="mailto:melange.labb@gmail.com">melange.labb@gmail.com</a></p>
-
-<h2>FAQ</h2>
-<p><b>How do I get the Video Grid pass back?</b><br>Sign in with the same Apple Account and tap “Restore purchase” on the Video Grid purchase screen. Family Sharing is supported.</p>
-<p><b>Where is my work saved?</b><br>Saved images and videos go to the Photos app. Work in progress stays inside the app and is deleted if you delete the app.</p>
-
-<h2>Privacy Policy</h2>
-<p><a href="privacy/">Read the JOGAKBO Privacy Policy</a></p>
-<p class="meta">Operator: MELANGE LAB (멜란지랩)</p>
+<section class="sd" id="how" aria-label="How it works">
+  <div class="sd-stick">
+    <div class="wrap sd-in">
+      <div>
+        <div class="sd-steps">
+          <p class="sd-step on"><span class="ko">선을 하나 긋고</span><span class="en">Draw one line</span></p>
+          <p class="sd-step"><span class="ko">한 번 더 그으면</span><span class="en">Draw another</span></p>
+          <p class="sd-step"><span class="ko">칸마다 사진을 넣고</span><span class="en">Fill each cell</span></p>
+          <p class="sd-step"><span class="ko">한 장으로 완성</span><span class="en">One finished frame</span></p>
+        </div>
+      </div>
+      <div class="sd-frame" aria-hidden="true">
+        <div class="pc p1"><img src="assets/q/sky.jpg" alt="" loading="lazy"></div>
+        <div class="pc p2"><img src="assets/q/tulip.jpg" alt="" loading="lazy"></div>
+        <div class="pc p3"><img src="assets/q/latte.jpg" alt="" loading="lazy"></div>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="la" d="M-2 63 L102 29" pathLength="1"/><path class="lb" d="M58.3 -2 L50 46" pathLength="1"/></svg>
+      </div>
+    </div>
+  </div>
 </section>
 
+<section class="sec hs" id="features">
+  <div class="hs-stick">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="h2 br"><span class="ko">주요 기능</span><span class="en">Features</span></h2>
+      <p class="sub rv"><span class="ko">자르기, 모양, 영상, 글자, 나눠 저장까지 한 앱에서 합니다.</span><span class="en">Cut, shape, add video and text, then split and save, all in one app.</span></p>
+    </div>
+    <div class="feats">
+      <article class="feat"><div class="shot"><img src="assets/app_ko_1.jpg" data-en="assets/app_en_1.jpg" alt="" loading="lazy" decoding="async" width="900" height="1957"></div><span class="num">01</span><h3><span class="ko">자유 자르기</span><span class="en">Freeform cuts</span></h3><p><span class="ko">손가락으로 선을 그으면 그대로 칸이 나뉩니다. 곡선과 사선도 됩니다. 자주 쓰는 격자 19가지는 한 번에 고를 수 있습니다.</span><span class="en">Draw with your finger and the cell splits right there, curves and diagonals included. Or pick one of 19 ready-made layouts.</span></p></article>
+      <article class="feat"><div class="shot"><img src="assets/app_ko_2.jpg" data-en="assets/app_en_2.jpg" alt="" loading="lazy" decoding="async" width="900" height="1957"></div><span class="num">02</span><h3><span class="ko">30가지 모양 오리기</span><span class="en">30 shape cut-outs</span></h3><p><span class="ko">하트, 원, 별 등 30가지 모양으로 칸을 오립니다. 직접 그린 모양은 내 모양으로 저장합니다. 배경 지우기 스티커로 사진의 주인공 윤곽대로도 오립니다(iOS 17 이상).</span><span class="en">Cut cells into 30 shapes such as heart, circle and star. Save the shapes you draw as My shapes. Cut-out stickers cut a cell along the main subject of a photo (iOS 17 or later).</span></p></article>
+      <article class="feat"><div class="shot"><img src="assets/app_ko_3.jpg" data-en="assets/app_en_3.jpg" alt="" loading="lazy" decoding="async" width="900" height="1957"></div><span class="num">03</span><h3><span class="ko">영상 격자</span><span class="en">Video grid</span></h3><p><span class="ko">칸마다 영상을 넣고 사진과 섞어, 영상 한 편으로 저장합니다.</span><span class="en">Put a video in any cell, mix it with photos, and save it all as one video.</span></p><span class="tag"><span class="ko">앱 내 구입</span><span class="en">In-app purchase</span></span></article>
+      <article class="feat"><div class="shot"><img src="assets/app_ko_4.jpg" data-en="assets/app_en_4.jpg" alt="" loading="lazy" decoding="async" width="900" height="1957"></div><span class="num">04</span><h3><span class="ko">글자와 워터마크</span><span class="en">Text and watermark</span></h3><p><span class="ko">제목과 Before · After 글자를 얹고, 내 계정이나 로고를 워터마크로 올립니다.</span><span class="en">Add a title or Before and After labels, and put your handle or logo on as a watermark.</span></p></article>
+      <article class="feat"><div class="shot"><img src="assets/app_ko_5.jpg" data-en="assets/app_en_5.jpg" alt="" loading="lazy" decoding="async" width="900" height="1957"></div><span class="num">05</span><h3><span class="ko">넘겨 보기와 프로필 격자</span><span class="en">Carousel and profile grid</span></h3><p><span class="ko">인스타그램 넘겨 보기와 프로필 격자에 맞게 나눠서 저장합니다. 저장한 뒤 바로 공유하거나 인스타그램을 엽니다.</span><span class="en">Split and save to fit Instagram carousels and your profile grid. Share right after saving, or open Instagram.</span></p></article>
+    </div>
+    <p class="swipe"><span class="ko">옆으로 넘겨 보세요 →</span><span class="en">Swipe to see more →</span></p>
+    <div class="hs-bar" aria-hidden="true"><i></i></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" id="video">
+  <div class="wrap reel-in">
+    <div class="center">
+      <h2 class="h2 br"><span class="ko">영상으로 보기</span><span class="en">See it in motion</span></h2>
+      <p class="sub rv"><span class="ko">선 하나로 칸을 나누고, 모양으로 오리고, 영상까지 한 장에 담는 과정을 18초로 담았습니다.</span><span class="en">Split cells with a line, cut out shapes, and put videos in the same frame.</span></p>
+    </div>
+    <div class="vids">
+      <div class="vid rv"><video id="pv" muted loop playsinline preload="none" poster="assets/preview_ko_poster.jpg" aria-label="App preview"></video></div>
+      <div class="reel rv ko"><video controls playsinline preload="none" poster="assets/reel_ko_poster.jpg" aria-label="조각보 소개 영상"><source src="assets/reel_ko.mp4" type="video/mp4"></video></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="privacy">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="h2 br"><span class="ko">사진과 영상은<br>내 기기 안에서만</span><span class="en">Your photos stay<br>on your device</span></h2>
+      <p class="sub rv"><span class="ko">모든 편집은 기기 안에서 이뤄집니다.</span><span class="en">All editing happens on the device.</span></p>
+    </div>
+    <div class="cards stack">
+      <div class="card" style="--i:0"><div><small><span class="ko">계정</span><span class="en">Account</span></small><b><span class="ko">가입 없이 바로 씁니다</span><span class="en">No sign-up. Just open and use.</span></b></div></div>
+      <div class="card" style="--i:1"><div><small><span class="ko">처리</span><span class="en">Processing</span></small><b><span class="ko">사진을 서버로 보내지 않습니다</span><span class="en">Nothing is uploaded to a server.</span></b></div></div>
+      <div class="card" style="--i:2"><div><small><span class="ko">광고</span><span class="en">Ads</span></small><b><span class="ko">광고도, 추적도 없습니다</span><span class="en">No ads. No tracking.</span></b></div></div>
+    </div>
+
+    <div class="price">
+      <div class="plan rv"><span class="k"><span class="ko">기본</span><span class="en">Basic</span></span><h4><span class="ko">무료</span><span class="en">Free</span></h4>
+        <ul><li><span class="ko">사진 격자와 자유 자르기</span><span class="en">Photo grids and freeform cuts</span></li><li><span class="ko">30가지 모양과 내 모양, 글자, 워터마크</span><span class="en">30 shapes and My shapes, text, watermark</span></li><li><span class="ko">넘겨 보기, 프로필 격자</span><span class="en">Carousel, profile grid</span></li></ul></div>
+      <div class="plan hl rv"><span class="k"><span class="ko">앱 내 구입 · 한 번 결제</span><span class="en">In-app purchase · Pay once</span></span><h4><span class="ko">영상 격자 평생 이용권</span><span class="en">Video Grid Lifetime Pass</span></h4>
+        <ul><li><span class="ko">칸마다 영상을 넣어 영상으로 저장</span><span class="en">Videos in cells, saved as one video</span></li><li><span class="ko">배경 지우기 스티커 (iOS 17 이상)</span><span class="en">Cut-out stickers (iOS 17 or later)</span></li><li><span class="ko">한 번 결제로 계속 사용 · 구독 없음</span><span class="en">Pay once, keep it · No subscription</span></li><li><span class="ko">기기를 바꿔도 구매 복원으로 되살리기</span><span class="en">Bring it back on a new device with Restore purchase</span></li><li><span class="ko">가족 공유 지원</span><span class="en">Family Sharing supported</span></li></ul></div>
+    </div>
+
+    <div class="faq" id="faq">
+      <div class="faq-head"><h2><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></h2><a href="mailto:melange.labb@gmail.com">melange.labb@gmail.com</a></div>
+      <details><summary><span class="ko">영상 격자 이용권을 다시 받으려면?</span><span class="en">How do I get the Video Grid pass back?</span></summary><p><span class="ko">같은 Apple 계정으로 로그인한 뒤, 영상 격자 구매 화면에서 「구매 복원」을 누르세요. 가족 공유도 됩니다.</span><span class="en">Sign in with the same Apple Account and tap “Restore purchase” on the Video Grid purchase screen. Family Sharing is supported.</span></p></details>
+      <details><summary><span class="ko">홈 화면에서 바로 시작할 수 있나요?</span><span class="en">Can I start from the Home Screen?</span></summary><p><span class="ko">됩니다. 최근 저장 위젯을 누르면 그 작업을 다시 편집하고, 앱 아이콘을 길게 누르면 새 격자를 시작합니다. 단축어 앱에도 새 격자, 영상 격자, 최근 저장이 나옵니다.</span><span class="en">Yes. Tap the recent save widget to edit that work again, or touch and hold the app icon to start a new grid. New grid, Video grid and Recent save are also in the Shortcuts app.</span></p></details>
+      <details><summary><span class="ko">만든 작업은 어디에 저장되나요?</span><span class="en">Where is my work saved?</span></summary><p><span class="ko">저장한 이미지와 영상은 사진 앱에 들어갑니다. 하던 작업은 앱 안에만 보관되며, 앱을 지우면 함께 지워집니다.</span><span class="en">Saved images and videos go to the Photos app. Work in progress stays inside the app and is deleted if you delete the app.</span></p></details>
+      <details><summary><span class="ko">문제가 생기면 어디로 연락하나요?</span><span class="en">Where do I report a problem?</span></summary><p><span class="ko"><a href="mailto:melange.labb@gmail.com">melange.labb@gmail.com</a>으로 보내 주세요. 아이폰 기종, iOS 버전, 앱 버전(홈 화면 맨 아래)을 함께 적어 주시면 빨리 확인할 수 있습니다.</span><span class="en">Email <a href="mailto:melange.labb@gmail.com">melange.labb@gmail.com</a>. Including your iPhone model, iOS version and app version (shown at the bottom of the home screen) helps us respond faster.</span></p></details>
+      <details><summary><span class="ko">개인정보는 어떻게 다루나요?</span><span class="en">How is my data handled?</span></summary><p><span class="ko">조각보는 개인정보를 수집하지 않습니다. 자세한 내용은 <a href="privacy/">개인정보 처리방침</a>을 보세요.</span><span class="en">JOGAKBO does not collect personal data. See the <a href="privacy/">Privacy Policy</a> for details.</span></p></details>
+    </div>
+
+    <div class="final">
+      <img class="rv" src="assets/icon.png" alt="" width="72" height="72">
+      <h2 class="h2 br"><span class="ko">App Store에서<br>무료로 받으세요</span><span class="en">Free on<br>the App Store</span></h2>
+      <div class="cta-row rv" style="margin-top:24px;justify-content:center"><a class="pill pill-light" href="https://apps.apple.com/app/id6845591837"><span class="ko">App Store에서 받기</span><span class="en">Get it on the App Store</span></a></div>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap"><a href="privacy/"><span class="ko">개인정보 처리방침</span><span class="en">Privacy Policy</span></a><a href="mailto:melange.labb@gmail.com"><span class="ko">문의</span><span class="en">Contact</span></a></div>
+  </footer>
+</section>
 </main>
+<script>
+(function(){
+  var H=document.documentElement;
+  var T={ko:'조각보 JOGAKBO · 사진·영상 격자 편집 앱',en:'JOGAKBO · Photo & Video Grid Editor for iPhone & iPad'};
+  var pv=document.getElementById('pv');
+  var pvVis=false;
+  function playPv(){ if(!pv.getAttribute('src')) pv.src=pv.dataset.src; var p=pv.play(); if(p&&p.catch)p.catch(function(){}); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){pvVis=es[0].isIntersecting; if(pvVis) playPv(); else pv.pause();},{rootMargin:'100px 0px'}).observe(pv);
+  } else { setTimeout(playPv,1500); }
+  function set(l,push){
+    H.lang=l; document.title=T[l];
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});
+    document.querySelectorAll('img[data-en]').forEach(function(i){ if(!i.dataset.ko) i.dataset.ko=i.getAttribute('src'); i.src=l==='en'?i.dataset.en:i.dataset.ko; });
+    var src='assets/preview_'+l+'.mp4';
+    pv.dataset.src=src; pv.poster='assets/preview_'+l+'_poster.jpg';
+    if(pv.getAttribute('src') && pv.getAttribute('src')!==src){pv.src=src; if(pvVis) playPv();}
+    if(push){try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u);}catch(e){}}
+  }
+  var q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+  var l=q==='ko'||q==='en'?q:((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');
+  set(l,false);
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l,true);});});
+  var hero=document.querySelector('.hero'), q=document.getElementById('quilt');
+  var heroVis=true, band=document.querySelector('.band');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){heroVis=es[0].isIntersecting;}).observe(hero);
+    if(band) new IntersectionObserver(function(es){band.classList.toggle('play',es[0].isIntersecting);}).observe(band);
+  } else if(band) band.classList.add('play');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setTimeout(function(){
+      var ts=[].slice.call(q.querySelectorAll('.t:not(.t-heart) img'));
+      setInterval(function(){
+        if(document.hidden || !heroVis) return;
+        var a=ts[Math.floor(Math.random()*ts.length)], b=ts[Math.floor(Math.random()*ts.length)];
+        if(a===b) return;
+        a.parentNode.classList.add('swap'); b.parentNode.classList.add('swap');
+        setTimeout(function(){var t=a.src;a.src=b.src;b.src=t;a.parentNode.classList.remove('swap');b.parentNode.classList.remove('swap');},450);
+      },2600);
+    },3600);
+  }
+  requestAnimationFrame(function(){requestAnimationFrame(function(){hero.classList.add('on');q.classList.add('on');});});
+  document.querySelectorAll('a[href^="#"]').forEach(function(l){l.addEventListener('click',function(e){var t=document.getElementById(l.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});});});
+  addEventListener('pageshow',function(e){if(!e.persisted)window.scrollTo(0,0);});
+  var nav=document.getElementById('nav');
+  function onS(){nav.classList.toggle('scrolled',scrollY>20);}
+  addEventListener('scroll',onS,{passive:true}); onS();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  } else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
+
+  /* ===== scroll effects ===== */
+  // 1 blur reveal: split headings into words
+  document.querySelectorAll('.br').forEach(function(h){
+    h.querySelectorAll('.ko,.en').forEach(function(sp){
+      var i=0;
+      [].slice.call(sp.childNodes).forEach(function(n){
+        if(n.nodeType!==3) return;
+        var f=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function(w){
+          if(!w) return;
+          if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return;}
+          var e=document.createElement('span'); e.className='w'; e.style.setProperty('--i',i++); e.textContent=w; f.appendChild(e);
+        });
+        sp.replaceChild(f,n);
+      });
+    });
+  });
+  if('IntersectionObserver' in window){
+    var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');bio.unobserve(t);setTimeout(function(){t.classList.add('done');},1600);});},{rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('.br').forEach(function(el){bio.observe(el);});
+  } else document.querySelectorAll('.br').forEach(function(el){el.classList.add('in','done');});
+
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  H.classList.add('motion');
+  function cl(v){return v<0?0:v>1?1:v;}
+  function seg(p,a,b){return cl((p-a)/(b-a));}
+  var copy=document.querySelector('.hero-copy');
+  var sd=document.getElementById('how'), sdStick=sd.querySelector('.sd-stick');
+  var la=sd.querySelector('.la'), lb=sd.querySelector('.lb'), pcs=sd.querySelectorAll('.pc'), imgs=sd.querySelectorAll('.pc img');
+  var steps=sd.querySelectorAll('.sd-step'), frame=sd.querySelector('.sd-frame'), curStep=0;
+  var hs=document.getElementById('features'), hsStick=hs.querySelector('.hs-stick'), track=hs.querySelector('.feats'), bar=hs.querySelector('.hs-bar i');
+  var hsOver=0, lastW=0, wide=false;
+  function measure(){
+    var w=innerWidth; if(w===lastW) return; lastW=w;
+    wide=w>=980;
+    hs.style.height='';
+    hsOver=Math.max(0,track.scrollWidth-hsStick.clientWidth);
+    hs.style.height=(hsStick.clientHeight+hsOver)+'px';
+  }
+  function frameUpdate(){
+    var y=scrollY, vh=sdStick.clientHeight||innerHeight;
+    // 4 parallax (hero only)
+    if(y<vh*1.2){
+      q.style.translate='0 '+(wide? y*0.18 : -y*0.22).toFixed(1)+'px';
+      copy.style.translate='0 '+(wide? -y*0.08 : 0)+'px';
+    }
+    // 5 scroll demo
+    var r=sd.getBoundingClientRect(), tot=sd.offsetHeight-vh;
+    if(r.bottom>0 && r.top<vh){
+      var p=cl(-r.top/tot);
+      var a=seg(p,.04,.24), b=seg(p,.26,.44), c=seg(p,.48,.66), d=seg(p,.72,.92);
+      la.style.strokeDashoffset=1-a; lb.style.strokeDashoffset=1-b;
+      var lo=1-c; la.style.opacity=lo; lb.style.opacity=lo;
+      var gA=seg(p,.22,.28)*3, gB=seg(p,.42,.48)*3, sp=d*12;
+      pcs[0].style.transform='translate('+(-gB-sp)+'px,'+(-gA-sp*.6)+'px)';
+      pcs[1].style.transform='translate('+(gB+sp)+'px,'+(-gA-sp*.6)+'px)';
+      pcs[2].style.transform='translate(0,'+(gA+sp*.8)+'px)';
+      imgs[0].style.opacity=seg(c,0,.6); imgs[1].style.opacity=seg(c,.2,.8); imgs[2].style.opacity=seg(c,.4,1);
+      frame.style.transform='scale('+(1-d*.04)+')';
+      var st=p<.26?0:p<.48?1:p<.72?2:3;
+      if(st!==curStep){curStep=st;steps.forEach(function(e,i){e.classList.toggle('on',i===st);});}
+    }
+    // 2 horizontal scroll
+    var hr=hs.getBoundingClientRect();
+    if(hr.bottom>0 && hr.top<vh && hsOver>0){
+      var hp=cl(-hr.top/(hs.offsetHeight-hsStick.clientHeight));
+      track.style.transform='translate3d('+(-hp*hsOver).toFixed(1)+'px,0,0)';
+      bar.style.transform='scaleX('+hp.toFixed(3)+')';
+    }
+  }
+  var tick=false;
+  function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(function(){tick=false;frameUpdate();}); }
+  measure(); frameUpdate();
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){measure();onScroll();});
+  addEventListener('load',function(){lastW=0;measure();onScroll();});
+})();
+</script>
 </body>
 </html>
