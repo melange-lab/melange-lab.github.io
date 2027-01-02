@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer"><title>우리 언제 만날까? · 사주한점</title>
+<link rel="icon" type="image/png" href="i/icon-180.png"><link rel="apple-touch-icon" href="i/icon-180.png">
+<meta property="og:image" content="https://melange-lab.github.io/sajuhanjeom/meet/i/icon-512.png"><meta property="og:title" content="우리 언제 만날까?"><meta property="og:description" content="고리를 돌려 모이기 좋은 날을 찾아요. 나를 넣으면 모두에게 바로 보여요.">
+<style>
+:root{--bg:#F3EEE3;--ink:#1E1C19;--sub:#54504A;--card:rgba(255,253,248,.94);--line:rgba(90,75,50,.2);--on:#1E1C19;--onink:#F7F4EC;--gold:#8A6224;--ring:url(i/ring-l.webp);--lake:url(i/lake-l.webp)}
+@media(prefers-color-scheme:dark){:root{--bg:#0D1018;--ink:#F1EDE4;--sub:#C3CBD6;--card:rgba(22,27,39,.94);--line:rgba(200,215,235,.18);--on:#F1EDE4;--onink:#10141D;--gold:#E8C98A;--ring:url(i/ring-d.webp);--lake:url(i/lake-d.webp)}}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+body:before{content:"";position:fixed;inset:0;background:var(--lake) center/cover;opacity:.55;z-index:-1}
+main{max-width:440px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));display:grid;gap:10px}
+h1,h2,.b{font-family:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR",serif;font-weight:700}h1{font-size:24px;line-height:1.35;text-align:center}h2{font-size:20px;line-height:1.4}
+.s{font-size:14px;color:var(--sub)}.c{text-align:center}
+#w{container-type:inline-size;position:relative;width:100%;max-width:400px;aspect-ratio:1;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--ring) center/100% 100%}
+#w:before{content:"";position:absolute;left:50%;top:-2px;margin-left:-8px;border:8px solid transparent;border-top:14px solid var(--gold);border-bottom:0}
+.k{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}.k i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}.k b{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:400;white-space:nowrap;color:var(--sub)}.k.on b{color:var(--ink);font-weight:700}
+#m{position:absolute;inset:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}#m div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}#m img{object-fit:contain;transition:transform .3s,opacity .3s}#m .b{font-size:21px}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:14px;display:grid;gap:8px}
+.p{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:6px;min-height:40px}.p img{width:32px;height:32px;object-fit:contain}.p span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p em{font-style:normal;font-size:15px;color:var(--sub)}.p em.g{color:var(--gold);font-weight:700}
+.r{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+button,input{font:inherit;color:inherit}button{min-height:50px;border-radius:25px;border:1px solid var(--line);background:var(--card);padding:0 18px;cursor:pointer}button.main{background:var(--on);color:var(--onink);border:0;font-weight:700;width:100%}.chip{min-height:44px;padding:0 14px;font-size:15px}#no{justify-self:start}.chip.on{background:var(--on);color:var(--onink)}
+label{display:grid;gap:3px;font-size:14px;color:var(--sub);flex:1}input{width:100%;min-width:0;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:0 12px;color:var(--ink)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:inherit}#e{white-space:pre-line}.x{min-height:36px;padding:0 12px;font-size:14px}#ph{position:fixed;inset:0;z-index:9;background:rgba(8,10,16,.88);overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom))}#ph>div{min-height:100%;max-width:360px;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:12px;color:#fff;text-align:center}#ph img{width:100%;display:block;-webkit-touch-callout:default}#ph button{color:#14161C;background:#fff;border:0;width:100%;font-weight:700}#ph button.q{background:rgba(255,255,255,.16);color:#fff}[hidden]{display:none!important}
+</style></head><body><main>
+<div><h1 id="t"></h1><p class="s c">구슬이 클수록 모두에게 편한 날이에요</p></div>
+<div id="w" role="slider" tabindex="0" aria-label="두 주 고리" aria-valuemin="0" aria-valuemax="13"><div id="m"><div></div><span class="b"></span></div></div>
+<p class="s c" id="e" role="status"></p>
+<section class="card" id="d"><div><h2></h2><p class="s"></p></div><div id="l"></div><div class="r" id="best"></div><button class="chip" id="no"></button></section>
+<form class="card" id="f"><h2>나도 넣기</h2><label>이름<input id="n" maxlength="10" autocomplete="off" required></label>
+<div class="r" style="flex-wrap:nowrap"><label>해(양력)<input id="y" inputmode="numeric" maxlength="4" placeholder="1995" required></label><label>월<input id="mo" inputmode="numeric" maxlength="2" placeholder="4" required></label><label>일<input id="da" inputmode="numeric" maxlength="2" placeholder="12" required></label></div>
+<p class="s" id="fe" role="alert"></p><button class="main">내 동물 넣기</button><p class="s">생년월일은 이 폰에서 계산에만 쓰고 저장하거나 보내지 않아요. 약속 방에는 이름, 태어난 날의 동물(태어난 해의 띠와 달라요), 안 되는 날만 담겨요. 음력 생일은 양력으로 바꿔서 넣어 주세요.</p></form><p class="s c" id="fu" hidden>여덟 명이 다 찼어요.</p>
+<button class="main" id="go">단톡방에 보내기</button><button id="sv">만날 날 사진으로 저장</button><p class="s c" id="end"></p>
+<button id="app">사주한점 앱에서 열기</button><p class="s c">운세는 재미로 보는 참고용이에요. <a href="https://melange-lab.github.io/sajuhanjeom/" target="_blank" rel="noopener">개인정보처리방침</a> · <a href="mailto:melange.labb@gmail.com" id="rp">신고·문의</a></p>
+</main><div id="ph" role="dialog" aria-label="만날 날 사진" hidden><div><img alt=""><p>사진을 길게 누르면 저장할 수 있어요.</p><button id="ps">사진 저장하기·보내기</button><button class="q" id="px">닫기</button></div></div><script>
+'use strict';
+// 앱의 mobile/src/lib/meet.ts와 같은 규칙. 약속 방 서버(meet-server)에는 이름, 태어난 날의 동물 번호, 안 되는 날만 보내고, 생년월일은 이 페이지 안에서 계산에만 씀
+const ST='갑을병정무기경신임계',BR='자축인묘진사오미신유술해',WD='일월화수목금토',EL=['mok','hwa','to','geum','su'],DAY=864e5,MOST=8,N=14,CN=['','나','둘','셋','넷','다섯','여섯','일곱','여덟'];
+const $=q=>document.querySelector(q),mod=(a,n)=>((a%n)+n)%n,clean=t=>[...t.replace(/[\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g,'').replace(/[\s\u0000-\u001f\u007f]+/g,' ').normalize('NFC').trim()].slice(0,10).join('').trim();
+const day60=(y,m,d)=>mod(Math.floor(Date.UTC(y,m-1,d)/DAY)+17,60);
+const HAP=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+function rel(a,b){const i=a%12,j=b%12,s=a%10,t=b%10;let v=0;
+ if(i!==j){if(HAP.some(([x,y])=>(x===i&&y===j)||(x===j&&y===i)))v+=1;else if(mod(i-j,12)===6)v-=1.1;else if(mod(i-j,4)===0)v+=.75}
+ if(Math.abs(s-t)===5)v+=.7;else if(Math.abs(s-t)===6)v-=.55;return v}
+// STORE 앱이 스토어에 나오면 그 주소를 넣음(비어 있으면 '앱에서 열기'를 안 보여 줌)
+const API='https://sajuhanjeom-meet.melange-labb.workers.dev',STORE='',BAD='이 이름은 쓸 수 없어요. 다른 이름으로 바꿔 주세요.',BUSY='지금은 연결이 안 돼요. 인터넷을 확인하고 다시 눌러 주세요.';
+// S 방(id 없으면 아직 안 만듦), M 이 폰이 넣은 사람과 고칠 때 쓰는 열쇠(host 내가 만든 방)
+const hid=()=>{const h=location.hash.slice(1);return/^[A-Za-z0-9_-]{22}$/.test(h)?h:''},same=(a,b)=>a.k===b.k&&a.n===b.n;
+let S={id:hid(),who:[],exp:0},M={s:'',mine:[]},days=[],at=0,rot=0,turnNo=0,picked=0;
+const newKey=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(x=>'abcdefghijklmnopqrstuvwxyz012345'[x%32]).join('');
+const load=()=>{M={s:newKey(),mine:[]};try{const v=JSON.parse(localStorage.getItem('sajuhanjeom.meet.'+S.id)||'0');if(S.id&&v&&typeof v.s==='string'&&Array.isArray(v.mine))M=v}catch{}};
+const keep=()=>{try{localStorage.setItem('sajuhanjeom.meet.'+S.id,JSON.stringify(M))}catch{}};
+async function ask(id,mine,drop){const c=new AbortController,t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(API+'/r'+(id?'/'+id:''),{signal:c.signal,...(mine||drop?{method:'POST',body:JSON.stringify({s:M.s,...(drop?{drop:{n:drop.n,k:drop.k}}:{who:mine})})}:{})});const j=await r.json();if(!r.ok)return j.e==='gone'||j.e==='bad'?j.e:'busy';
+ return{id:j.id,exp:+j.exp,from:+j.from||keyOf(new Date(+j.exp-N*DAY)),who:j.who.slice(0,MOST).map(g=>({n:clean(String(g.n)),k:mod(Math.floor(+g.k)||0,60),x:Array.isArray(g.x)?g.x.map(Number):[]}))}}catch{return'busy'}finally{clearTimeout(t)}}
+const sg=l=>l.map(g=>[g.n,g.k,...(g.x||[])]).join('|'),sync=()=>{const l=M.mine.filter(o=>S.who.some(g=>same(o,g)));if(l.length!==M.mine.length){M.mine=l;keep()}};
+function take(g){if(g==='gone'){era++;S={id:'',who:[],exp:0};load();try{history.replaceState(null,'',location.pathname)}catch{}calc();return $('#e').textContent='2주가 지나 지워진 약속이에요. 아래에서 나를 넣으면 새 약속이 시작돼요.'}
+ if(g==='busy'){if(!S.who.length)$('#e').textContent='약속 방을 여는 중이에요. 오래 걸리면 인터넷 연결을 확인해 주세요.';return}
+ const add=S.exp&&S.id===g.id?g.who.filter(x=>!S.who.some(o=>same(o,x))&&!M.mine.some(o=>same(o,x))):[],diff=sg(g.who)!==sg(S.who)||!S.exp;S=g;sync();if(diff||days[0].key!==startKey()||nowKey!==calcKey())calc(picked?days[at].key:0);if(add.length)$('#e').textContent=add.map(x=>x.n).join(', ')+' 님이 들어왔어요.'}
+let pk=0;async function pull(){if(!S.id||document.hidden||saving||(++pk>25&&pk%3))return;const n=turnNo,g=await ask(S.id);if(n===turnNo)take(g)}
+// 저장은 한 줄로 세워서 앞의 답을 받은 뒤 보냄(연달아 눌러도 안 꼬임). f는 그때의 내 명단을 받아 새 명단을 돌려줌
+let saving=0,era=0,line=Promise.resolve();
+function change(f,drop){saving++;const r=era;return line=line.then(async()=>{if(r!==era){saving--;return'busy'}const n=++turnNo,mine=f&&f(M.mine);if(S.id)keep();const g=await ask(S.id,mine,drop);saving--;if(n!==turnNo)return'busy';if(g==='busy'&&mine&&S.id){M.mine=[...mine,...M.mine.filter(o=>!mine.some(q=>same(o,q)))];keep()}if(typeof g==='string')return g;if(!S.id){S.id=g.id;M.host=1;try{history.replaceState(null,'','#'+g.id)}catch{}}if(mine)M.mine=mine;const k=picked&&days[at].key;S=g;keep();sync();calc(k);return''})}
+const out=(x,g)=>g.x.includes(x.key),feelOf=(x,g,i)=>out(x,g)?'이날은 안 돼요':feel(x.v[i]);
+const feel=v=>v>.1?'잘 맞는 날':v<-.1?'부딪히기 쉬운 날':'무난한 날';
+const word=x=>{if(x.no>MOST)return'지난 날';if(x.no===1)return S.who.find(g=>out(x,g)).n+' 님이 안 되는 날';if(x.no)return x.no+'명이 안 되는 날';const bad=S.who.filter((_,i)=>x.v[i]<-.1),good=x.v.filter(v=>v>.1).length;return bad.length===1?bad[0].n+'에게는 힘든 날':bad.length?bad.length+'명에게 힘든 날':good===S.who.length?'모두 잘 맞는 날':good?'무리 없는 날':'모두 무난한 날'};
+const img=k=>{const i=new Image;i.src='c/'+String(k).padStart(2,'0')+'.webp';i.alt='';return i},el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+let order=[];
+const keyOf=t=>t.getFullYear()*1e4+(t.getMonth()+1)*100+t.getDate(),calcKey=()=>keyOf(new Date),startKey=()=>S.from||calcKey();let nowKey=0;
+function calc(pick){const s=startKey(),t=new Date(Math.floor(s/1e4),Math.floor(s/100)%100-1,s%100);nowKey=calcKey();days=Array.from({length:N},(_,i)=>{const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),y=x.getFullYear(),m=x.getMonth()+1,d=x.getDate(),k=day60(y,m,d),v=S.who.map(g=>rel(k,g.k)),key=y*1e4+m*100+d;return{y,m,d,k,wd:WD[x.getDay()],key,v,no:key<nowKey?MOST+1:S.who.filter(g=>g.x.includes(key)).length,sc:v.length?Math.round((v.reduce((a,b)=>a+b,0)/v.length+Math.min(...v))*500)/1000:0}});
+ for(const x of days)x.rank=1+days.filter(y=>y.no<x.no||(y.no===x.no&&y.sc>x.sc)).length;const we=x=>'토일'.includes(x.wd)?0:1;
+ order=days.map((_,i)=>i).sort((a,b)=>days[a].rank-days[b].rank||we(days[a])-we(days[b])||a-b);const j=days.findIndex(x=>x.key===pick);at=j<0?order[0]:j;rot=-at*360/N;ring();show()}
+function ring(){const w=$('#w');w.querySelectorAll('.k').forEach(e=>e.remove());const fit=days.filter(x=>!x.no),lo=Math.min(...fit.map(x=>x.sc)),hi=Math.max(...fit.map(x=>x.sc));
+ days.forEach((x,i)=>{const k=el('div','','k'),b=el('i'),z=x.no?13:hi>lo?20+(x.sc-lo)/(hi-lo)*24:30,c=EL[Math.floor((x.k%10)/2)];b.style.cssText=`width:${z/3.76}cqw;height:${z/3.76}cqw;background:url(i/b-${c}.webp) center/contain no-repeat`;k.append(b,el('b',`${x.d}(${x.wd})`));w.append(k)});turn()}
+function turn(){const W=$('#w').clientWidth;document.querySelectorAll('.k').forEach((k,i)=>{const a=(i*360/N+rot)*Math.PI/180,p=(e,r)=>{e.style.left=Math.sin(a)*r*W/376+'px';e.style.top=-Math.cos(a)*r*W/376+'px'};p(k.children[0],162);p(k.children[1],126);k.className='k'+(i===at?' on':'')})}
+function show(){const x=days[at],n=S.who.length,has=n>0;$('#t').textContent=n>1?`우리 ${CN[n]}, 언제 만날까?`:'우리 언제 만날까?';const w=$('#w');w.setAttribute('aria-valuenow',at);w.setAttribute('aria-valuetext',`${x.m}월 ${x.d}일 ${x.wd}요일`);
+ const box=$('#m div'),z=n>6?34:n>4?40:n>2?48:60;if(box.dataset.s!==S.who.map(g=>g.k).join()&&(box.dataset.s=S.who.map(g=>g.k).join(),1))box.replaceChildren(...S.who.map(g=>img(g.k)));[...box.children].forEach((e,i)=>{const v=x.v[i],o=out(x,S.who[i]);e.style.cssText=`width:${z}px;height:${z}px;transform:scale(${o?.5:v>.1?1:v<-.1?.6:.82});opacity:${o?.3:v<-.1?.6:1}`});$('#m .b').textContent=`${x.m}월 ${x.d}일`;
+ $('#d h2').textContent=`${x.m}월 ${x.d}일 ${x.wd}요일${n>1?', '+word(x):''}`;$('#d p').textContent=has?x.no>MOST?'이미 지난 날이에요':x.no?'안 되는 사람이 있어서 뒤로 보냈어요':`${x.rank===1?'14일 중 가장 편한 날':`14일 중 ${x.rank}번째로 편한 날`}${days.filter(d=>d.rank===x.rank).length>1?' (같은 날이 더 있어요)':''}`:'아래에 나를 넣으면 고리가 바뀌어요';
+ $('#l').replaceChildren(...S.who.map((g,i)=>{const r=el('div','','p');r.append(img(g.k),el('span',g.n),el('em',feelOf(x,g,i),x.v[i]>.1&&!out(x,g)?'g':''));const own=M.mine.some(o=>same(o,g));if(own||M.host){const b=el('button','빼기','x');b.setAttribute('aria-label',g.n+' 빼기');b.onclick=async()=>{b.disabled=true;const m=own?await change(l=>l.filter(o=>!same(o,g))):await change(0,g);b.disabled=false;if(m==='gone')take(m);else $('#e').textContent=m?BUSY:g.n+' 님을 뺐어요.'};r.append(b)}return r}));
+ $('#best').replaceChildren(el('span','편한 날','s'),...order.slice(0,3).map(i=>{const b=el('button',`${days[i].m}/${days[i].d} ${days[i].wd}`,'chip'+(i===at?' on':''));b.onclick=()=>pickTo(i);return b}));$('#best').hidden=!has;
+ $('#go').hidden=$('#sv').hidden=!has;$('#app').hidden=!has||!STORE;$('#f').hidden=n>=MOST;$('#fu').hidden=n<MOST;const me=M.mine[0],no=$('#no'),off=me&&me.x&&me.x.includes(x.key);no.hidden=!me||x.no>MOST;no.className='chip'+(off?' on':'');no.setAttribute('aria-pressed',!!off);if(me)no.textContent=off?'이날 안 된다고 표시했어요 (다시 눌러 취소)':(M.mine.length>1?me.n+' 님은':'나는')+' 이날 안 돼요';const e=new Date(S.exp);$('#end').textContent=S.exp?`이 약속 방은 2주 뒤인 ${e.getMonth()+1}월 ${e.getDate()}일에 저절로 지워져요. 날을 정했으면 사진으로 남겨 두세요.`:'내 동물을 넣으면 약속 방이 생기고, 2주 뒤 저절로 지워져요.'}
+function pickTo(i){picked=1;at=mod(i,N);const g=-at*360/N;rot=g+Math.round((rot-g)/360)*360;turn();show()}
+// 돌리기: 손가락을 따라 돌고, 놓으면 가장 가까운 날에 멈춤
+{const w=$('#w');let a0=null,far=0,s0=0;const ang=e=>{const r=w.getBoundingClientRect();return Math.atan2(e.clientX-r.left-r.width/2,-(e.clientY-r.top-r.height/2))*180/Math.PI};
+ w.onpointerdown=e=>{w.setPointerCapture(e.pointerId);a0=s0=ang(e);far=0};w.onpointermove=e=>{if(a0===null)return;const a=ang(e),d=mod(a-a0+180,360)-180;a0=a;far+=Math.abs(d);rot+=d;const i=mod(Math.round(-rot/(360/N)),N);if(i!==at){at=i;show()}turn()};
+ w.onpointerup=w.onpointercancel=()=>{if(a0===null)return;a0=null;pickTo(far<4?Math.round((s0-rot)/(360/N)):at)};w.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(d){e.preventDefault();pickTo(at+d)}}}
+let sending=0;
+$('#f').onsubmit=async e=>{e.preventDefault();if(sending)return;const f=e.target,n=clean($('#n').value),y=+$('#y').value,m=+$('#mo').value,d=+$('#da').value,x=new Date(Date.UTC(y,m-1,d)),er=$('#fe');er.textContent='';
+ if(!n)return er.textContent='이름을 넣어 주세요.';if(!(y>=1900)||x.getUTCMonth()!==m-1||x.getUTCDate()!==d||x>Date.now())return er.textContent='생일을 다시 확인해 주세요.';
+ const g={n,k:day60(y,m,d),x:[]};if(S.who.some(o=>same(o,g)))return er.textContent='이미 들어 있어요.';
+ sending=1;const b=f.querySelector('button');b.textContent='넣는 중';const r=await change(l=>[...l.filter(o=>!same(o,g)),g]);sending=0;b.textContent='내 동물 넣기';if(r==='gone')return take(r);if(r)return er.textContent=r==='bad'?BAD:BUSY;
+ if(!S.who.some(o=>same(o,g)))return $('#e').textContent='그사이 여덟 명이 다 찼어요.';
+ f.reset();document.activeElement?.blur();$('#e').textContent=n+' 님을 넣었어요. 모두의 화면에 바로 보여요.';$('#t').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})};
+$('#no').onclick=async()=>{const k=days[at].key,b=$('#no');picked=1;b.disabled=true;const m=await change(l=>l.map((g,i)=>i?g:{...g,x:(g.x||[]).includes(k)?g.x.filter(d=>d!==k):[...(g.x||[]).filter(d=>d>=nowKey),k]}));b.disabled=false;if(m==='gone')take(m);else $('#e').textContent=m?BUSY:''};
+$('#go').onclick=async()=>{const url='https://melange-lab.github.io/sajuhanjeom/meet/#'+S.id,n=S.who.length,t=n>1?`우리 언제 만날까? ${CN[n]}이 보기 좋은 날이야.\n${order.slice(0,3).map(i=>`${days[i].m}월 ${days[i].d}일(${days[i].wd}) ${word(days[i])}`).join('\n')}\n\n링크에서 나를 넣고, 안 되는 날도 표시해 줘.\n${url}`:`우리 언제 만날까? 링크를 열고 이름과 생일을 넣으면 같이 보기 좋은 날이 나와요.\n${url}`;
+ if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);$('#e').textContent='보낼 글을 복사했어요. 단톡방에 붙여 넣어 주세요.'}catch{$('#e').textContent='아래 글을 길게 눌러 복사해 주세요.\n\n'+t}};
+// 만날 날 사진: 그림 한 장을 그려 보여 줌. 길게 누르거나 공유 창의 '이미지 저장'으로 사진 앱에 들어감(파일 내려받기 아님)
+const pic=u=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+let shot=null;
+async function draw(){const x=days[at],n=S.who.length,dk=matchMedia('(prefers-color-scheme:dark)').matches,W=1080,H=1350,c=document.createElement('canvas'),q=c.getContext('2d'),V=getComputedStyle(document.documentElement),v=k=>V.getPropertyValue(k).trim(),u=k=>v(k).replace(/^url\(["']?|["']?\)$/g,'');c.width=W;c.height=H;
+ const[lake,ringI,ink,...pets]=await Promise.all([pic(u('--lake')),pic(u('--ring')),pic('i/ink.webp'),...S.who.map(g=>pic(img(g.k).src))]);
+ q.fillStyle=v('--bg');q.fillRect(0,0,W,H);if(lake){const z=Math.max(W/lake.width,H/lake.height);q.globalAlpha=.55;q.drawImage(lake,(W-lake.width*z)/2,(H-lake.height*z)/2,lake.width*z,lake.height*z)}if(ringI){q.globalAlpha=.5;q.drawImage(ringI,-86,-110,1252,1252)}q.globalAlpha=1;
+ const f='"Nanum Myeongjo","AppleMyungjo","Noto Serif KR",serif',g='-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',tx=(t,X,Y,font,col,max)=>{q.font=font;q.fillStyle=col;q.textAlign='center';q.fillText(t,X,Y,max)};
+ tx(x.no?'안 되는 사람이 있는 날':n>1?`우리 ${CN[n]}, 이날 만나요`:'이날 만나요',W/2,125,'46px '+g,v('--sub'),960);tx(`${x.m}월 ${x.d}일`,W/2,252,'700 118px '+f,v('--ink'),960);tx(`${x.wd}요일${n>1?' · '+word(x):''}`,W/2,332,'700 54px '+f,v('--gold'),960);
+ const per=n>4?4:n===4?2:n,rows=Math.ceil(n/per),z=n>4?200:n===4?250:n===3?250:n===2?330:420,hh=z+112,y0=370+(1190-370-rows*hh)/2;
+ S.who.forEach((p,i)=>{const row=Math.floor(i/per),cnt=Math.min(per,n-row*per),cw=960/Math.max(per,2),X=W/2+(i%per-(cnt-1)/2)*cw,Y=y0+row*hh,I=pets[i];if(I){const k=Math.min(z/I.width,z/I.height);q.drawImage(I,X-I.width*k/2,Y+(z-I.height*k)/2,I.width*k,I.height*k)}tx(p.n,X,Y+z+44,'700 40px '+g,v('--ink'),cw-14);tx(feelOf(x,p,i),X,Y+z+88,'33px '+g,x.v[i]>.1&&!out(x,p)?v('--gold'):v('--sub'),cw-14)});
+ q.beginPath();q.arc(W/2-92,1272,32,0,7);q.fillStyle='#FBF6EA';q.fill();if(ink)q.drawImage(ink,W/2-103,1251,22,42);tx('사주한점',W/2+26,1287,'700 42px '+f,v('--ink'));return c}
+$('#sv').onclick=async()=>{const b=$('#sv');b.disabled=true;try{const c=await draw();shot=await new Promise(r=>c.toBlob(r,'image/png'));$('#ph img').src=c.toDataURL('image/png');const d=days[at];$('#ph img').alt=`${d.m}월 ${d.d}일 만나는 날 사진`;shot=new File([shot],'만날 날.png',{type:'image/png'});$('#ps').hidden=!(navigator.canShare&&navigator.canShare({files:[shot]}));$('#ph').hidden=false;$('#px').focus()}catch{$('#e').textContent='사진을 만들지 못했어요. 다시 눌러 주세요.'}b.disabled=false};
+$('#ps').onclick=async()=>{try{await navigator.share({files:[shot]})}catch{}};$('#px').onclick=()=>{$('#ph').hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')$('#ph').hidden=true});
+$('#rp').onclick=e=>{e.currentTarget.href='mailto:melange.labb@gmail.com?subject='+encodeURIComponent('약속 방 신고·문의')+(S.id?'&body='+encodeURIComponent('방 주소: https://melange-lab.github.io/sajuhanjeom/meet/#'+S.id+'\n내용: '):'')};
+$('#app').onclick=()=>{location.href='sajuhanjeom://meet?r='+S.id;setTimeout(()=>{if(!document.hidden)location.href=STORE},1500)};
+addEventListener('resize',turn);addEventListener('hashchange',()=>{const h=hid();if(h!==S.id){turnNo++;era++;S={id:h,who:[],exp:0};picked=0;load();calc();pull()}});
+document.addEventListener('visibilitychange',()=>{pk=0;pull()});setInterval(pull,12000);load();calc();pull();
+</script></body></html>
